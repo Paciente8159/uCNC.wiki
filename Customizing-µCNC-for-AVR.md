@@ -1,10 +1,10 @@
 # µCNC for AVR
 µCNC for AVR can be configured/customized to fit different AVR powered boards other than Arduino UNO.
 
-## Understanding the boardmap file
+# Understanding the µCNC HAL for AVR
 
 µCNC for AVR is designed so that a single file defines the way the board links to the HAL interface and is then used by the core code to control the CNC machine.
-µCNC HAL uses some fixed naming conventions to map the MCU i/o to the core and autogenerate the needed code.
+µCNC HAL uses some fixed naming conventions to map the MCU i/o to the core HAL and autogenerate the needed code.
 
 ## Naming conventions
 
@@ -26,7 +26,7 @@
 
 ### Input pins - special
 + LIMIT_# pin defines the input pin that controls end-stop switch detection.
-   + LIMIT_X, LIMIT_Y, LIMIT_Z, LIMIT_A, LIMIT_B and LIMIT_C.
+   + LIMIT_X, LIMIT_Y, LIMIT_Z, LIMIT_A, LIMIT_B, LIMIT_C, LIMIT_X2, LIMIT_Y2 and LIMIT_Z2.
 + ESTOP, SAFETY_DOOR, FHOLD and CS_RES pin defines the input pins that controls user actions and safety features.
 + PROBE pin defines the input pin used for probing and tool length detection.
 + RX pin defines the UART port rx. 
@@ -38,10 +38,11 @@
    + DIN0 to DIN15 are the generic input pins.
 pin.
 
-Taking the ```boardmap_grbl.h``` file inside ```uCNC\mcus\avr folder``` has an example lets walk through each section of the file.
+# Customizing boardmap
+Taking the ```boardmap_grbl.h``` file inside ```uCNC\mcus\avr folder```, has an example lets walk through each section of the file.
 
-### Configure IO pin
-An HAL pin need to be mapped to a physical IO pin. The way this is done is by defining the IO PORT and BIT.
+## Configure IO pin
+An HAL pin need to be mapped to a physical IO pin. The way this is done is by defining the IO PORT and BIT. This must be performed for **every** used pin
 
 ```
 //set pin D2 as STEP0 (output pin) 
@@ -50,4 +51,38 @@ An HAL pin need to be mapped to a physical IO pin. The way this is done is by de
 //set pin B1 as LIMIT_X (input pin) 
 #define LIMIT_X_PORT B
 #define LIMIT_X_BIT 1
+//set pin B3 as PWM0 (pwm output pin) 
+#define PWM0_PORT B
+#define PWM0_BIT 3
+```
+
+## Input pin options
+All input pins can have a weak pull-up activated to drive them high if unconnected.
+
+To activate this option to a pin just declare
+```
+//activates LIMIT_X pin weak pull-up 
+#define LIMIT_X_PULLUP
+```
+
+All pins all repeatedly read by a soft polling routine. But for special function pins an interrupt driven event to force a reading and respective action can be also activated. This causes the response to be immediate and not depend on the pin reading routine cycle.
+AVR has two types of input interrupts. The interrupt on change feature that can be configure up to 3 ports and also an external interrupt feature assigned to several pins on different ports (check the MCU datasheet for specifications).
+
+### Interrupt on change feature
+1. The interrupt on change feature can be configured up to 3 ports on AVR. For this you need to configure PCINT#_PORT (# from 0-2) to the respective port. For example:
+```
+//Setup IO port B interrupt on change to HAL ISR0
+#define PCINT0_PORT B
+``` 
+2. Now you can activate the interrupt on change feature on any pin of that port.
+```
+//activate interrupt on change feature on LIMIT_X that is tight to IO pin B3
+#define LIMIT_X_ISR 0
+``` 
+
+### External interrupt feature
+To activate an INT# interrupt on an input pin just define the ISR to be the negative value of the (# + 1). For example (from boardmap file for RAMPS) to active INT5 interrupt feature avaliable on pin E5 that is assigned to LIMIT_X just declare:
+```
+//activate external interrupt feature on LIMIT_X that is tight to IO pin E5
+#define LIMIT_X_ISR -6 //-(5 + 1)
 ```
