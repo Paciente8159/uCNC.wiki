@@ -7,7 +7,7 @@ About ~95% of the commands and interfacing is the same except a few minor things
 
 ## µCNC configurations
 
-The following configurations differ from the existing ones for Grbl.
+To configure µCNC parameters check the [Grbl configuration wiki page](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Configuration). The following configurations differ from the existing ones for Grbl.
 
 | Settings and sample values | Description |
 | --- | --- |
