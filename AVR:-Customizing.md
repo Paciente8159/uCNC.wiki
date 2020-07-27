@@ -1,6 +1,6 @@
 _µCNC for AVR can be configured/customized to fit different AVR powered boards other than Arduino UNO_
 
-# Understanding the µCNC HAL for AVR
+# Understanding the HAL for AVR
 
 µCNC for AVR is designed so that a single file defines the way the board links to the HAL interface and is then used by the core code to control the CNC machine.
 µCNC HAL uses some fixed naming conventions to map the MCU i/o to the core HAL and autogenerate the needed code.
