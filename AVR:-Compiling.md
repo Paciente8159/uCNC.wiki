@@ -1,5 +1,4 @@
-# µCNC for AVR
-µCNC for AVR can be built in a couple of ways
+_µCNC for AVR can be built in a couple of ways_
 
 ## Method one - Arduino IDE
 
