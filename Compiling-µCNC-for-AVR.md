@@ -15,7 +15,7 @@
 
 ## Method two - Using the makefile
 
-1. Download and install GCC tools for AVR inside your PC. You can download the latest version from [here](https://www.microchip.com/mplab/avr-support/avr-and-arm-toolchains-c-compilers).
+1. Download and install GCC tools for AVR inside your PC. You can download the latest version of GCC tool for AVR from Microchip from [here](https://www.microchip.com/mplab/avr-support/avr-and-arm-toolchains-c-compilers).
 2. If your are compiling with this method on a Windows machine you will also need to install Make. You can download Make for Windows from [here](http://gnuwin32.sourceforge.net/packages/make.htm).
 3. Go to the ```uCNC folder``` and edit the board ```config.h file``` if you need to select a different AVR board. µCNC is configured by default to mimic ```Grbl``` pin configuration in the Arduino UNO board.
 4. Go to the ```uCNC/mcus/avr folder```.
