@@ -1,5 +1,4 @@
-# µCNC for AVR
-µCNC for AVR can be configured/customized to fit different AVR powered boards other than Arduino UNO.
+_µCNC for AVR can be configured/customized to fit different AVR powered boards other than Arduino UNO_
 
 # Understanding the µCNC HAL for AVR
 
