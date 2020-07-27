@@ -1,7 +1,4 @@
-# µCNC
-µCNC - A universal CNC firmware for microcontrollers
-
-## µCNC for AVR
+# µCNC for AVR
 µCNC for AVR can be built in a couple of ways
 
 ## Method one - Arduino IDE
