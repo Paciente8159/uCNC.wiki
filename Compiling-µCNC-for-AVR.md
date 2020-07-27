@@ -22,4 +22,4 @@
    * The makefile is configured by default to compile the code for the MCU (atmega328p) and working frequency (16Mhz) in Arduino UNO board. If the chosen board has a different MCU/working frequency the makefile must be adjusted by modifying ```MCU = atmega328p``` and ```F_CPU = 16000000UL```
 5. Open a command console inside ```uCNC/mcus/avr folder``` and run ```make clean all```
 6. If everything went well you should have a hex file inside ```uCNC/mcus/avr/build folder```
-7. Now just upload µCNC to your board using an appropriate tool. [xLoader for AVR](http://www.hobbytronics.co.uk/download/XLoader.zip) is an easy tool to use.
+7. Now just upload µCNC to your board using an appropriate tool. [xLoader](http://www.hobbytronics.co.uk/download/XLoader.zip) for AVR is an easy tool to use.
