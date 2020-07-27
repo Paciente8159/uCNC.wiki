@@ -66,23 +66,43 @@ To activate this option to a pin just declare
 ```
 
 All pins all repeatedly read by a soft polling routine. But for special function pins an interrupt driven event to force a reading and respective action can be also activated. This causes the response to be immediate and not depend on the pin reading routine cycle.
-AVR has two types of input interrupts. The interrupt on change feature that can be configure up to 3 ports and also an external interrupt feature assigned to several pins on different ports (check the MCU datasheet for specifications).
+AVR has two types of input interrupts. The interrupt on change feature that can be configure up to 3 ports and also an external interrupt feature assigned to several pins on different ports (check the MCU datasheet for specifications). For Arduino UNO the pin mapping can be checked [here](https://upload.wikimedia.org/wikipedia/commons/c/c9/Pinout_of_ARDUINO_Board_and_ATMega328PU.svg)
+![Arduino UNO pin mapping](https://upload.wikimedia.org/wikipedia/commons/c/c9/Pinout_of_ARDUINO_Board_and_ATMega328PU.svg)
 
 ### Interrupt on change feature
-1. The interrupt on change feature can be configured up to 3 ports on AVR. For this you need to configure PCINT#_PORT (# from 0-2) to the respective port. For example:
+1. The interrupt on change feature can be configured up to 3 ports on AVR (PCINT0-7, PCINT8-15 and PCINT16-23). For this you need to map in the HAL the PCINT#_PORT (# from 0-2) to the respective port. PCINT0_PORT handles (PCINT0-7), PCINT1_PORT handles (PCINT8-15) and PCINT2_PORT handles (PCINT16-23).
+For example:
 ```
-//Setup IO port B interrupt on change to HAL ISR0
+//On Arduino UNO port B has PCINT0-7 interrupt on change feature so HAL's PCINT0_PORT must be correctly mapped to this port
 #define PCINT0_PORT B
 ``` 
 2. Now you can activate the interrupt on change feature on any pin of that port.
 ```
 //activate interrupt on change feature on LIMIT_X that is tight to IO pin B3
-#define LIMIT_X_ISR 0
+#define LIMIT_X_ISR 0 //PCINT<0> ISR
 ``` 
 
 ### External interrupt feature
 To activate an INT# interrupt on an input pin just define the ISR to be the negative value of the (# + 1). For example (from boardmap file for RAMPS) to active INT5 interrupt feature avaliable on pin E5 that is assigned to LIMIT_X just declare:
 ```
 //activate external interrupt feature on LIMIT_X that is tight to IO pin E5
-#define LIMIT_X_ISR -6 //-(5 + 1)
+#define LIMIT_X_ISR -6 //INT<5> ISR => -(5 + 1)
 ```
+
+## Configure communications
+Besides configuring TX and RX pin the number of the used USART/UART port must also be defined. The value must be equal to the USART port number - 1. If not defined USART1 will be used by default.
+```
+//Use USART1
+#define COM_PORT 0 //(1-1)
+```
+
+## Configure pwm clock
+To configure the pwm clock the used OCR# register and timer must be supplied. To find the used OCR# register and timer we must check the MCU datasheet. Looking at the pin mapping shown above for Arduino UNO and knowing that ```Grbl``` uses pin 11 (pin B3) has the spindle pwm control we can see that the pwm on that pin is generated via OC2A which in turn translates to Timer 2 OCR register A.
+```
+#define PWM0_OCR A
+#define PWM0_TIMER 2
+```
+_Just a quick note. Later the PWM0 is assigned to SPINDLE in the ```config.h``` but this the side of the code connection to the HAL._
+
+## Configure analog channel
+This is yet in development. But it doesn't affect the main functionality of µCNC.
