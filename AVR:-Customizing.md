@@ -26,7 +26,7 @@
 
 ### Input pins - special
 + ```LIMIT_#``` pin defines the input pin that controls end-stop switch detection.
-   + ```LIMIT_X```, ```LIMIT_Y```, ```LIMIT_Z, ```LIMIT_A```, ```LIMIT_B```, ```LIMIT_C```, ```LIMIT_X2```, ```LIMIT_Y2``` and ```LIMIT_Z2```.
+   + ```LIMIT_X```, ```LIMIT_Y```, ```LIMIT_Z```, ```LIMIT_A```, ```LIMIT_B```, ```LIMIT_C```, ```LIMIT_X2```, ```LIMIT_Y2``` and ```LIMIT_Z2```.
 + ```ESTOP```, ```SAFETY_DOOR```, ```FHOLD``` and ```CS_RES``` pin defines the input pins that controls user actions and safety features.
 + ```PROBE``` pin defines the input pin used for probing and tool length detection.
 + ```RX``` pin defines the UART port rx. 
