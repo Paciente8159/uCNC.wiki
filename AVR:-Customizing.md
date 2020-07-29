@@ -9,7 +9,7 @@ _**Jump to section**_
    * [Configure communications](#Configure-communications)
    * [Configure pwm clock](#Configure-pwm-clock)
    * [Configure analog channel](#Configure-analog-channel)
-
+   * [Configure step generator timer](#Configure-step-generator-timer)
 
 # Understanding the HAL for AVR
 
@@ -116,3 +116,10 @@ _Just a quick note. Later the PWM0 is assigned to SPINDLE in the ```config.h``` 
 
 ## Configure analog channel
 This is yet in development. But it doesn't affect the main functionality of µCNC.
+
+## Configure step generator timer
+All step and dir pins are modified inside a timer ISR (µCNC's heartbeat). For this a free (unused) timer inside AVR must be chosen. By default Timer1 is used unless specified.
+```
+//Use TIMER1
+#define TIMER_NUMBER 1 //(1-#depends on the specific MCU)
+```
