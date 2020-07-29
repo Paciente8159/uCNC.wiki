@@ -1,17 +1,23 @@
 _µCNC basic user guide_
 
-## Using µCNC
-Since µCNC was designed over Grbl protocol most of the details regarding interfacing, connecting, commands, jogging and other can be refereed to the [Grbl Wiki page](https://github.com/gnea/grbl/wiki).
+# Using µCNC
+Since µCNC was designed over Grbl protocol most of the details regarding interfacing, connecting, commands, jogging and other can be refereed to the [Grbl Wiki page](https://github.com/gnea/grbl/wiki). 
+About ~95% of the commands and interfacing is the same except a few minor things that will be covered in this page.
 
-About ~95% of the commands and interfacing is the same except a few minor things that will be covered in this wiki.
+## µCNC commands
+
+For the full list of supported commands by µCNC read [Grbl's configurations wiki page](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Commands). The following commands differ from the existing ones for Grbl.
+
+* ```$I``` - View build info is not implemented on µCNC.
+* ```$SLP``` - Sleep command is not implemented on µCNC.
 
 ## µCNC configurations
 
-To configure µCNC parameters check the [Grbl configuration wiki page](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Configuration). The following configurations differ from the existing ones for Grbl.
+For the full list of settings by µCNC read [Grbl configuration wiki page](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Configuration). The following configurations differ from the existing ones for Grbl.
 
 | Settings and sample values | Description |
 | --- | --- |
-| $0=30000         | Maximum step rate allowed       |
+| $0=30000         | Maximum step rate allowed (not used)      |
 | $5=0         | [Limit pins invert, mask](#5----limit-pins-invert-mask)       |
 | $7=0        | [Control pins invert, mask](#7----control-pins-invert-mask)             |
 | $11        | Junction deviation not implemented (this setting exists in the config.h has G64_MAX_ANGLE_FACTOR)       |
@@ -51,3 +57,7 @@ By default, the control pins are held normally-high with the MCU's internal pull
 | 7         | not used       |
 
 _NOTE: For more advanced usage, the internal pull-up resistor on the limit pins may be disabled in boardmap file that matches your board._
+
+## µCNC jogging
+
+To check how jog works on µCNC check the [Grbl jogging wiki page](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Jogging). Jogging behavior should match Grbl.
