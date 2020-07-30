@@ -79,18 +79,40 @@ _NOTE: For more advanced usage, the internal pull-up resistor on the limit pins 
 
 ### µCNC Response Messages
 
-Besides the existing error and alarm codes used in Grbl the following codes are added to µCNC
+Besides the existing error and alarm codes used in Grbl the following codes are added to µCNC.
 
+#### Errors
 | ID | Error Code Description |
 |:-------------:|----|
 | **`39`** | A comment is in an invalid format. |
 | **`40`** | An invalid tool number was chosen. |
 | **`41`** | Issued motion command (except G0) without setting the feed rate. |
 
+#### Alarms
 | ID | Alarm Code Description |
 |:-------------:|----|
 | **`10`** | Homing position with dual drive axis (auto square) was not achieved. |
 | **`11`** | Homing can not start due with an active limit alarm. |
+
+### µCNC Push Messages
+#### Feedback Messages
+µCNC supports feedback messages inserted in comments like defined in the NIST RS274NGC.
+If this option is enabled, when presented with a comment µCNC will output the comment in a Non-Queried Feedback Message ```[MSG: ]```
+```[OPT:]``` Queried Feedback Messages are not implemented on µCNC.
+
+#### Real-time Status Reports
+- **Input Pin State:**
+
+        - ```Pn:XYZABCPDHR``` indicates which input pins µCNC has detected as 'triggered'.
+
+        - Each letter of `XYZABCPDHR` denotes a particular 'triggered' input pin.
+
+          - `X Y Z A B C` XYZABC limit pins, respectively
+          - `P` the probe pin.
+          - `D H R` the door, hold, emergency-stop, respectively.
+
+          _Note: Start-Resume pin does not have a status flag as in Grbl. Emergency stop_ 
+          _Note2: Grbl reset pin in µCNC is replaced by Emergency stop. _
 
 ## µCNC jogging
 
