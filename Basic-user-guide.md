@@ -8,8 +8,19 @@ About ~95% of the commands and interfacing is the same except a few minor things
 
 For the full list of supported commands by µCNC read [Grbl's configurations wiki page](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Commands). The following commands don't match the existing ones in Grbl.
 
+### µCNC system commands
+
 * ```$I``` - View build info is not implemented on µCNC.
 * ```$SLP``` - Sleep command is not implemented on µCNC.
+
+### µCNC gcode commands
+
+* ```G10 L20 Pn``` - Is not supported by µCNC. Grbl states that ```G10 L20 Pn``` is part of the NIST RS274NGC standard. But reading the document I didn't find this definition, so L20 is not accepted as part of G10 syntax. Only ```G10 L2 Pn``` commands are accepted. Also to store homing coordinates in EEPROM ```G10 L2 P28``` and ```EEPROM G10 L2 P30``` are supported.
+* ```G28.1``` - Is not supported by µCNC. The same effect is achieved by doing a ```G10 L2 P28``` command as stated above. To match Grbl's interface this will also be extended soon.
+* ```G30.1``` - Is not supported by µCNC. The same effect is achieved by doing a ```G10 L2 P30``` command as stated above. To match Grbl's interface this will also be extended soon.
+* ```G91.1``` - Is not supported by µCNC. This is not part of the NIST RS274NGC standard. 
+* ```G92.2``` - Is supported by µCNC. This cancels offset coordinate systems but do not reset parameters as defined by RS274. 
+* ```G92.3``` - Is supported by µCNC. This apply previously defined parameters to offset coordinate systems as defined by RS274. 
 
 ## µCNC configurations
 
@@ -57,6 +68,29 @@ By default, the control pins are held normally-high with the MCU's internal pull
 | 7         | not used       |
 
 _NOTE: For more advanced usage, the internal pull-up resistor on the limit pins may be disabled in boardmap file that matches your board._
+
+## µCNC interface
+
+µCNC's interface is very similar to Grbl but some features are not yet implemented or have extra codes. The full list of interface messages can be check at [Grbl interface wiki page](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Interface). The following messages, errors and reports don't match Grbl.
+
+### Streaming a G-Code Program to µCNC
+
+µCNC only implements the recommended streaming protocol which is simple Send-Response. Since most applications that work with Grbl also use this protocol there was no point in implementing other less reliable protocols.
+
+### µCNC Response Messages
+
+Besides the existing error and alarm codes used in Grbl the following codes are added to µCNC
+
+| ID | Error Code Description |
+|:-------------:|----|
+| **`39`** | A comment is in an invalid format. |
+| **`40`** | An invalid tool number was chosen. |
+| **`41`** | Issued motion command (except G0) without setting the feed rate. |
+
+| ID | Alarm Code Description |
+|:-------------:|----|
+| **`10`** | Homing position with dual drive axis (auto square) was not achieved. |
+| **`11`** | Homing can not start due with an active limit alarm. |
 
 ## µCNC jogging
 
