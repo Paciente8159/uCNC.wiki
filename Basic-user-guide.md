@@ -6,14 +6,14 @@ About ~95% of the commands and interfacing is the same except a few minor things
 
 ## µCNC commands
 
-For the full list of supported commands by µCNC read [Grbl's configurations wiki page](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Commands). The following commands differ from the existing ones for Grbl.
+For the full list of supported commands by µCNC read [Grbl's configurations wiki page](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Commands). The following commands don't match the existing ones in Grbl.
 
 * ```$I``` - View build info is not implemented on µCNC.
 * ```$SLP``` - Sleep command is not implemented on µCNC.
 
 ## µCNC configurations
 
-For the full list of settings by µCNC read [Grbl configuration wiki page](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Configuration). The following configurations differ from the existing ones for Grbl.
+For the full list of settings by µCNC read [Grbl configuration wiki page](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Configuration). The following configurations don't match the existing ones in Grbl.
 
 | Settings and sample values | Description |
 | --- | --- |
