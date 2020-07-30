@@ -1,5 +1,12 @@
 _µCNC basic user guide_
 
+_**Jump to section**_
+* [Using µCNC](#Using-µCNC)
+   * [µCNC commands](#µCNC-commands)
+   * [µCNC configurations](#µCNC-configurations)
+   * [µCNC interface](#µCNC-interface)
+   * [µCNC jogging](#µCNC-jogging)
+
 # Using µCNC
 Since µCNC was designed over Grbl protocol most of the details regarding interfacing, connecting, commands, jogging and other can be refereed to the [Grbl Wiki page](https://github.com/gnea/grbl/wiki). 
 About ~95% of the commands and interfacing is the same except a few minor things that will be covered in this page.
@@ -111,8 +118,7 @@ If this option is enabled, when presented with a comment µCNC will output the c
    - `P` the probe pin.
    - `D H R` the door, hold, emergency-stop, respectively.
 
-   _Note: Start-Resume pin does not have a status flag as in Grbl. Emergency stop_ 
-
+   _Note: Start-Resume pin does not have a status flag as in Grbl. Emergency stop_  
    _Note2: Grbl reset pin in µCNC is replaced by Emergency stop._ 
 
 ## µCNC jogging
