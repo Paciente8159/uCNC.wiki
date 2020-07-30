@@ -113,7 +113,7 @@ If this option is enabled, when presented with a comment µCNC will output the c
 
    _Note: Start-Resume pin does not have a status flag as in Grbl. Emergency stop_ 
 
-   _Note2: Grbl reset pin in µCNC is replaced by Emergency stop. _
+   _Note2: Grbl reset pin in µCNC is replaced by Emergency stop._ 
 
 ## µCNC jogging
 
