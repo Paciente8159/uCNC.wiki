@@ -1,5 +1,3 @@
-_µCNC basic user guide_
-
 _**Jump to section**_
 * [Using µCNC](#Using-µCNC)
    * [µCNC commands](#µCNC-commands)
