@@ -1,4 +1,6 @@
-![GitHub Logo](https://github.com/Paciente8159/uCNC/blob/master/docs/logo.png?raw=true)
+<p align="center">
+<img src="https://github.com/Paciente8159/uCNC/blob/master/docs/logo.png?raw=true">
+</p>
 
 # µCNC
 µCNC - A universal CNC firmware for microcontrollers
