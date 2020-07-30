@@ -1,7 +1,7 @@
 **µCNC Wiki**
 
 * [Home](https://github.com/Paciente8159/uCNC/wiki/Home)
-* [User guide](https://github.com/Paciente8159/uCNC/wiki/User-guide)
+* [Basic user guide](https://github.com/Paciente8159/uCNC/wiki/Basic-user-guide)
 
 **µCNC for AVR**
 
