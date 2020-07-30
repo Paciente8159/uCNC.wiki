@@ -97,22 +97,23 @@ Besides the existing error and alarm codes used in Grbl the following codes are 
 ### µCNC Push Messages
 #### Feedback Messages
 µCNC supports feedback messages inserted in comments like defined in the NIST RS274NGC.
-If this option is enabled, when presented with a comment µCNC will output the comment in a Non-Queried Feedback Message ```[MSG: ]```
+If this option is enabled, when presented with a comment µCNC will output the comment in a Non-Queried Feedback Message ```[MSG: ]``` 
 ```[OPT:]``` Queried Feedback Messages are not implemented on µCNC.
 
 #### Real-time Status Reports
 - **Input Pin State:**
 
-        - ```Pn:XYZABCPDHR``` indicates which input pins µCNC has detected as 'triggered'.
+   - ```Pn:XYZABCPDHR``` indicates which input pins µCNC has detected as 'triggered'.
 
-        - Each letter of `XYZABCPDHR` denotes a particular 'triggered' input pin.
+   - Each letter of `XYZABCPDHR` denotes a particular 'triggered' input pin.
 
-          - `X Y Z A B C` XYZABC limit pins, respectively
-          - `P` the probe pin.
-          - `D H R` the door, hold, emergency-stop, respectively.
+   - `X Y Z A B C` XYZABC limit pins, respectively
+   - `P` the probe pin.
+   - `D H R` the door, hold, emergency-stop, respectively.
 
-          _Note: Start-Resume pin does not have a status flag as in Grbl. Emergency stop_ 
-          _Note2: Grbl reset pin in µCNC is replaced by Emergency stop. _
+   _Note: Start-Resume pin does not have a status flag as in Grbl. Emergency stop_ 
+
+   _Note2: Grbl reset pin in µCNC is replaced by Emergency stop. _
 
 ## µCNC jogging
 
