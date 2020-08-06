@@ -23,9 +23,12 @@ For the full list of supported commands by µCNC read [Grbl's configurations wik
 * ```G10 L20 Pn``` - Is not supported by µCNC. Grbl states that ```G10 L20 Pn``` is part of the NIST RS274NGC standard. But reading the document I didn't find this definition, so L20 is not accepted as part of G10 syntax. Only ```G10 L2 Pn``` commands are accepted. Also to store homing coordinates in EEPROM ```G10 L2 P28``` and ```EEPROM G10 L2 P30``` are supported.
 * ```G28.1``` - Is not supported by µCNC. The same effect is achieved by doing a ```G10 L2 P28``` command as stated above. To match Grbl's interface this will also be extended soon.
 * ```G30.1``` - Is not supported by µCNC. The same effect is achieved by doing a ```G10 L2 P30``` command as stated above. To match Grbl's interface this will also be extended soon.
-* ```G91.1``` - Is not supported by µCNC. This is not part of the NIST RS274NGC standard. 
+* ```G91.1 (relative IJK in arc commands)``` - Is not supported by µCNC. This is not part of the NIST RS274NGC standard. 
+* ```G92.1``` - Is supported by µCNC. This cancels offset coordinate systems and resets the offset parameters as defined by RS274.
 * ```G92.2``` - Is supported by µCNC. This cancels offset coordinate systems but do not reset parameters as defined by RS274. 
-* ```G92.3``` - Is supported by µCNC. This apply previously defined parameters to offset coordinate systems as defined by RS274. 
+* ```G92.3``` - Is supported by µCNC. This apply previously defined parameters to offset coordinate systems as defined by RS274.
+
+_**Note:** G92.x offsets are stored in non volatile memory in µCNC version 1.0.x. From version 1.1.x forward this will only be kept in RAM. Values will be mantained during a soft reset, but a hard reset will delete previous values._
 
 ## µCNC configurations
 
