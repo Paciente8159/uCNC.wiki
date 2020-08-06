@@ -209,4 +209,70 @@ void main(void)
 }
 
 ```
- 
+
+## The kinematics HAL
+This HAL is manages the way the linear actuators and the 3D Cartesian space axis relate to each other. 
+   * Converts the steps in to X,Y,Z,A,B,C coordinates and back.
+   * Converts any X,Y,Z transformation to compensate for non perpendicular axis (unskew) and back.
+   * Defines the order of the axis movements when homing.
+
+### Creating the HAL for a custom kinematics
+   **2 steps are needed:**
+
+   **1. Implement all functions defined in the kinematics.h**
+
+   All functions defined by the ```kinematics.h``` must be implemented. These are: 
+
+   ```
+   /*
+   	Converts from machine absolute coordinates to step position.
+   	This is done after computing position relative to the active coordinate system
+   */
+   void kinematics_apply_inverse(float *axis, uint32_t *steps);
+   ```
+   
+   ```
+   /*
+   	Converts from step position to machine absolute coordinates
+   	This is done after computing position relative to the active coordinate system
+   */
+   void kinematics_apply_forward(uint32_t *steps, float *axis);
+   ```
+   
+   ```
+   /*
+   	Executes the homing motion for the machine
+   	The homing motion for each axis is defined in the motion control
+   	In the kinematics home function the axis order of the homing motion and other custom motions can be defined
+   */
+   uint8_t kinematics_home(void);
+   ```
+   
+   ```
+   /*
+   	In dual drive machines this translates which drive is locked when a particular limit switch is triggered during homing motion
+   */
+   void kinematics_lock_step(uint8_t limits_mask);
+   ```
+   
+   ```
+   /*
+   	Applies a transformation to the position sent to planner.
+   	This is applied only on normal and jog moves. Homing motions go directly to planner.
+   */
+   void kinematics_apply_transform(float *axis);
+   ```
+   
+   ```
+   /*
+   	Applies a reverse transformation to the position returned from the planner.
+   	This is applied only on normal and jog moves. Homing motions go directly to planner.
+   */
+   void kinematics_apply_reverse_transform(float *axis);
+   ```
+
+**2. Add the new kinematic library to µCNC**
+
+   * Add the new kinematic to `machine.h` file and give it an ID. Add the needed libraries to load in the `machinedefs.f` file. 
+
+Now just edit the config file to specify the kinemtics file you want to use and recompile µCNC for your board.
