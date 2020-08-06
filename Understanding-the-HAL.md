@@ -2,6 +2,8 @@ _**Jump to section**_
 * [Using µCNC](#Using-µCNC)
    * [µCNC HAL](#µCNC-HAL)
    * [The microcontroller HAL](#The-microcontroller-HAL)
+      * [Pin naming conventions ](#Pin-naming-conventions )
+      * [Creating the HAL for a custom MCU](#Creating-the-HAL-for-a-custom-MCU)
 
 # µCNC HAL (Hardware Abstraction Layer)
 µCNC has two HAL. The first is the microcontroller HAL that provides the abstraction layer needed to use all the core CNC controlling functionalities in any microcontroller/PC board. The second one is the kinematics HAL that translates how the machine converts linear actuators/steps in to Cartesian space coordinates and the mechanical motions of the machines.
@@ -15,7 +17,7 @@ This HAL is actually composed of two parts. The MCU and the board/kit.
 The way to implement/code this completely free. The only thing µCNC needs to know is that when it want's to set the step pin of motor 0 high it has to call: 
 ```mcu_set_output(STEP0);```
 
-### Naming conventions 
+### Pin naming conventions 
 µCNC sets a list of names that are used by the core functions to tell the microcontroller what to do.
 These are the fixed names used internally:
 
@@ -57,5 +59,154 @@ Before creating a custom HAL for a custom board/microcontroller the microcontrol
    * PWM hardware IO (optional: is possible to work without this feature)
    * Input pins with interrupt on change (optional: is possible to work without this feature by using only soft pooling)
 
+**After this 4 steps are needed:**
+
    **1. Implement all functions defined in the mcu.h** 
+   
    All functions defined by the ```muc.h``` must be implemented. These are: 
+
+   ```
+   //gets the value of the input pin. Low (GND) returns 0 and high (VDD) returns any value other than 0. This function can be declared has a macro
+   uint8_t mcu_get_input(uint8_t pin);
+   ```
+
+   ```
+   //gets the value of the output pin. Low (GND) returns 0 and high (VDD) returns any value other than 0. This function can be declared has a macro
+   uint8_t mcu_get_output(uint8_t pin);
+   ```
+
+   ```
+   //sets the output pin (VDD). This function can be declared has a macro
+   void mcu_set_output(uint8_t pin);
+   ```
+
+   ```
+   //sets the output pin low (GND). This function can be declared has a macro
+   void mcu_clear_output(uint8_t pin);
+   ```
+
+   ```
+   //toggles the output pin value (low or high). This function can be declared has a macro
+   void mcu_toggle_output(uint8_t pin);
+   ```
+
+   ```
+   //runs all needed initializations. Configures inputs/outputs, pullups, interrupts, com port, etc...
+   void mcu_init(void);
+   ```
+
+   ```
+   //enables probe interrupt on change if available. This function can be declared has a macro
+   void mcu_enable_probe_isr(void);
+   ```
+
+   ```
+   //disables probe interrupt on change if available. This function can be declared has a macro
+   void mcu_disable_probe_isr(void);
+   ```
+
+   ```
+   //gets the analog value of an analog input pin. Returns a value from 0 to 255 (usually from GND to VDD, but depends on board config and initialization). This function can be declared has a macro
+   uint8_t mcu_get_analog(uint8_t channel);
+   ```
+
+   ```
+   //sets the pwm duty cycle of a pwm output pin (VDD). This function can be declared has a macro
+   void mcu_set_pwm(uint8_t pwm /*PWMx*/, uint8_t value);
+   ```
+
+   ```
+   //gets the pwm duty cycle of a pwm output pin (VDD). This function can be declared has a macro
+   uint8_t mcu_get_pwm(uint8_t pwm/*PWMx*/);
+   ```
+
+   ```
+   //enables the TX interrupt (send char register is empty is) if using UART/USART hardware. If using other comunication methods (like USB CDC/VCP) this is not used. 
+   void mcu_start_send(void);
+   ```
+
+   ```
+   //disables the TX interrupt (send char register is empty is) if using UART/USART hardware. If using other comunication methods (like USB CDC/VCP) this is not used. 
+   void mcu_stop_send(void);
+   ```
+
+   ```
+   //sends a char to the communication port. This function can be declared has a macro
+   void mcu_putc(char c);
+   ```
+
+   ```
+   //reads a char from the communication port. This function can be declared has a macro
+   char mcu_getc(void);
+   ```
+
+   ```
+   //enables global interrupts. This function can be declared has a macro
+   void mcu_enable_interrupts(void);
+   ```
+
+   ```
+   //disables global interrupts. This function can be declared has a macro
+   void mcu_disable_interrupts(void);
+   ```
+
+   ```
+   //converts steps/s to a clock and prescaller value to be used to modify the timer
+   void mcu_freq_to_clocks(float frequency, uint16_t* ticks, uint8_t* prescaller);
+   ```
+
+   ```
+   //starts the timer interrupt at a given frequency
+   void mcu_start_step_ISR(uint16_t ticks, uint8_t prescaller);
+   ```
+
+   ```
+   //modifies the timer interrupt at a given frequency
+   void mcu_change_step_ISR(uint16_t ticks, uint8_t prescaller);
+   ```
+
+   ```
+   //stops the timer interrupt
+   void mcu_step_stop_ISR(void);
+   ```
+
+   ```
+   //reads a byte from the non volatile memory at a given address
+   uint8_t mcu_eeprom_getc(uint16_t address);
+   ```
+   
+   ```
+   //writes a byte to the non volatile memory at a given address
+   void mcu_eeprom_putc(uint16_t address, uint8_t value);
+   ```
+
+   **2. Map all µCNC internal pin names to I/O pins**
+
+   The HAL must know the I/O pin to modify when the core want's to modify STEP0 pin for example. Again...µCNC doesn't care how it's done as long has it does what it is asked...If the switch is flicked on the bulb should turn on... simple.
+
+   **3. Add the new board and mcu libraries to µCNC**
+
+   * The mcu to the `mcus.h` file and give it an ID. Add the needed libraries to load if the MCU is choosen in the `mcudefs.f` file. 
+   * Execute the same steps above for files `boards.h` and `boarddefs.h`
+   
+   **4. Create the project and build**
+   From this point on you just need to create a project to run the program. This can be either a `main` file and a `makefile` and build, or used an IDE to create the project.
+   Then on main just call the two functions needed to run µCNC. A bare minimum main file should look like this
+
+```
+#include "cnc.h"
+
+void main(void)
+{
+    //initializes all systems
+    cnc_init();
+
+    for(;;)
+    {
+        cnc_run();
+    }
+
+}
+
+```
+ 
