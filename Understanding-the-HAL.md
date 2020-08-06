@@ -7,7 +7,7 @@ _**Jump to section**_
    * [Creating the HAL for a custom kinematics](#Creating-the-HAL-for-a-custom-kinematics)
 
 # µCNC HAL (Hardware Abstraction Layer)
-µCNC has two HAL. The first is the microcontroller HAL that provides the abstraction layer needed to use all the core CNC controlling functionalities in any microcontroller/PC board. The second one is the kinematics HAL that translates how the machine converts linear actuators/steps in to Cartesian space coordinates and the mechanical motions of the machines.
+µCNC has two HAL. The first is the microcontroller HAL. It provides the abstraction layer needed to use all the core functionalities in any microcontroller/PC board. The second one is the kinematics HAL that translates how the machine converts linear actuators/steps in to Cartesian space coordinates and the mechanical motions of the machines.
 In this page we will be looking at the different possibilities and configurations for both HAL's.
 
 ## The microcontroller HAL
