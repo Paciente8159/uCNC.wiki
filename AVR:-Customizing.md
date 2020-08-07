@@ -115,10 +115,19 @@ To configure the pwm clock the used OCR# register and timer must be supplied. To
 _Just a quick note. Later the PWM0 is assigned to SPINDLE in the ```config.h``` but this the side of the code connection to the HAL._
 
 ## Configure analog channel
-This is yet in development. But it doesn't affect the main functionality of µCNC.
-
+Although not used anywhere inside µCNC reading analog pins is possible. Beside configuring the pin like an input pin, two more definitions are needed to configure the AVR analog reading. These are setting the channel and the desired prescaller for the conversion. For example on Arduino UNO the A4 (Analog channel 4) is on pin C4. To configure it as µCNC's ANALOG0 input add the following code to the boardmap file:
+```
+#define ANALOG0_BIT 4
+#define ANALOG0_PORT C
+#define ANALOG0_CHANNEL 4 //AVR channel 4
+#define ANALOG0_PRESC 7 //set a value from 0 (prescaller 1) to 7 (prescaller (2^7=128)
+```
+To make a read just do
+```
+uint8_t value = mcu_get_analog(ANALOG0);
+```
 ## Configure step generator timer
-All step and dir pins are modified inside a timer ISR (µCNC's heartbeat). For this a free (unused) timer inside AVR must be chosen. By default Timer1 is used unless specified.
+All step and dir pins are modified inside a timer ISR (µCNC's heartbeat). For this a free (unused) 16-bit timer inside AVR must be chosen. By default Timer1 is used unless specified.
 ```
 //Use TIMER1
 #define TIMER_NUMBER 1 //(1-#depends on the specific MCU)
