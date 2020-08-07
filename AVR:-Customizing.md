@@ -127,7 +127,7 @@ To make a read just do
 uint8_t value = mcu_get_analog(ANALOG0);
 ```
 ## Configure step generator timer
-All step and dir pins are modified inside a timer ISR (µCNC's heartbeat). For this a free (unused) **16-bit** timer inside AVR must be chosen. By default Timer1 is used unless specified.
+All step and dir pins are modified inside a timer ISR (µCNC's heartbeat). For this a **free (_unused_) 16-bit timer** inside AVR must be chosen. By default Timer1 is used unless specified.
 ```
 //Use TIMER1
 #define TIMER_NUMBER 1 //(1-#depends on the specific MCU)
