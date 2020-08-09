@@ -4,6 +4,7 @@ _**Jump to section**_
    * [µCNC configurations](#µCNC-configurations)
    * [µCNC interface](#µCNC-interface)
    * [µCNC jogging](#µCNC-jogging)
+   * [µCNC laser mode](#µCNC-laser-mode)
 
 # Using µCNC
 Since µCNC was designed over Grbl protocol most of the details regarding interfacing, connecting, commands, jogging and other can be refereed to the [Grbl Wiki page](https://github.com/gnea/grbl/wiki). 
@@ -125,3 +126,7 @@ If this option is enabled, when presented with a comment µCNC will output the c
 ## µCNC jogging
 
 To check how jog works on µCNC check the [Grbl jogging wiki page](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Jogging). Jogging behavior should match Grbl.
+
+## µCNC laser mode
+
+µCNC is still very limited. It resumes itself to a variable spindle speed while acceleration motion is in place. Future developments will be done to this feature.
