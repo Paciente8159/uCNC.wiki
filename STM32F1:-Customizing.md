@@ -2,11 +2,11 @@ _µCNC for STM32F1 can be configured/customized to fit different STM32F1 powered
 
 _**Jump to section**_
 * [Understanding the HAL for STM32F1](#understanding-the-hal-for-STM32F1)
+   * [Naming conventions](#Naming-conventions)
+* [Customizing boardmap](#Customizing-boardmap)
    * [STM32CubeMX initialization code generator](#STM32CubeMX-initialization-code-generator)
       * [Modify the startup asm file](#Modify-the-startup-asm-file)
       * [Add µCNC to main](#Add-µCNC-to-main)
-   * [Naming conventions](#Naming-conventions)
-* [Customizing boardmap](#Customizing-boardmap)
    * [Configure IO pin](#Configure-IO-pin)
    * [Input pin options](#Input-pin-options)
    * [Configure communications](#Configure-communications)
