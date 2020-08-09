@@ -100,10 +100,10 @@ To activate an INT# interrupt on an input pin just define the ISR to be the nega
 ```
 
 ## Configure communications
-Besides configuring TX and RX pin the number of the used USART/UART port must also be defined. The value must be equal to the USART port number - 1. If not defined USART1 will be used by default.
+Besides configuring TX and RX pin the number of the used USART/UART port must also be defined. The value must be equal to the USART port number. If not defined USART0 will be used by default.
 ```
 //Use USART1
-#define COM_PORT 0 //(1-1)
+#define COM_PORT 0 //(USART0)
 ```
 
 ## Configure pwm clock
