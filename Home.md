@@ -68,6 +68,7 @@ I used several UNO emulators but debugging was not easy. So a kind of virtual bo
 It can run on:
   - Arduino UNO
   - Arduino MEGA
+  - STM32F1 Blue Pill
   - Windows PC (used for simulation only - ISR on Windows doesn't allow to use it a real alternative)
 
 In the future µCNC will most probably be extended to:
