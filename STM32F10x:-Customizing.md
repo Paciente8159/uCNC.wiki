@@ -1,7 +1,7 @@
-_µCNC for STM32F1 can be configured/customized to fit different STM32F1 powered boards other than Blue Pill_
+_µCNC for STM32F10x can be configured/customized to fit different STM32F10x powered boards other than Blue Pill_
 
 _**Jump to section**_
-* [Understanding the HAL for STM32F1](#understanding-the-hal-for-STM32F1)
+* [Understanding the HAL for STM32F10x](#understanding-the-hal-for-STM32F10x)
    * [Naming conventions](#Naming-conventions)
 * [Customizing boardmap](#Customizing-boardmap)
    * [STM32CubeMX initialization code generator](#STM32CubeMX-initialization-code-generator)
@@ -14,11 +14,11 @@ _**Jump to section**_
    * [Configure analog channel](#Configure-analog-channel)
    * [Configure step generator timer](#Configure-step-generator-timer)
 
-# Understanding the HAL for STM32F1
+# Understanding the HAL for STM32F10x
 
 ## Naming conventions
 
-µCNC for STM32F1 is designed so that a single file defines the way the board links to the HAL interface and is then used by the core code to control the CNC machine.
+µCNC for STM32F10x is designed so that a single file defines the way the board links to the HAL interface and is then used by the core code to control the CNC machine.
 µCNC HAL uses some fixed naming conventions to map the MCU i/o to the core HAL and autogenerate the needed code.
 
 ## Naming conventions
@@ -54,7 +54,7 @@ _**Jump to section**_
 pin.
 
 # Customizing boardmap
-µCNC for STM32F1 is like for AVR but takes an extra step if you are using a board with a different STM32F1 flavor other then the STM32F103C8 used in the Blue Pill board. It's necessary to create the boiler-plate project to fit your particular MCU. If you want to use USB port it's advisable to use STM's [CubeMX tool](https://www.st.com/en/development-tools/stm32cubemx.html).
+µCNC for STM32F10x is like for AVR but takes an extra step if you are using a board with a different STM32F10x flavor other then the STM32F10x03C8 used in the Blue Pill board. It's necessary to create the boiler-plate project to fit your particular MCU. If you want to use USB port it's advisable to use STM's [CubeMX tool](https://www.st.com/en/development-tools/stm32cubemx.html).
 
 ## STM32CubeMX initialization code generator
 Generate a new project with the initialization code need to use run the code inside you microcontroller. The only thing you need to configure on this project is the XTAL pins(RCC-HSE)/System clock configuration. If using USB VCP also configure the USB port and USB device middleware needed to generate the code initialization. You don't need to configure any other pins. The mcumap_stm32f1 files will do this for you.
@@ -113,7 +113,7 @@ To activate this option to a pin just declare:
 ```
 
 All pins all repeatedly read by a soft polling routine. But for special function pins an interrupt driven event to force a reading and respective action can be also activated. This causes the response to be immediate and not depend on the pin reading routine cycle.
-STM32F1 has 16 External Interrupts that can be assign to one input of a single port. For exemple External Interrupt 0 can only be assinged to pin 0 of one of the Ports (A or B or C or ...). For Blue Pill the pin mapping can be checked [here](https://github.com/Paciente8159/uCNC/blob/master/docs/stm32-blue-pill-pinout.png).
+STM32F10x has 16 External Interrupts that can be assign to one input of a single port. For exemple External Interrupt 0 can only be assinged to pin 0 of one of the Ports (A or B or C or ...). For Blue Pill the pin mapping can be checked [here](https://github.com/Paciente8159/uCNC/blob/master/docs/stm32-blue-pill-pinout.png).
 ![Blue Pill pin mapping](https://github.com/Paciente8159/uCNC/blob/master/docs/stm32-blue-pill-pinout.png)
 
 ### External interrupt feature
@@ -153,7 +153,7 @@ _Just a quick note. Later the PWM0 is assigned to SPINDLE in the ```config.h``` 
 This is yet to develop.
 
 ## Configure step generator timer
-All step and dir pins are modified inside a timer ISR (µCNC's heartbeat). For this a **free (_unused_) 16-bit timer** inside STM32F1 must be chosen. By default Timer1 is used unless specified.
+All step and dir pins are modified inside a timer ISR (µCNC's heartbeat). For this a **free (_unused_) 16-bit timer** inside STM32F10x must be chosen. By default Timer1 is used unless specified.
 ```
 //Use TIMER1
 #define TIMER_NUMBER 2 //(2-#depends on the specific MCU)
