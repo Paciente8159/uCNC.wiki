@@ -50,7 +50,7 @@ List of Supported G-Codes since µCNC 1.0.0-beta.2:
 µCNC currently supports up to (depending on the MCU/board capabilities):
   - 6 independent axis 
   - 8* stepper step/dir drivers (6 steppers + 2 extra that can be configured to mirror 2 of the other 6 for dual drive axis)
-  - 8* limit switches (6 limit switch (one per axis) plus 2 optional axis X, Y and Z support dual endstops) (interrupt driven or soft polling)
+  - 9* limit switches (6 limit switch (one per axis) plus 3 optional axis X, Y and Z support dual endstops) (interrupt driven or soft polling)
   - 1 probe switch 
   - 1 feed hold input 
   - 1 cycle start/resume input 
