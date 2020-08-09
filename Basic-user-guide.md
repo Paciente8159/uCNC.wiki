@@ -62,7 +62,7 @@ _NOTE: For more advanced usage, the internal pull-up resistor on the limit pins 
 
 #### $7 -  Control pins invert, mask
 
-By default, the control pins are held normally-high with the MCU's internal pull-up resistor (has configured in the respective boardmap and if supported by the hardware). When a control pin is high, µCNC interprets this as triggered. This differs from Grbl's default (this way if you forget to plugin the control button/switch(NC to ground) for example the control will be active). For the opposite behavior, just invert the control pin by masking it with the appropriate int (0-255) value. The following table describes the bit in the value:
+By default, the control pins are held normally-high with the MCU's internal pull-up (has configured in the respective boardmap and if supported by the hardware). When a control pin is high, µCNC interprets this as triggered. This differs from Grbl's default (this way if you forget to plugin the control button/switch(NC to ground) for example the control will be active). For the opposite behavior, just invert the control pin by masking it with the appropriate int (0-255) value. The following table describes the bit in the value:
 
 | Bit | Limit |
 | --- | --- |
