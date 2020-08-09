@@ -127,6 +127,8 @@ If this option is enabled, when presented with a comment µCNC will output the c
 
 To check how jog works on µCNC check the [Grbl jogging wiki page](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Jogging). Jogging behavior should match Grbl.
 
+**Note: Jogging motions on STM32F10x with USB VCP has problems with realtime jog cancel command. Caution should be taken in this situation and short moves should be sent to the microcontroller.**
+
 ## µCNC laser mode
 
 µCNC is still very limited. It resumes itself to a variable spindle speed while acceleration motion is in place. Future developments will be done to this feature.
