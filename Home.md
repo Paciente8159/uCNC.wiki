@@ -20,7 +20,7 @@ Heavily inspired by the by [Grbl](https://github.com/gnea/grbl) and [LinuxCNC](h
 [![paypal](https://www.paypalobjects.com/webstatic/en_US/i/buttons/PP_logo_h_100x26.png)](https://www.paypal.me/paciente8159)
 
 ## Current µCNC status
-µCNC 1.0.0 is in Release Candidate and is stable. It can be used in production stages with care.
+µCNC 1.1.0 is stable. It can be used in production stages but take care.
 
 ### G-Codes support
 µCNC for now supports most of the RS274NGC v3:
