@@ -2,6 +2,9 @@ _µCNC for STM32F1 can be configured/customized to fit different STM32F1 powered
 
 _**Jump to section**_
 * [Understanding the HAL for STM32F1](#understanding-the-hal-for-STM32F1)
+   * [STM32CubeMX initialization code generator](#STM32CubeMX-initialization-code-generator)
+      * [Modify the startup asm file](#Modify-the-startup-asm-file)
+      * [Add µCNC to main](#Add-µCNC-to-main)
    * [Naming conventions](#Naming-conventions)
 * [Customizing boardmap](#Customizing-boardmap)
    * [Configure IO pin](#Configure-IO-pin)
@@ -26,7 +29,7 @@ Modify the generated .s file and replace all:
   - USART/UART Handler functions by `mcu_serial_isr`
   - External Interrupt Line IRQ Handler functions by `mcu_input_isr`
 
-### Add the µCNC includes and appropriate calls in the main file
+### Add µCNC to main
 Go to the `Src` folder path and open `main.c` file.
 Add the needed `#include "cnc.h"` at the beginning of the file and after the MX HAL initialization code right before the `while(1)` loop add the the two functions needed to run µCNC:
 
