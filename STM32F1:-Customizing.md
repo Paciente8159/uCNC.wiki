@@ -16,41 +16,7 @@ _**Jump to section**_
 
 # Understanding the HAL for STM32F1
 
-µCNC for STM32F1 is like for AVR but takes an extra step if you are using a board with a different STM32F1 flavor other then the STM32F103C8 used in the Blue Pill board. It's necessary to create the boiler-plate project to fit your particular MCU. If you want to use USB port it's advisable to use STM's [CubeMX tool](https://www.st.com/en/development-tools/stm32cubemx.html).
-
-## STM32CubeMX initialization code generator
-Generate a new project with the initialization code need to use run the code inside you microcontroller. The only thing you need to configure on this project is the XTAL pins(RCC-HSE)/System clock configuration. If using USB VCP also configure the USB port and USB device middleware needed to generate the code initialization. You don't need to configure any other pins. The mcumap_stm32f1 files will do this for you.
-
-After this initial step you will have a folder with all the libraries, startup code, and main file needed to run µCNC. Some minor modifications to the files are needed.
-
-### Modify the startup asm file
-Modify the generated .s file and replace all:
-  - Timer IRQ Handler functions by `mcu_timer_isr`
-  - USART/UART Handler functions by `mcu_serial_isr`
-  - External Interrupt Line IRQ Handler functions by `mcu_input_isr`
-
-### Add µCNC to main
-Go to the `Src` folder path and open `main.c` file.
-Add the needed `#include "cnc.h"` at the beginning of the file and after the MX HAL initialization code right before the `while(1)` loop add the the two functions needed to run µCNC:
-
-```
-while(1)
-{
-}
-```
-becomes
-
-```
-cnc_init();
-while(1)
-{
-   cnc_run();
-}
-```
-
 ## Naming conventions
-
-
 
 µCNC for STM32F1 is designed so that a single file defines the way the board links to the HAL interface and is then used by the core code to control the CNC machine.
 µCNC HAL uses some fixed naming conventions to map the MCU i/o to the core HAL and autogenerate the needed code.
@@ -88,6 +54,38 @@ while(1)
 pin.
 
 # Customizing boardmap
+µCNC for STM32F1 is like for AVR but takes an extra step if you are using a board with a different STM32F1 flavor other then the STM32F103C8 used in the Blue Pill board. It's necessary to create the boiler-plate project to fit your particular MCU. If you want to use USB port it's advisable to use STM's [CubeMX tool](https://www.st.com/en/development-tools/stm32cubemx.html).
+
+## STM32CubeMX initialization code generator
+Generate a new project with the initialization code need to use run the code inside you microcontroller. The only thing you need to configure on this project is the XTAL pins(RCC-HSE)/System clock configuration. If using USB VCP also configure the USB port and USB device middleware needed to generate the code initialization. You don't need to configure any other pins. The mcumap_stm32f1 files will do this for you.
+
+After this initial step you will have a folder with all the libraries, startup code, and main file needed to run µCNC. Some minor modifications to the files are needed.
+
+### Modify the startup asm file
+Modify the generated .s file and replace all:
+  - Timer IRQ Handler functions by `mcu_timer_isr`
+  - USART/UART Handler functions by `mcu_serial_isr`
+  - External Interrupt Line IRQ Handler functions by `mcu_input_isr`
+
+### Add µCNC to main
+Go to the `Src` folder path and open `main.c` file.
+Add the needed `#include "cnc.h"` at the beginning of the file and after the MX HAL initialization code right before the `while(1)` loop add the the two functions needed to run µCNC:
+
+```
+while(1)
+{
+}
+```
+becomes
+
+```
+cnc_init();
+while(1)
+{
+   cnc_run();
+}
+```
+
 Taking the ```boardmap_bluepill.h``` file inside ```uCNC\mcus\avr folder```, has an example lets walk through each section of the file.
 
 ## Configure IO pin
