@@ -42,6 +42,8 @@ List of Supported G-Codes since µCNC 1.0.0-beta.2:
   - Spindle Control: M3, M4, M5
   - Valid Non-Command Words: A, B, C, F, I, J, K, L, N, P, R, S, T, X, Y, Z
   - Valid Non-Command Words: E (used by 3D printing firmwares like [Marlin](https://github.com/MarlinFirmware/Marlin)) (currently not used)
+
+  _* also G10 L2 P28 and P30 to set homming coordinates_
 ```
 
 ### µCNC capabilities
