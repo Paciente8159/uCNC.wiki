@@ -8,3 +8,7 @@
 
 * [AVR: Customizing](https://github.com/Paciente8159/uCNC/wiki/AVR:-Customizing)
 * [AVR: Compiling](https://github.com/Paciente8159/uCNC/wiki/AVR:-Compiling)
+
+**µCNC for STM32F1**
+
+* [STM32F1: Customizing](https://github.com/Paciente8159/uCNC/wiki/STM32F1:-Customizing)
