@@ -64,13 +64,13 @@ List of Supported G-Codes since µCNC 1.0.0-beta.2:
 µCNC with a configuration similar to Grbl is be able to keep up to 30Khz step rate for a 3 axis machine on an Arduino UNO at 16Mhz. (the stated rate depends on the length of the segments too, since many short length segments don't allow full speed to be achieved).
 
 ### Current µCNC supported hardware
-µCNC initial development was done both around Arduino UNO board just like GRBL. But µCNC can also be installed in Arduino Mega (for Ramps), or similar boards (like Rambo).
+µCNC initial development was done both around Arduino UNO board just like GRBL. But µCNC can also be installed in other AVR boards like Arduino Mega (for Ramps), or similar boards (like Rambo). With v1.1.0 STM32F10x was added.
 
 I used several UNO emulators but debugging was not easy. So a kind of virtual board (Windows PC) was created to test µCNC core code independently.
 It can run on:
   - Arduino UNO
   - Arduino MEGA
-  - STM32F1 Blue Pill
+  - STM32F10x Blue Pill
   - Windows PC (used for simulation only - ISR on Windows doesn't allow to use it a real alternative)
 
 In the future µCNC will most probably be extended to:
