@@ -11,4 +11,4 @@
 
 **µCNC for STM32F1**
 
-* [STM32F1: Customizing](https://github.com/Paciente8159/uCNC/wiki/STM32F1:-Customizing)
+* [STM32F10x: Customizing](https://github.com/Paciente8159/uCNC/wiki/STM32F10x:-Customizing)
