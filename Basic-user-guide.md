@@ -100,7 +100,7 @@ Besides the existing error and alarm codes used in Grbl the following codes are 
 | ID | Alarm Code Description |
 |:-------------:|----|
 | **`10`** | Homing position with dual drive axis (auto square) was not achieved. |
-| **`11`** | Homing can not start due with an active limit alarm. |
+| **`11`** | Homing can not start due to a prior active limit alarm. |
 
 ### µCNC Push Messages
 #### Feedback Messages
