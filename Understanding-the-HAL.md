@@ -274,6 +274,6 @@ This HAL is manages the way the linear actuators and the 3D Cartesian space axis
 
 **2. Add the new kinematic library to µCNC**
 
-   * Add the new kinematic to `machine.h` file and give it an ID. Add the needed libraries to load in the `machinedefs.f` file. 
+   * Add the new kinematic to `machine.h` file and give it an ID. Add the needed libraries to load in the `machinedefs.h` file. 
 
 Now just edit the config file to specify the kinemtics file you want to use and recompile µCNC for your board.
