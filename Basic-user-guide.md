@@ -42,7 +42,7 @@ For the full list of settings by µCNC read [Grbl configuration wiki page](https
 | $7=0        | [Control pins invert, mask](#7----control-pins-invert-mask)             |
 | $11        | Junction deviation not implemented (this setting exists in the config.h has G64_MAX_ANGLE_FACTOR)       |
 | $26        | Home debounce not implemented             |
-| $32        | Laser mode not available as an EEPROM option (it's only available via config.h)             |
+| $32        | By default this option is not available. To enable this option LASER_MODE must be defined in config.h             |
 
 #### $5 -  Limit pins invert, mask
 
