@@ -132,4 +132,4 @@ To check how jog works on µCNC check the [Grbl jogging wiki page](https://githu
 
 ## µCNC laser mode
 
-Since µCNC v1.2.0 this is now fully capable of driving a laser engraver/cutter. It's possible to completely disable this feature in the cnc_config.h file
+Since µCNC v1.2.0 this is now fully capable of driving a laser engraver/cutter. For more info check the [Grbl laser mode wiki page](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Laser-Mode). It's possible to completely disable this feature in the cnc_config.h file
