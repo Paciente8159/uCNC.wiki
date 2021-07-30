@@ -4,6 +4,7 @@ These are a few Q&A that I think may be more common while using µCNC.
 _**Jump to section**_
 * [Is µCNC safe to use?](#is-%C2%B5cnc-safe-to-use)
 * [Is µCNC a direct replacement for Grbl?](#is-%C2%B5cnc-a-direct-replacement-for-grbl)
+* [µCNC is not recognized by the software I used with Grbl. How can I fix this?](#%C2%B5cnc-is-not-recognized-by-the-software-i-used-with-grbl-how-can-i-fix-this)
 * [Ok I've installed µCNC on my board but nothing is happening. What went wrong?](#ok-ive-installed-%C2%B5cnc-on-my-board-but-nothing-is-happening-what-went-wrong)
 * [µCNC is running veeeerrrryyy slooooowwww?](#%C2%B5cnc-is-running-veeeerrrryyy-slooooowwww)
 
