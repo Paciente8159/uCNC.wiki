@@ -30,8 +30,8 @@ These are the fixed names used internally:
    + ```STEP6 and STEP7``` are the output pins used as shadow registers to drive dual drive linear actuators.
 + ```DIR#``` pin defines the dir output pin that controls the linear actuator driver.
    + ```DIR0 to DIR5``` are the output pins to control the direction signal up to 6 independent drivers
-+ ```STEPPER#_EN``` pin defines the enable output pin that controls the linear actuator driver.
-   + ```STEPPER_EN to STEPPER5_EN``` are the output pins to control the enable signal up to 6 independent drivers.
++ ```STEPPER#_ENABLE``` pin defines the enable output pin that controls the linear actuator driver.
+   + ```STEPPER_ENABLE to STEPPER5_ENABLE``` are the output pins to control the enable signal up to 6 independent drivers.
 
 #### Input pins - special
 + ```LIMIT_#``` pin defines the input pin that controls end-stop switch detection.
