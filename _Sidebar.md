@@ -3,6 +3,7 @@
 * [Home](https://github.com/Paciente8159/uCNC/wiki/Home)
 * [Basic user guide](https://github.com/Paciente8159/uCNC/wiki/Basic-user-guide)
 * [Understanding the HAL](https://github.com/Paciente8159/uCNC/wiki/Understanding-the-HAL)
+* [FAQ](https://github.com/Paciente8159/uCNC/wiki/FAQ)
 
 **µCNC for AVR**
 
