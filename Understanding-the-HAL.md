@@ -7,13 +7,14 @@ _**Jump to section**_
    * [Creating the HAL for a custom kinematics](#Creating-the-HAL-for-a-custom-kinematics)
 
 # µCNC HAL (Hardware Abstraction Layer)
-µCNC has two HAL. The first is the microcontroller HAL. It provides the abstraction layer needed to use all the core functionalities in any microcontroller/PC board. The second one is the kinematics HAL that translates how the machine converts linear actuators/steps in to Cartesian space coordinates and the mechanical motions of the machines.
+µCNC has two HAL. The first is the microcontroller HAL. It provides the abstraction layer needed to use all the core functionalities in any microcontroller/PC board. The second one is the kinematics HAL that translates how the machine converts linear actuators/steps in to cartesian space coordinates and the mechanical motions of the machines.
 In this page we will be looking at the different possibilities and configurations for both HAL's.
 
 ## The microcontroller HAL
 This HAL is actually composed of two parts. The MCU and the board/kit. 
    * The MCU defines all the basic functions required by the µCNC to write and read on and from the microcontroller I/O. These functions include for example how to set or clear an output pin or read from an input pin.
    * The board contains all the definitions needed to map the µCNC internal named pins to the microcontroller physical pins.
+   * From v1.2.0 on there is a general cnc_hal_config.h file that allows to connect the general purpose pins to certain modules or functionalities. This allows the user to costumize µCNC for custom needs.
 
 The way to implement/code this completely free. The only thing µCNC needs to know is that when it want's to set the step pin of motor 0 high it has to call: 
 ```mcu_set_output(STEP0);```
@@ -28,9 +29,8 @@ These are the fixed names used internally:
    + ```STEP6 and STEP7``` are the output pins used as shadow registers to drive dual drive linear actuators.
 + ```DIR#``` pin defines the dir output pin that controls the linear actuator driver.
    + ```DIR0 to DIR5``` are the output pins to control the direction signal up to 6 independent drivers
-+ ```STEP#_EN``` pin defines the enable output pin that controls the linear actuator driver.
-   + ```STEP0_EN to STEP5_EN``` are the output pins to control the enable signal up to 6 independent drivers.
-+ ```TX``` pin defines the UART port tx pin.
++ ```STEPPER#_EN``` pin defines the enable output pin that controls the linear actuator driver.
+   + ```STEPPER_EN to STEPPER5_EN``` are the output pins to control the enable signal up to 6 independent drivers.
 
 #### Output pins - generic
 + ```PWM#``` pin defines a pwm output pin.
@@ -43,7 +43,12 @@ These are the fixed names used internally:
    + ```LIMIT_X```, ```LIMIT_Y```, ```LIMIT_Z```, ```LIMIT_A```, ```LIMIT_B```, ```LIMIT_C```, ```LIMIT_X2```, ```LIMIT_Y2``` and ```LIMIT_Z2```.
 + ```ESTOP```, ```SAFETY_DOOR```, ```FHOLD``` and ```CS_RES``` pin defines the input pins that controls user actions and safety features.
 + ```PROBE``` pin defines the input pin used for probing and tool length detection.
-+ ```RX``` pin defines the UART port rx. 
+
+#### COM pins - special
++ ```TX``` pin defines the UART port tx pin.
++ ```RX``` pin defines the UART port rx.
++ ```USB_DP``` pin defines the USB D+ port pin.
++ ```USB_DM``` pin defines the USB D- port pin.
 
 #### Input pins - generic
 + ```ANALOG#``` pin defines an analog input pin.
@@ -122,13 +127,13 @@ Before creating a custom HAL for a custom board/microcontroller the microcontrol
    ```
 
    ```
-   //enables the TX interrupt (send char register is empty is) if using UART/USART hardware. If using other comunication methods (like USB CDC/VCP) this is not used. 
-   void mcu_start_send(void);
+   //indicates if the MCU is ready to send the next char over the COM port. 
+   void mcu_tx_ready(void);
    ```
 
    ```
-   //disables the TX interrupt (send char register is empty is) if using UART/USART hardware. If using other comunication methods (like USB CDC/VCP) this is not used. 
-   void mcu_stop_send(void);
+   //indicates if the MCU has a char in the COM port ready to be read. 
+   void mcu_rx_ready(void);
    ```
 
    ```
@@ -158,17 +163,31 @@ Before creating a custom HAL for a custom board/microcontroller the microcontrol
 
    ```
    //starts the timer interrupt at a given frequency
-   void mcu_start_step_ISR(uint16_t ticks, uint8_t prescaller);
+   void mcu_start_itp_isr(uint16_t ticks, uint8_t prescaller);
    ```
 
    ```
    //modifies the timer interrupt at a given frequency
-   void mcu_change_step_ISR(uint16_t ticks, uint8_t prescaller);
+   void mcu_change_itp_isr(uint16_t ticks, uint8_t prescaller);
    ```
 
    ```
    //stops the timer interrupt
-   void mcu_step_stop_ISR(void);
+   void mcu_stop_itp_isr(void);
+   ```
+
+   ```
+   //gets the MCU running time in milliseconds.
+   uint32_t mcu_millis();
+   ```
+
+   ```
+   //runs all internal tasks of the MCU.
+   //for the moment these are:
+   // - if USB is enabled and MCU uses tinyUSB framework run tinyUSB tud_task
+   // - if ENABLE_SYNC_RX is enabled check if there are any chars in the rx transmitter (or the tinyUSB buffer) and read them to the serial_rx_isr
+   // - if ENABLE_SYNC_TX is enabled check if serial_tx_empty is false and run serial_tx_isr
+   void mcu_dotasks(void);
    ```
 
    ```
@@ -180,6 +199,13 @@ Before creating a custom HAL for a custom board/microcontroller the microcontrol
    //writes a byte to the non volatile memory at a given address
    void mcu_eeprom_putc(uint16_t address, uint8_t value);
    ```
+
+  Internally the implementation of the MCU must:
+    - use a interrupt timer to call itp_step_isr() and itp_step_reset_isr() alternately (evenly spaced)
+    - use a 1ms interrupt timer or RTC to generate the running time and call pid_update_isr()
+    - if a hardware USART/UART is used for communications, a RX interrupt that calls serial_rx_isr(unsigned char c) with the received char
+    - if a hardware USART/UART and async TX is used, an interrupt on TX empty that calls serial_tx_isr()
+    - if interruptible inputs are used they appropriately call io_limits_isr(), io_controls_isr(), io_probe_isr() and encoders_isr()
 
    **2. Map all µCNC internal pin names to I/O pins**
 
@@ -214,7 +240,7 @@ void main(void)
 ## The kinematics HAL
 This HAL is manages the way the linear actuators and the 3D Cartesian space axis relate to each other. 
    * Converts the steps in to X,Y,Z,A,B,C coordinates and back.
-   * Converts any X,Y,Z transformation to compensate for non perpendicular axis (unskew) and back.
+   * Converts any X,Y,Z transformation to compensate for non perpendicular axis (un-skew) and back.
    * Defines the order of the axis movements when homing.
 
 ### Creating the HAL for a custom kinematics
@@ -250,6 +276,7 @@ This HAL is manages the way the linear actuators and the 3D Cartesian space axis
    ```
    
    ```
+   // this is currently deprecated and may be removed in next versions
    /*
    	In dual drive machines this translates which drive is locked when a particular limit switch is triggered during homing motion
    */
@@ -274,6 +301,6 @@ This HAL is manages the way the linear actuators and the 3D Cartesian space axis
 
 **2. Add the new kinematic library to µCNC**
 
-   * Add the new kinematic to `machine.h` file and give it an ID. Add the needed libraries to load in the `machinedefs.h` file. 
+   * Add the new kinematic to `kinematics.h` file and give it an ID. Add the needed libraries to load in the `kinematicdefs.h` file. 
 
 Now just edit the config file to specify the kinemtics file you want to use and recompile µCNC for your board.
