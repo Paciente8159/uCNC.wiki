@@ -24,22 +24,26 @@ _**Jump to section**_
    + ```STEP6 and STEP7``` are the output pins used as shadow registers to drive dual drive linear actuators.
 + ```DIR#``` pin defines the dir output pin that controls the linear actuator driver.
    + ```DIR0 to DIR5``` are the output pins to control the direction signal up to 6 independent drivers
-+ ```STEPPER#_ENABLE``` pin defines the enable output pin that controls the linear actuator driver.
-   + ```STEPPER_ENABLE to STEPPER5_ENABLE``` are the output pins to control the enable signal up to 6 independent drivers.
-+ ```TX``` pin defines the UART port tx pin.
-
-### Output pins - generic
-+ ```PWM#``` pin defines a pwm output pin.
-   + ```PWM0 to PWM15``` are the pwm output pins.
-+ ```DOUT#``` pin defines a generic output pin.
-   + ```DOUT0 to DOUT15``` are the generic output pins.
++ ```STEPPER#_EN``` pin defines the enable output pin that controls the linear actuator driver.
+   + ```STEPPER_EN to STEPPER5_EN``` are the output pins to control the enable signal up to 6 independent drivers.
 
 ### Input pins - special
 + ```LIMIT_#``` pin defines the input pin that controls end-stop switch detection.
    + ```LIMIT_X```, ```LIMIT_Y```, ```LIMIT_Z```, ```LIMIT_A```, ```LIMIT_B```, ```LIMIT_C```, ```LIMIT_X2```, ```LIMIT_Y2``` and ```LIMIT_Z2```.
 + ```ESTOP```, ```SAFETY_DOOR```, ```FHOLD``` and ```CS_RES``` pin defines the input pins that controls user actions and safety features.
 + ```PROBE``` pin defines the input pin used for probing and tool length detection.
-+ ```RX``` pin defines the UART port rx. 
+
+### COM pins - special
++ ```TX``` pin defines the UART port tx pin.
++ ```RX``` pin defines the UART port rx.
++ ```USB_DP``` pin defines the USB D+ port pin.
++ ```USB_DM``` pin defines the USB D- port pin.
+
+### Output pins - generic
++ ```PWM#``` pin defines a pwm output pin.
+   + ```PWM0 to PWM15``` are the pwm output pins.
++ ```DOUT#``` pin defines a generic output pin.
+   + ```DOUT0 to DOUT15``` are the generic output pins.
 
 ### Input pins - generic
 + ```ANALOG#``` pin defines an analog input pin.
@@ -49,7 +53,7 @@ _**Jump to section**_
 pin.
 
 # Customizing boardmap
-Taking the ```boardmap_grbl.h``` file inside ```uCNC\mcus\avr folder```, has an example lets walk through each section of the file.
+Taking the ```boardmap_grbl.h``` file inside ```src\hal\boards\avr folder```, has an example lets walk through each section of the file.
 
 ## Configure IO pin
 An HAL pin need to be mapped to a physical IO pin. The way this is done is by defining the IO PORT and BIT. This must be performed for **every** used pin
@@ -120,7 +124,7 @@ Although not used anywhere inside µCNC reading analog pins is possible. Beside 
 #define ANALOG0_BIT 4
 #define ANALOG0_PORT C
 #define ANALOG0_CHANNEL 4 //AVR channel 4
-#define ANALOG0_PRESC 7 //set a value from 0 (prescaller 1) to 7 (prescaller (2^7=128)
+#define ANALOG0_PRESC 0 //set a value from 0 (prescaller 1) to 7 (prescaller (2^7=128)
 ```
 To make a read just do
 ```
@@ -129,6 +133,11 @@ uint8_t value = mcu_get_analog(ANALOG0);
 ## Configure step generator timer
 All step and dir pins are modified inside a timer ISR (µCNC's heartbeat). For this a **free (_unused_) 16-bit timer** inside AVR must be chosen. By default Timer1 is used unless specified.
 ```
-//Use TIMER1
-#define TIMER_NUMBER 1 //(1-#depends on the specific MCU)
+//Setup the Step Timer used has the heartbeat for µCNC
+//Timer 1 is used by default
+#define ITP_TIMER 1
+
+//Setup the RTC Timer used by µCNC to provide an (mostly) accurate time base for all time dependent functions
+//Timer 0 is set by default
+#define RTC_TIMER 0
 ```
