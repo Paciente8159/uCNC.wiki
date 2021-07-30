@@ -21,9 +21,9 @@ For the full list of supported commands by µCNC read [Grbl's configurations wik
 
 ### µCNC gcode commands
 
-* ```G10 L20 Pn``` - Is not supported by µCNC. Grbl states that ```G10 L20 Pn``` is part of the NIST RS274NGC standard. But reading the document I didn't find this definition, so L20 is not accepted as part of G10 syntax. Only ```G10 L2 Pn``` commands are accepted. Also to store homing coordinates in EEPROM ```G10 L2 P28``` and ```EEPROM G10 L2 P30``` are supported.
-* ```G28.1``` - Is not supported by µCNC. The same effect is achieved by doing a ```G10 L2 P28``` command as stated above. To match Grbl's interface this will also be extended soon.
-* ```G30.1``` - Is not supported by µCNC. The same effect is achieved by doing a ```G10 L2 P30``` command as stated above. To match Grbl's interface this will also be extended soon.
+* ```G10 L20 Pn``` - Is not supported by µCNC. Grbl states that ```G10 L20 Pn``` is part of the NIST RS274NGC standard. But reading the document I didn't find this definition, so L20 is not accepted as part of G10 syntax. Only ```G10 L2 Pn``` commands are accepted. Also to store homing coordinates in EEPROM ```G10 L2 P28``` and ```EEPROM G10 L2 P30``` are supported. This is more inline with the NIST RS274NGC standard.
+* ```G28.1``` - Is not supported by µCNC. The same effect is achieved by doing a ```G10 L2 P28``` command as stated above. To match Grbl's interface this may be added later on.
+* ```G30.1``` - Is not supported by µCNC. The same effect is achieved by doing a ```G10 L2 P30``` command as stated above. To match Grbl's interface this may be added later on.
 * ```G91.1 (relative IJK in arc commands)``` - Is not supported by µCNC. This is not part of the NIST RS274NGC standard. 
 * ```G92.1``` - Is supported by µCNC. This cancels offset coordinate systems and resets the offset parameters as defined by RS274.
 * ```G92.2``` - Is supported by µCNC. This cancels offset coordinate systems but do not reset parameters as defined by RS274. 
@@ -37,12 +37,10 @@ For the full list of settings by µCNC read [Grbl configuration wiki page](https
 
 | Settings and sample values | Description |
 | --- | --- |
-| $0=30000         | Maximum step rate allowed (not used)      |
+| $0=30000         | Instead of the Step pulse in microseconds this stores the maximum step rate allowed      |
 | $5=0         | [Limit pins invert, mask](#5----limit-pins-invert-mask)       |
 | $7=0        | [Control pins invert, mask](#7----control-pins-invert-mask)             |
-| $11        | Junction deviation not implemented (this setting exists in the config.h has G64_MAX_ANGLE_FACTOR)       |
-| $26        | Home debounce not implemented             |
-| $32        | By default this option is not available. To enable this option LASER_MODE must be defined in config.h             |
+| $11        | Junction deviation not implemented. Instead the juntion cosine factor is used (value must be set between -1.0 and 1.0 If set to 0.0 is the same as exact path mode (G61) and -1.0 is the same as exact stop mode (G61.1))       |
 
 #### $5 -  Limit pins invert, mask
 
@@ -96,6 +94,9 @@ Besides the existing error and alarm codes used in Grbl the following codes are 
 | **`39`** | A comment is in an invalid format. |
 | **`40`** | An invalid tool number was chosen. |
 | **`41`** | Issued motion command (except G0) without setting the feed rate. |
+| **`42`** | Failed to write settings to non volatile memory (programming error). |
+| **`43`** | Failed to write settings to non volatile memory (write protected). |
+| **`255`** | A critical failure of some sort has happen. This can be any failure of a safety mechanism in the interlocking loop check. |
 
 #### Alarms
 | ID | Alarm Code Description |
@@ -131,4 +132,4 @@ To check how jog works on µCNC check the [Grbl jogging wiki page](https://githu
 
 ## µCNC laser mode
 
-µCNC is still very limited. It resumes itself to a variable spindle speed while acceleration motion is in place. Future developments will be done to this feature.
+Since µCNC v1.2.0 this is now fully capable of driving a laser engraver/cutter. It's possible to completely disable this feature in the cnc_config.h file
