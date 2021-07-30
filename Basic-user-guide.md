@@ -121,14 +121,12 @@ If this option is enabled, when presented with a comment µCNC will output the c
    - `P` the probe pin.
    - `D H R` the door, hold, emergency-stop, respectively.
 
-   _Note: Start-Resume pin does not have a status flag as in Grbl. Emergency stop_  
+   _Note: Start-Resume pin does not have a status flag as in Grbl._  
    _Note2: Grbl reset pin in µCNC is replaced by Emergency stop._ 
 
 ## µCNC jogging
 
 To check how jog works on µCNC check the [Grbl jogging wiki page](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Jogging). Jogging behavior should match Grbl.
-
-**Note**: _Jogging motions on STM32F10x with USB VCP has problems with realtime jog cancel command. Caution should be taken in this situation and short moves should be sent to the microcontroller._
 
 ## µCNC laser mode
 
