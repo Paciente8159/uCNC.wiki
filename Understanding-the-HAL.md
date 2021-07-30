@@ -14,7 +14,7 @@ In this page we will be looking at the different possibilities and configuration
 This HAL is actually composed of two parts. The MCU and the board/kit. 
    * The MCU defines all the basic functions required by the µCNC to write and read on and from the microcontroller I/O. These functions include for example how to set or clear an output pin or read from an input pin.
    * The board contains all the definitions needed to map the µCNC internal named pins to the microcontroller physical pins.
-   * From v1.2.0 on there is a general cnc_hal_config.h file that allows to connect the general purpose pins to certain modules or functionalities. This allows the user to costumize µCNC for custom needs.
+   * From v1.2.0 on there is a general cnc_hal_config.h file that allows to connect the general purpose pins to certain modules or functionalities. This allows the user to customize µCNC for custom needs.
 
 The way to implement/code this completely free. The only thing µCNC needs to know is that when it want's to set the step pin of motor 0 high it has to call: 
 ```mcu_set_output(STEP0);```
@@ -32,12 +32,6 @@ These are the fixed names used internally:
 + ```STEPPER#_EN``` pin defines the enable output pin that controls the linear actuator driver.
    + ```STEPPER_EN to STEPPER5_EN``` are the output pins to control the enable signal up to 6 independent drivers.
 
-#### Output pins - generic
-+ ```PWM#``` pin defines a pwm output pin.
-   + ```PWM0 to PWM15``` are the pwm output pins.
-+ ```DOUT#``` pin defines a generic output pin.
-   + ```DOUT0 to DOUT15``` are the generic output pins.
-
 #### Input pins - special
 + ```LIMIT_#``` pin defines the input pin that controls end-stop switch detection.
    + ```LIMIT_X```, ```LIMIT_Y```, ```LIMIT_Z```, ```LIMIT_A```, ```LIMIT_B```, ```LIMIT_C```, ```LIMIT_X2```, ```LIMIT_Y2``` and ```LIMIT_Z2```.
@@ -49,6 +43,12 @@ These are the fixed names used internally:
 + ```RX``` pin defines the UART port rx.
 + ```USB_DP``` pin defines the USB D+ port pin.
 + ```USB_DM``` pin defines the USB D- port pin.
+
+#### Output pins - generic
++ ```PWM#``` pin defines a pwm output pin.
+   + ```PWM0 to PWM15``` are the pwm output pins.
++ ```DOUT#``` pin defines a generic output pin.
+   + ```DOUT0 to DOUT15``` are the generic output pins.
 
 #### Input pins - generic
 + ```ANALOG#``` pin defines an analog input pin.
@@ -213,7 +213,7 @@ Before creating a custom HAL for a custom board/microcontroller the microcontrol
 
    **3. Add the new board and mcu libraries to µCNC**
 
-   * The mcu to the `mcus.h` file and give it an ID. Add the needed libraries to load if the MCU is choosen in the `mcudefs.f` file. 
+   * The mcu to the `mcus.h` file and give it an ID. Add the needed libraries to load if the MCU is chosen in the `mcudefs.f` file. 
    * Execute the same steps above for files `boards.h` and `boarddefs.h`
    
    **4. Create the project and build**
