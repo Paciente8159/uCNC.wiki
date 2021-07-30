@@ -29,22 +29,26 @@ _**Jump to section**_
    + ```STEP6 and STEP7``` are the output pins used as shadow registers to drive dual drive linear actuators.
 + ```DIR#``` pin defines the dir output pin that controls the linear actuator driver.
    + ```DIR0 to DIR5``` are the output pins to control the direction signal up to 6 independent drivers
-+ ```STEP#_EN``` pin defines the enable output pin that controls the linear actuator driver.
-   + ```STEP0_EN to STEP5_EN``` are the output pins to control the enable signal up to 6 independent drivers.
-+ ```TX``` pin defines the UART port tx pin.
-
-### Output pins - generic
-+ ```PWM#``` pin defines a pwm output pin.
-   + ```PWM0 to PWM15``` are the pwm output pins.
-+ ```DOUT#``` pin defines a generic output pin.
-   + ```DOUT0 to DOUT15``` are the generic output pins.
++ ```STEPPER#_EN``` pin defines the enable output pin that controls the linear actuator driver.
+   + ```STEPPER_EN to STEPPER5_EN``` are the output pins to control the enable signal up to 6 independent drivers.
 
 ### Input pins - special
 + ```LIMIT_#``` pin defines the input pin that controls end-stop switch detection.
    + ```LIMIT_X```, ```LIMIT_Y```, ```LIMIT_Z```, ```LIMIT_A```, ```LIMIT_B```, ```LIMIT_C```, ```LIMIT_X2```, ```LIMIT_Y2``` and ```LIMIT_Z2```.
 + ```ESTOP```, ```SAFETY_DOOR```, ```FHOLD``` and ```CS_RES``` pin defines the input pins that controls user actions and safety features.
 + ```PROBE``` pin defines the input pin used for probing and tool length detection.
-+ ```RX``` pin defines the UART port rx. 
+
+### COM pins - special
++ ```TX``` pin defines the UART port tx pin.
++ ```RX``` pin defines the UART port rx.
++ ```USB_DP``` pin defines the USB D+ port pin.
++ ```USB_DM``` pin defines the USB D- port pin.
+
+### Output pins - generic
++ ```PWM#``` pin defines a pwm output pin.
+   + ```PWM0 to PWM15``` are the pwm output pins.
++ ```DOUT#``` pin defines a generic output pin.
+   + ```DOUT0 to DOUT15``` are the generic output pins.
 
 ### Input pins - generic
 + ```ANALOG#``` pin defines an analog input pin.
@@ -54,39 +58,9 @@ _**Jump to section**_
 pin.
 
 # Customizing boardmap
-µCNC for STM32F10x is like for AVR but takes an extra step if you are using a board with a different STM32F10x flavor other then the STM32F10x03C8 used in the Blue Pill board. It's necessary to create the boiler-plate project to fit your particular MCU. If you want to use USB port it's advisable to use STM's [CubeMX tool](https://www.st.com/en/development-tools/stm32cubemx.html).
-
-## STM32CubeMX initialization code generator
-Generate a new project with the initialization code need to use run the code inside you microcontroller. The only thing you need to configure on this project is the XTAL pins(RCC-HSE)/System clock configuration. If using USB VCP also configure the USB port and USB device middleware needed to generate the code initialization. You don't need to configure any other pins. The mcumap_stm32f1 files will do this for you.
-
-After this initial step you will have a folder with all the libraries, startup code, and main file needed to run µCNC. Some minor modifications to the files are needed.
-
-### Modify the startup asm file
-Modify the generated .s file and replace all:
-  - Timer IRQ Handler functions by `mcu_timer_isr`
-  - USART/UART Handler functions by `mcu_serial_isr`
-  - External Interrupt Line IRQ Handler functions by `mcu_input_isr`
-
-### Add µCNC to main
-Go to the `Src` folder path and open `main.c` file.
-Add the needed `#include "cnc.h"` at the beginning of the file and after the MX HAL initialization code right before the `while(1)` loop add the the two functions needed to run µCNC:
-
-```
-while(1)
-{
-}
-```
-becomes
-
-```
-cnc_init();
-while(1)
-{
-   cnc_run();
-}
-```
-
-Taking the ```boardmap_bluepill.h``` file inside ```uCNC\mcus\avr folder```, has an example lets walk through each section of the file.
+µCNC for STM32F10x is like for AVR but takes an extra step if you are using a board with a different STM32F10x flavor other then the STM32F10x03C8 used in the Blue Pill board. It's necessary to create the boiler-plate project to fit your particular MCU. The Blue Pill source code is a good example on how to implement this. It's mostly written in plain C and it's mainly bare-metal (no vendor HAL or middleware).
+The only stack used is the tinyUSB library for the USB VCP port that works on a wide range of MCU's.
+The pinout configuration follows (almost all of) the STM32 Grbl pinout.
 
 ## Configure IO pin
 An HAL pin need to be mapped to a physical IO pin. The way this is done is by defining the IO PORT and BIT. This must be performed for **every** used pin
@@ -113,7 +87,7 @@ To activate this option to a pin just declare:
 ```
 
 All pins all repeatedly read by a soft polling routine. But for special function pins an interrupt driven event to force a reading and respective action can be also activated. This causes the response to be immediate and not depend on the pin reading routine cycle.
-STM32F10x has 16 External Interrupts that can be assign to one input of a single port. For exemple External Interrupt 0 can only be assinged to pin 0 of one of the Ports (A or B or C or ...). For Blue Pill the pin mapping can be checked [here](https://github.com/Paciente8159/uCNC/blob/master/docs/stm32-blue-pill-pinout.png).
+STM32F10x has 16 External Interrupts that can be assign to one input of a single port. For example External Interrupt 0 can only be assigned to pin 0 of one of the Ports (A or B or C or ...). For Blue Pill the pin mapping can be checked [here](https://github.com/Paciente8159/uCNC/blob/master/docs/stm32-blue-pill-pinout.png).
 ![Blue Pill pin mapping](https://github.com/Paciente8159/uCNC/blob/master/docs/stm32-blue-pill-pinout.png)
 
 ### External interrupt feature
@@ -126,16 +100,30 @@ For example:
 ``` 
 
 ## Configure communications
-By default Blue Pill uses the internal USB hardware capabilities and a CDC/VCP infraestructure provided by STM32CubeMX to create a virtual COM port used to send and receive commands. 
+By default Blue Pill uses the internal USB hardware capabilities and a CDC/VCP infrastructure provided by STM32CubeMX to create a virtual COM port used to send and receive commands. 
 Besides that there is the possibility to use a common USART/UART port has the communication port of µCNC.
-Besides configuring TX and RX pin, the number of the used USART/UART port must also be defined. The value must be equal to the USART port number. This will make µCNC use the USART port instead of USB VCP.
+Besides configuring TX and RX pin, the number of the used USART/UART port must also be defined. The value must be equal to the USART port number. This will make µCNC use the USART port instead of USB VCP at the expense of a stepper pinout.
 ```
-//Use USART1 
-#define TX_BIT 9 
-#define TX_PORT A 
-#define RX_BIT 10 
-#define RX_PORT A 
-#define COM_PORT 1 //(USART1)
+//On the STM32 always use sync TX UART (async doesn't work well)
+#ifdef COM_PORT
+#define TX_BIT 9
+#define TX_PORT A
+#define RX_BIT 10
+#define RX_PORT A
+#else
+#define USB_DM_BIT 11
+#define USB_DM_PORT A
+#define USB_DP_BIT 12
+#define USB_DP_PORT A
+#define STEP4_BIT 3	   //assigns STEP4 pin
+#define STEP4_PORT A   //assigns STEP4 port
+#define DIR4_BIT 7	   //assigns DIR4 pin
+#define DIR4_PORT A	   //assigns DIR4 port
+#define LIMIT_B_BIT 11 //assigns LIMIT_A pin
+#define LIMIT_B_PORT B //assigns LIMIT_A port
+#define LIMIT_B_PULLUP
+#define LIMIT_B_ISR
+#endif
 ```
 
 ## Configure pwm clock
@@ -147,7 +135,6 @@ To configure the pwm clock, the used channel and timer must be supplied. To find
 #define PWM0_CHANNEL 1 
 #define PWM0_TIMER 1 
 ```
-_Just a quick note. Later the PWM0 is assigned to SPINDLE in the ```config.h``` but this the side of the code connection to the HAL._
 
 ## Configure analog channel
 This is yet to develop.
@@ -155,7 +142,7 @@ This is yet to develop.
 ## Configure step generator timer
 All step and dir pins are modified inside a timer ISR (µCNC's heartbeat). For this a **free (_unused_) 16-bit timer** inside STM32F10x must be chosen. By default Timer1 is used unless specified.
 ```
-//Use TIMER1
-#define TIMER_NUMBER 2 //(2-#depends on the specific MCU)
+//Use TIMER2
+#define ITP_TIMER 2 //(2-#depends on the specific MCU)
 ```
 In this example we used Timer2 since Timer1 was already in use by PWM0.
