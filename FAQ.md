@@ -19,7 +19,7 @@ _**Jump to section**_
   - If you installed the precompiled version available here then the startup message is with the µCNC name. Some interface software (like Candle, Candle2, and UGS) expect the Grbl startup message instead. If so µCNC needs to be recompiled with option EMULATE_GRBL_STARTUP enabled (cnc_config.h).
 
 ### µCNC is not recognized by the software I used with Grbl. How can I fix this?
-  - As stated above if you installed the precompiled version available here then the startup message is with the µCNC name. Some interface software (like Candle, Candle2, and UGS) expect the Grbl startup message instead. If so µCNC needs to be recompiled with option EMULATE_GRBL_STARTUP enabled (cnc_config.h). This option actually also forces some of the messages of µCNC to be more Grbl compliant, like the report status message for configurations with less then 3 axis for example.
+  - As stated above if you installed the precompiled version available here then the startup message is with the µCNC name. Some interface software (like Candle, Candle2, and UGS) expect the Grbl startup message instead. If so µCNC needs to be recompiled with option EMULATE_GRBL_STARTUP enabled (cnc_config.h). This option actually also forces some of the messages of µCNC to be more Grbl compliant, like the report status message for configurations with less then 3 axis for example. LaserGRBL or OpenCNCPilot for example have no with this.
 
 ### Ok I've installed µCNC on my board but nothing is happening. What went wrong?
   - If you used a pre-compiled version, as a safety feature all limits and control input pins are pulled high by internal resistors. If µCNC is not wired all limits and control alarms will be active including de Emergency-Stop (ESTOP) input.
