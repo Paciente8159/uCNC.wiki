@@ -5,6 +5,7 @@ _**Jump to section**_
    * [Creating the HAL for a custom MCU](#Creating-the-HAL-for-a-custom-MCU)
 * [The kinematics HAL](#The-kinematics-HAL)
    * [Creating the HAL for a custom kinematics](#Creating-the-HAL-for-a-custom-kinematics)
+* [The new HAL config file](#The-new-HAL-config-file)
 
 # µCNC HAL (Hardware Abstraction Layer)
 µCNC has two HAL. The first is the microcontroller HAL. It provides the abstraction layer needed to use all the core functionalities in any microcontroller/PC board. The second one is the kinematics HAL that translates how the machine converts linear actuators/steps in to cartesian space coordinates and the mechanical motions of the machines.
@@ -305,7 +306,7 @@ This HAL is manages the way the linear actuators and the 3D Cartesian space axis
 
 Now just edit the config file to specify the kinemtics file you want to use and recompile µCNC for your board.
 
-## The new µCNC HAL config file
+## The new HAL config file
 This new HAL config file that is introduced in version 1.2.0 is manages the way the generic (and in some particular cases the special pins too) connect to the desired functions or modules.
 For example:
    * It's possible to assign the spindle PWM and dir pins any PWM and DOUT pins
