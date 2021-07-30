@@ -17,7 +17,7 @@ _**Jump to section**_
   - In terms of settings configuration $0 is max step rate and not step pulse in ms, so for UNO the change is from value 10 to 30000. Everything else should be ok. Eventually $5 and $7 may need adjusting for inverting the limits and controls inputs depending on your wiring.
   - If you installed the precompiled version available here then the startup message is with the µCNC name. Some interface software (like Candle, Candle2, and UGS) expect the Grbl startup message instead. If so µCNC needs to be recompiled with option EMULATE_GRBL_STARTUP enabled (cnc_config.h).
 
-### Is µCNC is not recognized by the software I used with Grbl?
+### µCNC is not recognized by the software I used with Grbl. How can I fix this?
   - As stated above if you installed the precompiled version available here then the startup message is with the µCNC name. Some interface software (like Candle, Candle2, and UGS) expect the Grbl startup message instead. If so µCNC needs to be recompiled with option EMULATE_GRBL_STARTUP enabled (cnc_config.h). This option actually also forces some of the messages of µCNC to be more Grbl compliant, like the report status message for configurations with less then 3 axis for example.
 
 ### Ok I've installed µCNC on my board but nothing is happening. What went wrong?
