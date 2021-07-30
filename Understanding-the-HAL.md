@@ -304,3 +304,13 @@ This HAL is manages the way the linear actuators and the 3D Cartesian space axis
    * Add the new kinematic to `kinematics.h` file and give it an ID. Add the needed libraries to load in the `kinematicdefs.h` file. 
 
 Now just edit the config file to specify the kinemtics file you want to use and recompile µCNC for your board.
+
+## The new µCNC HAL config file
+This new HAL config file that is introduced in version 1.2.0 is manages the way the generic (and in some particular cases the special pins too) connect to the desired functions or modules.
+For example:
+   * It's possible to assign the spindle PWM and dir pins any PWM and DOUT pins
+   * It's possible add a close loop PID feedback from an ANALOG input to a PWM output (for example spindle closed loop speed control)
+   * It's possible to assign any encoder module to any DIN pins
+   * It's possible to assign any PID module to any PWM pins
+
+This is still the first version of this new HAL configuration and new modules may come in the feature to expand the flexibility of µCNC.
