@@ -97,7 +97,7 @@ For example:
 ``` 
 
 ### External interrupt feature
-To activate an INT# interrupt on an input pin just define the ISR to be the negative value of the (# + 1). For example (from boardmap file for RAMPS) to active INT5 interrupt feature avaliable on pin E5 that is assigned to LIMIT_X just declare:
+To activate an INT# interrupt on an input pin just define the ISR to be the negative value of the (# + 1). For example (from boardmap file for RAMPS) to active INT5 interrupt feature available on pin E5 that is assigned to LIMIT_X just declare:
 ```
 //activate external interrupt feature on LIMIT_X that is tight to IO pin E5
 #define LIMIT_X_ISR -6 //INT<5> ISR => -(5 + 1)
