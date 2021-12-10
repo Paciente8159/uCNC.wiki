@@ -76,6 +76,14 @@ By default, the control pins are held normally-high with the MCU's internal pull
 
 _NOTE: For more advanced usage, the internal pull-up resistor on the limit pins may be disabled in boardmap file that matches your board._
 
+A new set of commands allow a more granular control over the settings stored in EEPROM/Flash to prevent wearing (optional build config `ENABLE_SETTING_EXTRA_CMDS`).
+When enabled all Grbl [$x=val](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Commands#and-xval---view-and-write-grbl-settings) are only changed in SRAM.
+3 additional commands are added:
+
+#### $SS - Settings save. This stores all values to EEPROM/Flash.
+#### $SL - Settings load. This loads all values from EEPROM/Flash.
+#### $SR - Settings reset. This loads all default values from ROM.
+
 ## µCNC interface
 
 µCNC's interface is very similar to Grbl but some features are not yet implemented or have extra codes. The full list of interface messages can be check at [Grbl interface wiki page](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Interface). The following messages, errors and reports don't match Grbl.
