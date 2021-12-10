@@ -76,7 +76,7 @@ By default, the control pins are held normally-high with the MCU's internal pull
 
 _NOTE: For more advanced usage, the internal pull-up resistor on the limit pins may be disabled in boardmap file that matches your board._
 
-A new set of commands allow a more granular control over the settings stored in EEPROM/Flash to prevent wearing (optional build config `ENABLE_SETTING_EXTRA_CMDS`).
+A new set of commands allow a more granular control over the settings stored in EEPROM/Flash to prevent wearing (optional build config `ENABLE_SETTING_EXTRA_CMDS` in cnc_config.h).
 When enabled all Grbl [`$x=val`](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Commands#and-xval---view-and-write-grbl-settings) are only changed in SRAM.
 3 additional commands are added:
 
