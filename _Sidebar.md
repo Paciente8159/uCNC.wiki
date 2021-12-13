@@ -14,3 +14,8 @@
 
 * [STM32F10x: Customizing](https://github.com/Paciente8159/uCNC/wiki/STM32F10x:-Customizing)
 * [STM32F10x: Compiling](https://github.com/Paciente8159/uCNC/wiki/STM32F10x:-Compiling)
+
+**µCNC for SAMD21**
+
+* [SAMD21: Customizing](https://github.com/Paciente8159/uCNC/wiki/SAMD21:-Customizing)
+* [SAMD21: Compiling](https://github.com/Paciente8159/uCNC/wiki/SAMD21:-Compiling)
