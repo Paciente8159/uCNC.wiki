@@ -1,11 +1,6 @@
-_µCNC for STM32F10x can be built in several ways of ways_
+_µCNC for STM32F10x can be built this way_
 
 ## Method one - using an IDE
-
-If using STM32CubeMX a project file for several IDE can also be generated. Follow the instruction on the [customization page](https://github.com/Paciente8159/uCNC/wiki/STM32F10x:-Customizing).
-Open the project in your IDE, build and upload the code.
-
-## Method two - Using the makefile
 
 1. Download and install GCC tools for ARM inside your PC. You can download the latest version of GCC tool for ARM from [here](https://developer.arm.com/tools-and-software/open-source-software/developer-tools/gnu-toolchain/gnu-rm/downloads).
    * If your are compiling with this method on a Windows machine you will also need to install Make. You can download Make for Windows from [here](http://gnuwin32.sourceforge.net/packages/make.htm) and CoreUtils [here](http://gnuwin32.sourceforge.net/packages/coreutils.htm).
