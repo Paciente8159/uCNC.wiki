@@ -1,4 +1,4 @@
-_µCNC for SAMD21 can be configured/customized to fit different SAMD21 powered boards other than Arduino Zero and M0
+_µCNC for SAMD21 can be configured/customized to fit different SAMD21 powered boards other than Arduino Zero and M0_
 
 _**Jump to section**_
 * [Understanding the HAL for SAMD21](#understanding-the-hal-for-SAMD21)
