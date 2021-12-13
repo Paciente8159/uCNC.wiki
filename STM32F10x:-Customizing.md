@@ -30,7 +30,7 @@ _**Jump to section**_
 + ```DIR#``` pin defines the dir output pin that controls the linear actuator driver.
    + ```DIR0 to DIR5``` are the output pins to control the direction signal up to 6 independent drivers
 + ```STEP#_EN``` pin defines the enable output pin that controls the linear actuator driver.
-   + ```STEP_EN to STEP5_EN``` are the output pins to control the enable signal up to 6 independent drivers.
+   + ```STEP0_EN to STEP5_EN``` are the output pins to control the enable signal up to 6 independent drivers.
 
 ### Input pins - special
 + ```LIMIT_#``` pin defines the input pin that controls end-stop switch detection.
