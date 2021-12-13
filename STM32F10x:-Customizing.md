@@ -4,9 +4,6 @@ _**Jump to section**_
 * [Understanding the HAL for STM32F10x](#understanding-the-hal-for-STM32F10x)
    * [Naming conventions](#Naming-conventions)
 * [Customizing boardmap](#Customizing-boardmap)
-   * [STM32CubeMX initialization code generator](#STM32CubeMX-initialization-code-generator)
-      * [Modify the startup asm file](#Modify-the-startup-asm-file)
-      * [Add µCNC to main](#Add-µCNC-to-main)
    * [Configure IO pin](#Configure-IO-pin)
    * [Input pin options](#Input-pin-options)
    * [Configure communications](#Configure-communications)
@@ -100,7 +97,7 @@ For example:
 ``` 
 
 ## Configure communications
-By default Blue Pill uses the internal USB hardware capabilities and a CDC/VCP infrastructure provided by STM32CubeMX to create a virtual COM port used to send and receive commands. 
+By default Blue Pill uses the internal USB hardware capabilities and a CDC/VCP infrastructure provided by tinyUSB to create a virtual COM port used to send and receive commands. 
 Besides that there is the possibility to use a common USART/UART port has the communication port of µCNC.
 Besides configuring TX and RX pin, the number of the used USART/UART port must also be defined. The value must be equal to the USART port number. This will make µCNC use the USART port instead of USB VCP at the expense of a stepper pinout.
 ```
