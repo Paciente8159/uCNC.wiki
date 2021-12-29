@@ -10,3 +10,12 @@ _µCNC for SAMD21can be built this way_
 3. Open a command console inside ```makefiles/samd21``` folder and run ```make clean all```
 4. If everything went well you should have a hex file inside ```makefiles/samd21/build``` folder.
 5. Now just upload µCNC to your board using an appropriate tool and programmer. I use [BOSSA](https://www.shumatech.com/web/products/bossa) to upload the firmware via bootloader. **DO NOT FORGET TO SET THE PROPER OFFSET FOR YOUR BOARD OR YOU WILL ERASE THE BOOTLOADER**
+
+## Method two - Arduino IDE (easiest)
+**WARNING:** _Arduino IDE will produce a larger output file. The makefile method has better compilation optimizations that produce a smaller binary file._
+
+1. Get [Arduino IDE](https://www.arduino.cc/en/software) and install it.
+2. If you don't have install Arduino SAM boards via board manager  
+3. Go to uCNC folder and open uCNC.ino sketch.
+4. Edit ```cnc_config.h file``` and ```cnc_hal_config.h file``` to fit your needs and board.
+5. Compile the sketch and upload it to your board.
