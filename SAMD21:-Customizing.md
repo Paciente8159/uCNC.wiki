@@ -101,7 +101,16 @@ To configure the pwm clock, the used channel, alternative functions mux and time
 ```
 
 ## Configure analog channel
-This is yet to develop.
+Although not used anywhere inside µCNC reading analog pins is possible. Beside configuring the pin like an input pin, two more definitions are needed to configure the SAMD21 analog reading. These are setting the channel and the desired prescaller for the conversion. For example on SAMD21 AIN5 (Analog channel 5) is on pin A5. To configure it as µCNC's ANALOG0 input add the following code to the boardmap file:
+```
+#define ANALOG0_BIT 5
+#define ANALOG0_PORT A
+#define ANALOG0_CHANNEL 5 //SAMD21 channel 0
+```
+To make a read just do
+```
+uint8_t value = mcu_get_analog(ANALOG0);
+```
 
 ## Configure step generator timer
 All step and dir pins are modified inside a timer ISR (µCNC's heartbeat). For this a **free (_unused_) 16-bit timer** inside SAMD21 must be chosen. By default Timer5 is used unless specified.
