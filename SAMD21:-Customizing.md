@@ -1,8 +1,6 @@
 _µCNC for SAMD21 can be configured/customized to fit different SAMD21 powered boards other than Arduino Zero and M0_
 
 _**Jump to section**_
-* [Understanding the HAL for SAMD21](#understanding-the-hal-for-SAMD21)
-   * [Naming conventions](#Naming-conventions)
 * [Customizing boardmap](#Customizing-boardmap)
    * [Configure IO pin](#Configure-IO-pin)
    * [Input pin options](#Input-pin-options)
@@ -11,48 +9,7 @@ _**Jump to section**_
    * [Configure analog channel](#Configure-analog-channel)
    * [Configure step generator timer](#Configure-step-generator-timer)
 
-# Understanding the HAL for SAMD21
-
-## Naming conventions
-
-µCNC for SAMD21 is designed so that a single file defines the way the board links to the HAL interface and is then used by the core code to control the CNC machine.
-µCNC HAL uses some fixed naming conventions to map the MCU i/o to the core HAL and autogenerate the needed code.
-
-## Naming conventions
-
-### Output pins - special
-+ ```STEP#``` pin defines the step output pin that controls linear actuator driver.
-   + ```STEP0 to STEP5``` are the output pins to control the step signal up to 6 independent drivers.
-   + ```STEP6 and STEP7``` are the output pins used as shadow registers to drive dual drive linear actuators.
-+ ```DIR#``` pin defines the dir output pin that controls the linear actuator driver.
-   + ```DIR0 to DIR5``` are the output pins to control the direction signal up to 6 independent drivers
-+ ```STEP#_EN``` pin defines the enable output pin that controls the linear actuator driver.
-   + ```STEP0_EN to STEP5_EN``` are the output pins to control the enable signal up to 6 independent drivers.
-
-### Input pins - special
-+ ```LIMIT_#``` pin defines the input pin that controls end-stop switch detection.
-   + ```LIMIT_X```, ```LIMIT_Y```, ```LIMIT_Z```, ```LIMIT_A```, ```LIMIT_B```, ```LIMIT_C```, ```LIMIT_X2```, ```LIMIT_Y2``` and ```LIMIT_Z2```.
-+ ```ESTOP```, ```SAFETY_DOOR```, ```FHOLD``` and ```CS_RES``` pin defines the input pins that controls user actions and safety features.
-+ ```PROBE``` pin defines the input pin used for probing and tool length detection.
-
-### COM pins - special
-+ ```TX``` pin defines the UART port tx pin.
-+ ```RX``` pin defines the UART port rx.
-+ ```USB_DP``` pin defines the USB D+ port pin.
-+ ```USB_DM``` pin defines the USB D- port pin.
-
-### Output pins - generic
-+ ```PWM#``` pin defines a pwm output pin.
-   + ```PWM0 to PWM15``` are the pwm output pins.
-+ ```DOUT#``` pin defines a generic output pin.
-   + ```DOUT0 to DOUT15``` are the generic output pins.
-
-### Input pins - generic
-+ ```ANALOG#``` pin defines an analog input pin.
-   + ```ANALOG0 to ANALOG15``` are the analog input pins.
-+ ```DIN#``` pin defines a generic input pin.
-   + ```DIN0 to DIN15``` are the generic input pins.
-pin.
+# Customizing boardmap
 
 ## Configure IO pin
 An HAL pin need to be mapped to a physical IO pin. The way this is done is by defining the IO PORT and BIT. This must be performed for **every** used pin
