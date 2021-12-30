@@ -36,6 +36,8 @@ _**Jump to section**_
 ### COM pins - special
 + ```TX``` pin defines the UART port tx pin.
 + ```RX``` pin defines the UART port rx.
++ ```USB_DP``` pin defines the USB D+ port pin if the MCU has USB hardware.
++ ```USB_DM``` pin defines the USB D- port pin if the MCU has USB hardware.
 
 ### Output pins - generic
 + ```PWM#``` pin defines a pwm output pin.
