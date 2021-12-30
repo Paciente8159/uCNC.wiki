@@ -83,7 +83,13 @@ SAMD21 has 16 External Interrupts that can be assign to one input of a single po
 ![Arduino M0 pin mapping](https://github.com/Paciente8159/uCNC/blob/master/docs/Arduino-M0-pinout.jpg)
 
 ### External interrupt feature
-1. The interrupt on change feature can is not yet implemented
+1. The interrupt on change feature can be configured declaring the µCNC ISR.
+For example:
+```
+//On SAMD21 to enable LIMIT_X interrupt on change feature just declare the ISR. 
+//Since LIMIT_X was assigned to PIN B12 this will activate External Interrupt 12 to Port B
+#define LIMIT_X_ISR
+``` 
 
 ## Configure communications
 By default SAMD21 uses the internal USB hardware capabilities via tinyUSB to create a virtual COM port used to send and receive commands. 
