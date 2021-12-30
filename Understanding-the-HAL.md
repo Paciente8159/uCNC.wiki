@@ -275,7 +275,7 @@ Before creating a custom HAL for a custom board/microcontroller the microcontrol
    ```
 
   Internally the implementation of the MCU must:
-    - use a interrupt timer to call itp_step_isr() and itp_step_reset_isr() alternately (evenly spaced). Both these ISR run once every step at a maximum rate of Grbl's setting `$1`
+    - use a interrupt timer to call itp_step_isr() and itp_step_reset_isr() alternately (evenly spaced). Both these ISR run once every step at a maximum rate of Grbl's setting `$0`
     - use a 1ms interrupt timer or RTC to generate the running time and call pid_update_isr(). mcu_dotasks() **MUST NOT BE CALLED HERE**
     - if a hardware USART/UART is used for communications, a RX interrupt that calls serial_rx_isr(unsigned char c) with the received char
     - if a hardware USART/UART and async TX is used, an interrupt on TX empty that calls serial_tx_isr()
