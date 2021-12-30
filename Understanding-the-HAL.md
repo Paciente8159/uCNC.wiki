@@ -8,8 +8,9 @@ _**Jump to section**_
 * [The new HAL config file](#The-new-HAL-config-file)
 
 # µCNC HAL (Hardware Abstraction Layer)
-µCNC has two HAL. The first is the microcontroller HAL. It provides the abstraction layer needed to use all the core functionalities in any microcontroller/PC board. The second one is the kinematics HAL that translates how the machine converts linear actuators/steps in to cartesian space coordinates and the mechanical motions of the machines.
-In this page we will be looking at the different possibilities and configurations for both HAL's.
+µCNC has several HAL dimansions. The first is the microcontroller HAL. It provides the abstraction layer needed to use all the core functionalities in any microcontroller/PC board. The second one is the kinematics HAL that translates how the machine converts linear actuators/steps in to cartesian space coordinates and the mechanical motions of the machines. Version 1.3.0 came with a tool HAL were you can add and configure multiple tools used in your CNC.
+Apart from these 3 HAL there are a couple of modules that allow to configure encoders, PID and custom link all systems together.
+In this page we will be looking at the different possibilities and configurations for all the HAL's and modules.
 
 ## The microcontroller HAL
 This HAL is actually composed of two parts. The MCU and the board/kit. 
@@ -31,7 +32,7 @@ These are the fixed names used internally:
 + ```DIR#``` pin defines the dir output pin that controls the linear actuator driver.
    + ```DIR0 to DIR5``` are the output pins to control the direction signal up to 6 independent drivers
 + ```STEPPER#_ENABLE``` pin defines the enable output pin that controls the linear actuator driver.
-   + ```STEPPER_ENABLE to STEPPER5_ENABLE``` are the output pins to control the enable signal up to 6 independent drivers.
+   + ```STEPPER0_ENABLE to STEPPER5_ENABLE``` are the output pins to control the enable signal up to 6 independent drivers.
 
 #### Input pins - special
 + ```LIMIT_#``` pin defines the input pin that controls end-stop switch detection.
@@ -55,7 +56,7 @@ These are the fixed names used internally:
 + ```ANALOG#``` pin defines an analog input pin.
    + ```ANALOG0 to ANALOG15``` are the analog input pins.
 + ```DIN#``` pin defines a generic input pin.
-   + ```DIN0 to DIN15``` are the generic input pins.
+   + ```DIN0 to DIN15``` are the generic input pins. Pins ```DIN0 to DIN7``` can also be configureed as ISR on change
 pin.
 
 ### Creating the HAL for a custom MCU 
