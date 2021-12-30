@@ -37,7 +37,6 @@ For the full list of settings by µCNC read [Grbl configuration wiki page](https
 
 | Settings and sample values | Description |
 | --- | --- |
-| $0=30000         | Instead of the Step pulse in microseconds this stores the maximum step rate allowed      |
 | $5=0         | [Limit pins invert, mask](#5----limit-pins-invert-mask)       |
 | $7=0        | [Control pins invert, mask](#7----control-pins-invert-mask)             |
 | $11        | Junction deviation not implemented. Instead the juntion cosine factor is used (value must be set between -1.0 and 1.0 If set to 0.0 is the same as exact path mode (G61) and -1.0 is the same as exact stop mode (G61.1))       |
