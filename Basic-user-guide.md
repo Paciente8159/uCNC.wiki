@@ -28,6 +28,7 @@ For the full list of supported commands by µCNC read [Grbl's configurations wik
 * ```G92.1``` - Is supported by µCNC. This cancels offset coordinate systems and resets the offset parameters as defined by RS274.
 * ```G92.2``` - Is supported by µCNC. This cancels offset coordinate systems but do not reset parameters as defined by RS274. 
 * ```G92.3``` - Is supported by µCNC. This apply previously defined parameters to offset coordinate systems as defined by RS274.
+* ```M6``` - Is supported by µCNC. This apply previously defined parameters to offset coordinate systems as defined by RS274.
 
 _**Note:** G92.x offsets are stored in non volatile memory in µCNC version 1.0.x. From version 1.1.x forward this will only be kept in RAM. Values will be mantained during a soft reset, but a hard reset will delete previous values._
 
