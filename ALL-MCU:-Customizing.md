@@ -55,6 +55,8 @@ Taking the ```boardmap_grbl.h``` file inside ```src\hal\boards\avr folder```, ha
 
 ## Configure IO pin
 An HAL pin need to be mapped to a physical IO pin. The way this is done is by defining the IO PORT and BIT. This must be performed for **every** used pin
+_Note: Some MCU may not have ports but just a single GPIO register with numbered pins. In those cases if defined any PORT for a pin it will simply be ignored._
+
 
 ```
 //set pin D2 as STEP0 (output pin) 
@@ -69,7 +71,7 @@ An HAL pin need to be mapped to a physical IO pin. The way this is done is by de
 ```
 
 ## Input pin options
-All input pins can have a weak pull-up activated to drive them high if unconnected.
+If the MCU supports this feature all input pins can have a weak pull-up activated to drive them high if unconnected.
 
 To activate this option to a pin just declare:
 ```
@@ -82,24 +84,8 @@ AVR has two types of input interrupts. The interrupt on change feature that can 
 ![Arduino UNO pin mapping](https://github.com/Paciente8159/uCNC/blob/master/docs/arduino-uno-pinout-diagram.svg)
 
 ### Interrupt on change feature
-1. The interrupt on change feature can be configured up to 3 ports on AVR (PCINT0-7, PCINT8-15 and PCINT16-23). For this you need to map in the HAL the PCINT#_PORT (# from 0-2) to the respective port. PCINT0_PORT handles (PCINT0-7), PCINT1_PORT handles (PCINT8-15) and PCINT2_PORT handles (PCINT16-23).
-For example:
-```
-//On Arduino UNO port B has PCINT0-7 interrupt on change feature so HAL's PCINT0_PORT must be correctly mapped to this port
-#define PCINT0_PORT B
-``` 
-2. Now you can activate the interrupt on change feature on any pin of that port.
-```
-//activate interrupt on change feature on LIMIT_X that is tight to IO pin B3
-#define LIMIT_X_ISR 0 //PCINT<0> ISR
-``` 
-
-### External interrupt feature
-To activate an INT# interrupt on an input pin just define the ISR to be the negative value of the (# + 1). For example (from boardmap file for RAMPS) to active INT5 interrupt feature available on pin E5 that is assigned to LIMIT_X just declare:
-```
-//activate external interrupt feature on LIMIT_X that is tight to IO pin E5
-#define LIMIT_X_ISR -6 //INT<5> ISR => -(5 + 1)
-```
+1. The interrupt on change feature can be configured for all limit switches, control inputs and input pins 0 to 7.
+Each processor as it´s own configurations so please check the respective MCU configuring page. 
 
 ## Configure communications
 Besides configuring TX and RX pin the number of the used USART/UART port must also be defined. The value must be equal to the USART port number. If not defined USART0 will be used by default.
