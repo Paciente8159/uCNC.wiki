@@ -134,7 +134,16 @@ To configure the pwm clock, the used channel and timer must be supplied. To find
 ```
 
 ## Configure analog channel
-This is yet to develop.
+Although not used anywhere inside µCNC reading analog pins is possible. Beside configuring the pin like an input pin, two more definitions are needed to configure the AVR analog reading. These are setting the channel and the desired prescaller for the conversion. For example on STM32F1 ADC0 (Analog channel 0) is on pin A0. To configure it as µCNC's ANALOG0 input add the following code to the boardmap file:
+```
+#define ANALOG0_BIT 0
+#define ANALOG0_PORT A
+#define ANALOG0_CHANNEL 0 //STM32F1 channel 0
+```
+To make a read just do
+```
+uint8_t value = mcu_get_analog(ANALOG0);
+```
 
 ## Configure step generator timer
 All step and dir pins are modified inside a timer ISR (µCNC's heartbeat). For this a **free (_unused_) 16-bit timer** inside STM32F10x must be chosen. By default Timer1 is used unless specified.
