@@ -82,48 +82,32 @@ To activate this option to a pin just declare:
 ```
 
 All pins all repeatedly read by a soft polling routine. But for special function pins an interrupt driven event to force a reading and respective action can be also activated. This causes the response to be immediate and not depend on the pin reading routine cycle.
-AVR has two types of input interrupts. The interrupt on change feature that can be configure up to 3 ports and also an external interrupt feature assigned to several pins on different ports (check the MCU datasheet for specifications). For Arduino UNO the pin mapping can be checked [here](https://upload.wikimedia.org/wikipedia/commons/c/c9/Pinout_of_ARDUINO_Board_and_ATMega328PU.svg).
-![Arduino UNO pin mapping](https://github.com/Paciente8159/uCNC/blob/master/docs/arduino-uno-pinout-diagram.svg)
+AVR has two types of input interrupts. The interrupt on change feature that can be configure up to 3 ports and also an external interrupt feature assigned to several pins on different ports (check the MCU datasheet for specifications).
 
 ### Interrupt on change feature
 1. The interrupt on change feature can be configured for all limit switches, control inputs and input pins 0 to 7.
 Each processor as it´s own configurations so please check the respective MCU configuring page. 
 
 ## Configure communications
-Besides configuring TX and RX pin the number of the used USART/UART port must also be defined. The value must be equal to the USART port number. If not defined USART0 will be used by default.
-```
-//Use USART1
-#define COM_PORT 0 //(USART0)
-```
+Besides configuring TX/RX or USB_DM/USB_DP pin each MCU may have different implementations for the registers needed to configure communications, so go to the desired MCU customizing page.
 
 ## Configure pwm clock
-To configure the pwm clock the used OCR# register and timer must be supplied. To find the used OCR# register and timer we must check the MCU datasheet. Looking at the pin mapping shown above for Arduino UNO and knowing that ```Grbl``` uses pin 11 (pin B3) has the spindle pwm control we can see that the pwm on that pin is generated via OC2A which in turn translates to Timer 2 OCR register A.
-```
-#define PWM0_OCR A
-#define PWM0_TIMER 2
-```
-_Just a quick note. Later the PWM0 is assigned to SPINDLE in the ```config.h``` but this the side of the code connection to the HAL._
+Besides configuring PWM pins each MCU may have different implementations for the registers needed to configure PWM, so go to the desired MCU customizing page.
 
 ## Configure analog channel
-Although not used anywhere inside µCNC reading analog pins is possible. Beside configuring the pin like an input pin, two more definitions are needed to configure the AVR analog reading. These are setting the channel and the desired prescaller for the conversion. For example on Arduino UNO the A4 (Analog channel 4) is on pin C4. To configure it as µCNC's ANALOG0 input add the following code to the boardmap file:
-```
-#define ANALOG0_BIT 4
-#define ANALOG0_PORT C
-#define ANALOG0_CHANNEL 4 //AVR channel 4
-#define ANALOG0_PRESC 0 //set a value from 0 (prescaller 1) to 7 (prescaller (2^7=128)
-```
+Besides configuring ANALOG pins each MCU may have different implementations for the registers needed to configure PWM, so go to the desired MCU customizing page.
+
 To make a read just do
 ```
 uint8_t value = mcu_get_analog(ANALOG0);
 ```
 ## Configure step generator timer
-All step and dir pins are modified inside a timer ISR (µCNC's heartbeat). For this a **free (_unused_) 16-bit timer** inside AVR must be chosen. By default Timer1 is used unless specified.
+All step and dir pins are modified inside a timer ISR (µCNC's heartbeat). For this a **free (_unused_) 16/32-bit timer** inside your MCU must be chosen.
+The internal RTC clock may be implemented with a second timer or a system timer if the MCU has one.
+
+By default Timer1 is used unless specified.
 ```
 //Setup the Step Timer used has the heartbeat for µCNC
 //Timer 1 is used by default
 #define ITP_TIMER 1
-
-//Setup the RTC Timer used by µCNC to provide an (mostly) accurate time base for all time dependent functions
-//Timer 0 is set by default
-#define RTC_TIMER 0
 ```
