@@ -60,8 +60,8 @@ An HAL pin need to be mapped to a physical IO pin. The way this is done is by de
 
 _Note: Some MCU may not have ports but just a single GPIO register with numbered pins. In those cases if defined any PORT for a pin it will simply be ignored._
 
-_Note: STEPx pins are an exception. Each kinematics defines the number of step actuators that the machine has via STEPPER_COUNT declaration.
-All steps for actuators 0 to STEPPER_COUNT will be calculated, but only STEPx pins defined will have the output pulse generated. This is used for example for a servo motor with encoder. The step position is recorded and the PID moves the motor to sync the position with the encoder._
+_Note2: STEPx pins are an exception. Each kinematics defines the number of step actuators that the machine has via STEPPER_COUNT declaration.
+All steps for actuators 0 to STEPPER_COUNT will be calculated, but only STEPx pins defined will have the output pulse generated. This is used for example for a servo motor with encoder. The step position is generated and the PID moves the motor to sync the position calculated with the value of the motor encoder._
 
 
 ```
