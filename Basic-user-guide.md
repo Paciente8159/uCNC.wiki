@@ -18,6 +18,19 @@ For the full list of supported commands by µCNC read [Grbl's configurations wik
 
 * ```$I``` - View build info is not implemented on µCNC.
 * ```$SLP``` - Sleep command is not implemented on µCNC.
+* ```$SS $SL and $SR``` - Check [µCNC configurations](#µCNC-configurations) for more informations. These commands can be disabled via `ENABLE_SETTING_EXTRA_CMDS` in cnc_config.h.
+* ```$P``` - View the configured pins states. This prints a formatted message ```[<pin type>:<internal pin number>:<pin value>]```with each pin state/value.
+
+| Pin type | Description |
+| --- | --- |
+| SO         | Special Output Pin (Step, Dir and Step Enable pins)      |
+| P         | PWM Output Pin (PWM pins)      |
+| O         | Generic Output Pin (DOUT output pins)      |
+| SI         | Special Input Pin (Limit, Control, and Probe pins)      |
+| A         | Analog Input Pin (Analog input pins)      |
+| I         | Generic Input Pin (DIN input pins)      |
+
+This command can be disabled via `ENABLE_SETTING_EXTRA_CMDS` in cnc_config.h.
 
 ### µCNC gcode commands
 
