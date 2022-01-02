@@ -59,6 +59,113 @@ These are the fixed names used internally:
 + ```DIN#``` pin defines a generic input pin.
    + ```DIN0 to DIN15``` are the generic input pins. Pins ```DIN0 to DIN7``` can also be have ISR on change option enabled. In conjuntion with ```DIN8 to DIN15``` they can form a pair for the encoder module.
 
+These pins also obey a numbering system to make them transversal between boards and MCU as mapped in the table bellow:
+
+| Pin number | Alias | Pin name |
+| --- | --- | --- |
+| 0 | DIO0 | STEP0 |
+| 1 | DIO1 | STEP1 |
+| 2 | DIO2 | STEP2 |
+| 3 | DIO3 | STEP3 |
+| 4 | DIO4 | STEP4 |
+| 5 | DIO5 | STEP5 |
+| 6 | DIO6 | STEP6 |
+| 7 | DIO7 | STEP7 |
+| 8 | DIO8 | DIR0 |
+| 9 | DIO9 | DIR1 |
+| 10 | DIO10 | DIR2 |
+| 11 | DIO11 | DIR3 |
+| 12 | DIO12 | DIR4 |
+| 13 | DIO13 | DIR5 |
+| 14 | DIO14 | STEP0_EN |
+| 15 | DIO15 | STEP1_EN |
+| 16 | DIO16 | STEP2_EN |
+| 17 | DIO17 | STEP3_EN |
+| 18 | DIO18 | STEP4_EN |
+| 19 | DIO19 | STEP5_EN |
+| 20 | DIO20 | PWM0 |
+| 21 | DIO21 | PWM1 |
+| 22 | DIO22 | PWM2 |
+| 23 | DIO23 | PWM3 |
+| 24 | DIO24 | PWM4 |
+| 25 | DIO25 | PWM5 |
+| 26 | DIO26 | PWM6 |
+| 27 | DIO27 | PWM7 |
+| 28 | DIO28 | PWM8 |
+| 29 | DIO29 | PWM9 |
+| 30 | DIO30 | PWM10 |
+| 31 | DIO31 | PWM11 |
+| 32 | DIO32 | PWM12 |
+| 33 | DIO33 | PWM13 |
+| 34 | DIO34 | PWM14 |
+| 35 | DIO35 | PWM15 |
+| 36 | DIO36 | DOUT0 |
+| 37 | DIO37 | DOUT1 |
+| 38 | DIO38 | DOUT2 |
+| 39 | DIO39 | DOUT3 |
+| 40 | DIO40 | DOUT4 |
+| 41 | DIO41 | DOUT5 |
+| 42 | DIO42 | DOUT6 |
+| 43 | DIO43 | DOUT7 |
+| 44 | DIO44 | DOUT8 |
+| 45 | DIO45 | DOUT9 |
+| 46 | DIO46 | DOUT10 |
+| 47 | DIO47 | DOUT11 |
+| 48 | DIO48 | DOUT12 |
+| 49 | DIO49 | DOUT13 |
+| 50 | DIO50 | DOUT14 |
+| 51 | DIO51 | DOUT15 |
+| 52 | DIO52 | LIMIT_X |
+| 53 | DIO53 | LIMIT_Y |
+| 54 | DIO54 | LIMIT_Z |
+| 55 | DIO55 | LIMIT_X2 |
+| 56 | DIO56 | LIMIT_Y2 |
+| 57 | DIO57 | LIMIT_Z2 |
+| 58 | DIO58 | LIMIT_A |
+| 59 | DIO59 | LIMIT_B |
+| 60 | DIO60 | LIMIT_C |
+| 61 | DIO61 | PROBE |
+| 62 | DIO62 | ESTOP |
+| 63 | DIO63 | SAFETY_DOOR |
+| 64 | DIO64 | FHOLD |
+| 65 | DIO65 | CS_RES |
+| 66 | DIO66 | ANALOG0 |
+| 67 | DIO67 | ANALOG1 |
+| 68 | DIO68 | ANALOG2 |
+| 69 | DIO69 | ANALOG3 |
+| 70 | DIO70 | ANALOG4 |
+| 71 | DIO71 | ANALOG5 |
+| 72 | DIO72 | ANALOG6 |
+| 73 | DIO73 | ANALOG7 |
+| 74 | DIO74 | ANALOG8 |
+| 75 | DIO75 | ANALOG9 |
+| 76 | DIO76 | ANALOG10 |
+| 77 | DIO77 | ANALOG11 |
+| 78 | DIO78 | ANALOG12 |
+| 79 | DIO79 | ANALOG13 |
+| 80 | DIO80 | ANALOG14 |
+| 81 | DIO81 | ANALOG15 |
+| 82 | DIO82 | DIN0 |
+| 83 | DIO83 | DIN1 |
+| 84 | DIO84 | DIN2 |
+| 85 | DIO85 | DIN3 |
+| 86 | DIO86 | DIN4 |
+| 87 | DIO87 | DIN5 |
+| 88 | DIO88 | DIN6 |
+| 89 | DIO89 | DIN7 |
+| 90 | DIO90 | DIN8 |
+| 91 | DIO91 | DIN9 |
+| 92 | DIO92 | DIN10 |
+| 93 | DIO93 | DIN11 |
+| 94 | DIO94 | DIN12 |
+| 95 | DIO95 | DIN13 |
+| 96 | DIO96 | DIN14 |
+| 97 | DIO97 | DIN15 |
+| 98 | DIO98 | TX |
+| 99 | DIO99 | RX |
+| 100 | DIO100 | USB_DM |
+| 101 | DIO101 | USB_DP |
+
 ### Creating the HAL for a custom MCU 
 Before creating a custom HAL for a custom board/microcontroller the microcontroller must have the following hardware features available: 
    * At least 2 interruptable timers
