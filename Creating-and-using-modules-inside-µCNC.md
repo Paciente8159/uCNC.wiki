@@ -1,3 +1,6 @@
+**# THIS PAGE IS STILL IN CONSTRUCTION AND SHOULD NOT BE USED AS REFERENCE**
+
+
 # µCNC Modules
 
 µCNC has some very basic modules that allow the user to customize the build to fit specific machine needs.
@@ -63,10 +66,45 @@ Next you need to set the DELTA and OUTPUT to each PID controller in the HAL.
 
 Let's look at some examples:
 
-Example 1: A PWM output (PWM0) controlled by and ANALOG input (ANALOG0)
+Example 1: A spindle PWM output (PWM0) with a closed loop feedback read from and ANALOG input (ANALOG0)
 
 ```
 //compares the read spindle value to the programmed value
-#define PID0_DELTA (io_get_analog(0) - itp_get_rt_spindle())
-#define PID_OUTPUT(X) (
+#define PID0_DELTA (io_get_analog(0) - itp_get_rt_spindle_pwm())
+
+//readjusts the output value of the PWM with the PID adjust value (limited between 0 a 255)
+#define PID_OUTPUT(X) (io_set_pwm(PWM0, CLAMP(io_get_pwm(PWM0) + X, 0, 255));
+```
+
+Example 2: A spindle PWM output (PWM0) with a closed loop feedback read from and encoder counter (ENC0) sampling @ 125Hz
+
+```
+//compares the read spindle rpm detected with ENC0 to the programmed value
+//this the way to define a multiline macro (like a block of code)
+#define PID0_DELTA ({ \
+    /* get's de encoder count absolute value and multiplies by 125Hz to convert to RPM*/ \
+    float rpm = (float)ABS(encoder_get_pos(0) * 125); \
+    /* resets the ENC0*/ \
+    encoder_reset_pos(0); \
+    /* returns the error between the actual RPM and the programmed RPM*/ \
+    (rpm - itp_get_rt_spindle()); \
+})
+
+//readjusts the output value of the PWM with the PID adjust value (limited between 0 a 255)
+#define PID_OUTPUT(X) (io_set_pwm(PWM0, CLAMP(io_get_pwm(PWM0) + X, 0, 255));
+```
+
+Example 3: STEP0 is not a stepper but a servo motor with encoder. The motor is controlled by 2 PWM (PWM0-foward and PWM1-backward) and a closed loop feedback read from and encoder postition (ENC0) sampling @ 125Hz.
+
+```
+//compares the actual servo position with STEP0 position from the interpolator
+#define PID0_DELTA (encoder_get_pos(0) - itp_get_rt_position_index(0))
+
+//readjusts the output value of the servo motor
+//this is the way to define a multiline macro
+#define PID_OUTPUT(X) ({\
+    if(X > 0) {io_set_pwm(PWM0, X * 2);io_set_pwm(PWM1, 0);/*moves forward*/} \
+    else if(X < 0) {io_set_pwm(PWM0, 0);io_set_pwm(PWM1, ((uint8_t)-X) * 2);/*moves backward*/} \
+    else {io_set_pwm(PWM0, 255);io_set_pwm(PWM1, 255);/*breaks*/} \
+});
 ```
