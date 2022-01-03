@@ -4,10 +4,10 @@ _**Jump to section**_
 * [µCNC Modules](#µcnc-modules)
    * [µCNC Encoder Module](#µcnc-encoder-module)
       * [Preparing your board](#preparing-your-board)
-      * [Modify cnc_hal_config.h](#modify cnc_hal_configh)
+      * [Modify cnc_hal_config.h](#modify-cnc_hal_configh)
    * [µCNC PID Module](#µcnc-pid-module)
       * [Preparing your board](#preparing-your-board-1)
-      * [Modify cnc_hal_config.h](#modify cnc_hal_configh-1)
+      * [Modify cnc_hal_config.h](#modify-cnc_hal_configh-1)
 
 # µCNC Modules
 
