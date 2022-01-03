@@ -77,6 +77,10 @@ Example 1: A spindle PWM output (PWM0) with a closed loop feedback read from and
 
 //readjusts the output value of the PWM with the PID adjust value (limited between 0 a 255)
 #define PID_OUTPUT(X) (io_set_pwm(PWM0, CLAMP(io_get_pwm(PWM0) + X, 0, 255));
+
+//if not defined PID0_FREQ_DIV will be defined as 1 by default
+//this will make the PID run every 5/125 seconds = 25Hz
+#define PID0_FREQ_DIV 5
 ```
 
 Example 2: A spindle PWM output (PWM0) with a closed loop feedback read from and encoder counter (ENC0) sampling @ 125Hz
