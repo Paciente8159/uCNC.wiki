@@ -1,5 +1,13 @@
 **# THIS PAGE IS STILL IN CONSTRUCTION AND SHOULD NOT BE USED AS REFERENCE**
 
+_**Jump to section**_
+* [µCNC Modules](#µcnc-modules)
+   * [µCNC Encoder Module](#µcnc-encoder-module)
+      * [Preparing your board](#preparing-your-board)
+      * [Modify cnc_hal_config.h](#modify cnc_hal_configh)
+   * [µCNC PID Module](#µcnc-pid-module)
+      * [Preparing your board](#preparing-your-board-1)
+      * [Modify cnc_hal_config.h](#modify cnc_hal_configh-1)
 
 # µCNC Modules
 
@@ -57,6 +65,9 @@ The PID module works by setting a definition for the DELTA (difference error bet
 It supports up two 8 PID controllers. Each PID runs every 8ms (125Hz). Lower sampling frequencies can be defined also (0.5Hz - 1 every 2 seconds) with a FREQ_DIV definition for each PID controller.
 
 Both PID OUTPUT and DELTA can be defined has a variable or function depending on the needs.
+
+### Preparing your board
+First you must make sure you have available pins on your board and they are configured properly for your setup (PWM, ANALOG, INPUTS, or even other modules like the encoder module).
 
 ### Modify cnc_hal_config.h
 To define 1 PID controller open `cnc_hal_config.h` first set the number of PID controllers to 1.
