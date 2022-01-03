@@ -52,7 +52,7 @@ This will make use of the encoder to count always in the same direction.
 
 ## µCNC PID module
 
-The PID module works by setting a definition for the DELTA (difference error between the expected value and the current value of the given PID system), and the OUTPUT code to execute, that receives a value (8bit- -127 to 127) to adjust the respective the system output.
+The PID module works by setting a definition for the DELTA (difference error between the expected value and the current value of the given PID system), and the OUTPUT code to execute, that receives a value (9bit- -255 to 255) to adjust the respective the system output.
 
 It supports up two 8 PID controllers. Each PID runs every 8ms (125Hz). Lower sampling frequencies can be defined also (0.5Hz - 1 every 2 seconds) with a FREQ_DIV definition for each PID controller.
 
@@ -110,8 +110,8 @@ Example 3: STEP0 is not a stepper but a servo motor with encoder. The motor is c
 //readjusts the output value of the servo motor
 //this is the way to define a multiline macro
 #define PID_OUTPUT(X) ({\
-    if(X > 0) {io_set_pwm(PWM0, X * 2);io_set_pwm(PWM1, 0);/*moves forward*/} \
-    else if(X < 0) {io_set_pwm(PWM0, 0);io_set_pwm(PWM1, ((uint8_t)-X) * 2);/*moves backward*/} \
+    if(X > 0) {io_set_pwm(PWM0, (uint8_t)X);io_set_pwm(PWM1, 0);/*moves forward*/} \
+    else if(X < 0) {io_set_pwm(PWM0, 0);io_set_pwm(PWM1, ((uint8_t)-X));/*moves backward*/} \
     else {io_set_pwm(PWM0, 255);io_set_pwm(PWM1, 255);/*breaks*/} \
 });
 ```
