@@ -23,6 +23,7 @@ To define 1 encoder open `cnc_hal_config.h` first set the number of encoders to 
 
 `#define ENCODERS 1`
 
+This will enable `ENC0`. If you set `ENCODERS` to 2 you will enable `ENC0` and `ENC1`, and so on.
 Next you need to set the PULSE and DIR pins by connecting them to a pair of DIN pins in the HAL.
 
 _Note: PULSE pin should be connected to a ISR capable DIN(0-7) pin and the ISR must be active for that pin_
@@ -62,6 +63,8 @@ To define 1 PID controller open `cnc_hal_config.h` first set the number of PID c
 
 `#define PID_CONTROLLERS 1`
 
+This will enable `PID0`. If you set `PID_CONTROLLERS` to 2 you will enable `PID0` and `PID1`, and so on.
+This will also enable Kp, Kd and Ki settings. For `PID0` they will be available via commands `$200`, `$201` and `$202`. For `ENC1` `$210`, `$211` and `$212`, and so on.
 Next you need to set the DELTA and OUTPUT to each PID controller in the HAL.
 
 Let's look at some examples:
