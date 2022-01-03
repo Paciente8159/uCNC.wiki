@@ -48,7 +48,7 @@ This will make use of the encoder to count always in the same direction.
 
 ## µCNC PID module
 
-The PID module works by setting a definition for the DELTA (difference error between the expected value and the current value of the given PID system), and the OUTPUT code to execute, that receives a value (8bit-0 to 255) to adjust the respective the system output.
+The PID module works by setting a definition for the DELTA (difference error between the expected value and the current value of the given PID system), and the OUTPUT code to execute, that receives a value (8bit- -127 to 127) to adjust the respective the system output.
 
 It supports up two 8 PID controllers. Each PID runs every 8ms (125Hz). Lower sampling frequencies can be defined also (0.5Hz - 1 every 2 seconds) with a FREQ_DIV definition for each PID controller.
 
@@ -63,4 +63,10 @@ Next you need to set the DELTA and OUTPUT to each PID controller in the HAL.
 
 Let's look at some examples:
 
-...
+Example 1: A PWM output (PWM0) controlled by and ANALOG input (ANALOG0)
+
+```
+//compares the read spindle value to the programmed value
+#define PID0_DELTA (io_get_analog(0) - itp_get_rt_spindle())
+#define PID_OUTPUT(X) (
+```
