@@ -45,3 +45,22 @@ If you only need a direction independent counter you just need the ISR capable p
 ```
 
 This will make use of the encoder to count always in the same direction.
+
+## µCNC PID module
+
+The PID module works by setting a definition for the DELTA (difference error between the expected value and the current value of the given PID system), and the OUTPUT code to execute, that receives a value (8bit-0 to 255) to adjust the respective the system output.
+
+It supports up two 8 PID controllers. Each PID runs every 8ms (125Hz). Lower sampling frequencies can be defined also (0.5Hz - 1 every 2 seconds) with a FREQ_DIV definition for each PID controller.
+
+Both PID OUTPUT and DELTA can be defined has a variable or function depending on the needs.
+
+### Modify cnc_hal_config.h
+To define 1 PID controller open `cnc_hal_config.h` first set the number of PID controllers to 1.
+
+`#define PID_CONTROLLERS 1`
+
+Next you need to set the DELTA and OUTPUT to each PID controller in the HAL.
+
+Let's look at some examples:
+
+...
