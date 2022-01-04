@@ -61,8 +61,8 @@ List of Supported G-Codes since µCNC 1.3.0:
   - Valid Non-Command Words: A, B, C, F, I, J, K, L, N, P, R, S, T, X, Y, Z
   - Valid Non-Command Words: E (used by 3D printing firmwares like [Marlin](https://github.com/MarlinFirmware/Marlin)) (currently not used)
 
-  _* also G10 L2 P28 and P30 to set homing coordinates_
-  _* also G10 L2 P0 to set the current coordinates system offset_
+  * _also G10 L2 P28 and P30 to set homing coordinates_
+  * _also G10 L2 P0 to set the current coordinates system offset_
 ```
 
 TODO List of G-Codes in µCNC future releases:
