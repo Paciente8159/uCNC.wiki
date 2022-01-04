@@ -4,7 +4,6 @@ _**Jump to section**_
 * [HAL Configurations](#hal-configurations)
    * [Dual drive axis](#dual-drive-axis-self-squaring)
    * [M1 conditional program stop](#m1-conditional-program-stop)
-* [µCNC Modules](#µcnc-modules)
    * [µCNC Encoder Module](#µcnc-encoder-module)
       * [Preparing your board](#preparing-your-board)
       * [Modify cnc_hal_config.h](#modify-cnc_hal_configh)
@@ -49,18 +48,9 @@ or
 //pauses the program if an M1 command is given and analog input ANALOG0 is above 65
 #define M1_CONDITION_ASSERT (io_get_pinvalue(ANALOG0)>65)
 ```
-# µCNC Tools
+## µCNC Tools
 
 ...
-
-# µCNC Modules
-
-µCNC has some very basic modules that allow the user to customize the build to fit specific machine needs.
-These modules work like small lego pieces that can be combined to perform certain tasks.
-I'll try to show some possibilities for these modules.
-Currently there are 2 modules available: The encoder and de PID module.
-
-_Note: These modules are still under development and can suffer modifications in a near future._
 
 ## µCNC Encoder module
 
