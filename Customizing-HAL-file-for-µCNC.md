@@ -1,6 +1,9 @@
 **# THIS PAGE IS STILL IN CONSTRUCTION AND SHOULD NOT BE USED AS REFERENCE**
 
 _**Jump to section**_
+* [HAL Configurations](#hal-configurations)
+   * [Dual drive axis](#dual-drive-axis-self-squaring)
+   * [M1 conditional program stop](#m1-conditional-program-stop)
 * [µCNC Modules](#µcnc-modules)
    * [µCNC Encoder Module](#µcnc-encoder-module)
       * [Preparing your board](#preparing-your-board)
