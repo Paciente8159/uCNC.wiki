@@ -112,7 +112,7 @@ This will make use of the encoder to count always in the same direction.
 
 The PID module works by setting a definition for the DELTA (difference error between the expected value and the current value of the given PID system), the OUTPUT code to execute that receives a value (9bit- -255 to 255) to adjust the respective the system output and the STOP code that is executed if any failsafe detection triggers the machine to stop.
 
-It supports up two 8 PID controllers. Each PID runs every log2(Total number of PID controllers)/1000 milliseconds `PID_SAMP_FREQ`. Lower sampling frequencies can be defined also with a FREQ_DIV definition for each PID controller that can range from 1 (default value) to `PID_SAMP_FREQ` milliseconds (that is the same as a sample rate of 1Hz).
+It supports up two 7 (of 8) PID controllers. When enabling PID controllers PID0 is always hardwired to the current tool PID callback. Each PID runs every log2(Total number of PID controllers)/1000 milliseconds `PID_SAMP_FREQ`. Lower sampling frequencies can be defined also with a FREQ_DIV definition for each PID controller that can range from 1 (default value) to `PID_SAMP_FREQ` milliseconds (that is the same as a sample rate of 1Hz).
 
 Both PID OUTPUT, STOP and DELTA can be defined has a variable or function depending on the needs.
 
@@ -124,7 +124,7 @@ To define 1 PID controller open `cnc_hal_config.h` first set the number of PID c
 
 `#define PID_CONTROLLERS 1`
 
-This will enable `PID0`. If you set `PID_CONTROLLERS` to 2 you will enable `PID0` and `PID1`, and so on.
+This will enable `PID0`. **Remember `PID0` is hardwired to the tool PID callback**. If you set `PID_CONTROLLERS` to 2 you will enable `PID0` and `PID1`, and so on. To effectively use additional PID controllers a `PID_CONTROLLERS` with a value of 2 or more must be set.
 This will also enable Kp, Kd and Ki settings. For `PID0` they will be available via commands `$200`, `$201` and `$202`. For `ENC1` `$210`, `$211` and `$212`, and so on.
 Next you need to set the DELTA, OUTPUT and STOP to each PID controller in the HAL.
 
@@ -134,17 +134,17 @@ Example 1: A spindle PWM output (PWM0) with a closed loop feedback read from and
 
 ```
 //compares the read spindle value to the programmed value
-#define PID0_DELTA (io_get_analog(0) - itp_get_rt_spindle_pwm())
+#define PID1_DELTA (io_get_analog(0) - itp_get_rt_spindle_pwm())
 
 //readjusts the output value of the PWM with the PID adjust value (limited between 0 a 255)
-#define PID_OUTPUT(X) (io_set_pwm(PWM0, CLAMP(io_get_pwm(PWM0) + X, 0, 255));
+#define PID1_OUTPUT(X) (io_set_pwm(PWM0, CLAMP(io_get_pwm(PWM0) + X, 0, 255));
 
 //stops the spindle
-#define PID_STOP() (io_set_pwm(PWM0, 0));
+#define PID1_STOP() (io_set_pwm(PWM0, 0));
 
 //if not defined PID0_FREQ_DIV will be defined as 1 by default
-//this will make the PID run every 5/PID Max sample rate seconds
-#define PID0_FREQ_DIV 5
+//this will make the PID run every 5/PID_SAMP_FREQ seconds
+#define PID1_FREQ_DIV 5
 ```
 
 Example 2: A spindle PWM output (PWM0) with a closed loop feedback read from and encoder counter (ENC0)
@@ -152,7 +152,7 @@ Example 2: A spindle PWM output (PWM0) with a closed loop feedback read from and
 ```
 //compares the read spindle rpm detected with ENC0 to the programmed value
 //this the way to define a multiline macro (like a block of code)
-#define PID0_DELTA ({ \
+#define PID1_DELTA ({ \
     /* get's de encoder count absolute value and multiplies by 125Hz to convert to RPM*/ \
     float rpm = (float)ABS(encoder_get_pos(0) * PID_SAMP_FREQ); \
     /* resets the ENC0*/ \
@@ -162,38 +162,44 @@ Example 2: A spindle PWM output (PWM0) with a closed loop feedback read from and
 })
 
 //readjusts the output value of the PWM with the PID adjust value (limited between 0 a 255)
-#define PID_OUTPUT(X) (io_set_pwm(PWM0, CLAMP(io_get_pwm(PWM0) + X, 0, 255));
+#define PID1_OUTPUT(X) (io_set_pwm(PWM0, CLAMP(io_get_pwm(PWM0) + X, 0, 255));
 
 //stops the spindle
-#define PID_STOP() (io_set_pwm(PWM0, 0));
+#define PID1_STOP() (io_set_pwm(PWM0, 0));
 ```
 
 Example 3: STEP0 is not a stepper but a servo motor with encoder. The motor is controlled by 2 PWM (PWM0-foward and PWM1-backward) and a closed loop feedback read from and encoder position (ENC0) sampling @ 125Hz.
 
 ```
 //compares the actual servo position with STEP0 position from the interpolator
-#define PID0_DELTA (encoder_get_pos(0) - itp_get_rt_position_index(0))
+#define PID1_DELTA (encoder_get_pos(0) - itp_get_rt_position_index(0))
 
 //readjusts the output value of the servo motor
 //this is the way to define a multiline macro
-#define PID_OUTPUT(X) ({\
+#define PID1_OUTPUT(X) ({\
     if(X > 0) {io_set_pwm(PWM0, (uint8_t)X);io_set_pwm(PWM1, 0);/*moves forward*/} \
     else if(X < 0) {io_set_pwm(PWM0, 0);io_set_pwm(PWM1, ((uint8_t)-X));/*moves backward*/} \
     else {io_set_pwm(PWM0, 0);io_set_pwm(PWM1, 0);/*breaks*/} \
 });
+
+//stops the spindle
+#define PID1_STOP() ({io_set_output(DOUT0, false);io_set_pwm(PWM0, 0);/*breaks*/});
 ```
 
 Example 4: STEP0 is not a stepper but a servo motor with encoder. The motor is controlled by 1 PWM (PWM0) a DIR (DOUT0) and a closed loop feedback read from and encoder position (ENC0).
 
 ```
 //compares the actual servo position with STEP0 position from the interpolator
-#define PID0_DELTA (encoder_get_pos(0) - itp_get_rt_position_index(0))
+#define PID2_DELTA (encoder_get_pos(0) - itp_get_rt_position_index(0))
 
 //readjusts the output value of the servo motor
 //this is the way to define a multiline macro
-#define PID_OUTPUT(X) ({\
+#define PID2_OUTPUT(X) ({\
     if(X > 0) {io_set_output(DOUT0, false); io_set_pwm(PWM0, (uint8_t)X);/*moves forward*/} \
     else if(X < 0) {io_set_output(DOUT0, true);io_set_pwm(PWM0, (uint8_t)(255-X));/*moves backward*/} \
     else {io_set_output(DOUT0, false);io_set_pwm(PWM0, 0);/*breaks*/} \
 });
+
+//stops the spindle
+#define PID1_STOP() ({io_set_output(DOUT0, false);io_set_pwm(PWM0, 0);/*breaks*/});
 ```
