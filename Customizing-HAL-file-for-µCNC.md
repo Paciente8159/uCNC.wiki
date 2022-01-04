@@ -9,6 +9,47 @@ _**Jump to section**_
       * [Preparing your board](#preparing-your-board-1)
       * [Modify cnc_hal_config.h](#modify-cnc_hal_configh-1)
 
+# HAL Configurations
+
+## Dual drive axis (self-squaring)
+
+µCNC supports up to 2 simultaneous dual drive axis. This allows to enable self squaring with machine homming if the kinematics allows it (like in cartesian machines).
+As stated up to 2 axis can be enabled with this feature.
+This is set by enabling the following settings in `cnc_hal_config.h`
+
+```
+//this allows dual axis mode on axis X for example
+#define ENABLE_DUAL_DRIVE_AXIS
+#ifdef ENABLE_DUAL_DRIVE_AXIS
+//defines the first dual drive capable step output
+#define DUAL_DRIVE_AXIS0 X
+//#define DUAL_DRIVE_AXIS1 Y
+#endif
+```
+
+## M1 conditional program stop
+
+By default M1 will behave like M0. But it is possible to define condition for the program stopping like defined in the RS274NGC standard. This condition can be any thing that evaluates to a true or false condition. It can be the state of an input or output, a threshold of an analog input, or any internal condition. This will make M1 pause if the condition is meet.
+Here are a couple of examples by adding a line to `cnc_hal_config.h`:
+
+```
+//pauses the program if an M1 command is given and input DIN11 is high
+#define M1_CONDITION_ASSERT (io_get_pinvalue(DIN11)!=0)
+```
+or
+```
+//pauses the program if an M1 command is given and output DOUT5 is low
+#define M1_CONDITION_ASSERT (io_get_pinvalue(DOUT5)==0)
+```
+or
+```
+//pauses the program if an M1 command is given and analog input ANALOG0 is above 65
+#define M1_CONDITION_ASSERT (io_get_pinvalue(ANALOG0)>65)
+```
+# µCNC Tools
+
+...
+
 # µCNC Modules
 
 µCNC has some very basic modules that allow the user to customize the build to fit specific machine needs.
