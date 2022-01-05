@@ -18,8 +18,8 @@ For the full list of supported commands by µCNC read [Grbl's configurations wik
 
 * ```$I``` - View build info is not implemented on µCNC.
 * ```$SLP``` - Sleep command is not implemented on µCNC.
-* ```$SS $SL and $SR``` - Check [µCNC configurations](#µCNC-configurations) for more informations. These commands can be disabled via `ENABLE_SETTING_EXTRA_CMDS` in cnc_config.h.
-* ```$P``` - View the configured pins states. This prints a formatted message ```[<pin type>:<internal pin number>:<pin value>]```with each pin state/value.
+* ```$SS $SL and $SR``` - Check [µCNC configurations](#µCNC-configurations) for more informations. These commands can be enabled via `ENABLE_SETTING_EXTRA_CMDS` in cnc_config.h.
+* ```$P``` - View the configured pins states. This prints a formatted message ```[<pin type>:<internal pin number>:<pin value>]```with each pin state/vale. This command can be enabled via `ENABLE_SETTING_EXTRA_CMDS` in cnc_config.h.
 
 | Pin type | Description |
 | --- | --- |
