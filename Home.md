@@ -39,7 +39,7 @@ These include:
   - the addition of an option for a 16bit version of the bresenham line algorithm that can improve step rate for weak 8bit processors or for specific applications like laser engraving.
 
 ### G-Codes support
-µCNC v1.3.x added additional Gcode support.
+µCNC v1.3.3 added additional Gcode support `G43` and replaced non-RS274NGC `G43.1`.
 µCNC for now supports most of the RS274NGC v3:
 
 ```
