@@ -1,4 +1,4 @@
-**# THIS PAGE AND FUNCTIONALITIES ARE STILL IN CONSTRUCTION AND SHOULD NOT BE USED AS REFERENCE**
+**# SOME FUNCTIONALITIES ARE STILL IN CONSTRUCTION AND SHOULD NOT BE USED AS REFERENCE**
 
 _**Jump to section**_
 * [HAL Configurations](#hal-configurations)
@@ -50,7 +50,8 @@ or
 ```
 ## µCNC Tools
 
-...
+_Info on how to add custom tools will be added soon..._
+
 
 ## µCNC Encoder module
 
@@ -99,6 +100,8 @@ If you only need a direction independent counter you just need the ISR capable p
 This will make use of the encoder to count always in the same direction.
 
 ## µCNC PID module
+
+**UNDER DEVELOPMENT**
 
 The PID module works by setting a definition for the DELTA (difference error between the expected value and the current value of the given PID system), the OUTPUT code to execute that receives a value (9bit- -255 to 255) to adjust the respective the system output and the STOP code that is executed if any failsafe detection triggers the machine to stop.
 
