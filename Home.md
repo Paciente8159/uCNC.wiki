@@ -50,14 +50,14 @@ List of Supported G-Codes since µCNC 1.3.0:
   - Unit Modes: G20, G21
   - Distance Modes: G90, G91
   - Plane Select Modes: G17, G18, G19
-  - Tool Length Offset Modes: G43 G49
+  - Tool Length Offset Modes: G43, G43.1*, G49
   - Cutter Compensation Modes: G40
-  - Coordinate System Modes: G54, G55, G56, G57, G58, G59, G59.1*, G59.2*, G59.3*
+  - Coordinate System Modes: G54, G55, G56, G57, G58, G59, G59.1, G59.2, G59.3
   - Control Modes: G61, G61.1, G64
-  - Program Flow: M0, M1*, M2, M30(same has M2), M60(same has M0)
+  - Program Flow: M0, M1, M2, M30(same has M2), M60(same has M0)
   - Coolant Control: M7, M8, M9
   - Spindle Control: M3, M4, M5
-  - Tool Change: M6*
+  - Tool Change: M6
   - Valid Non-Command Words: A, B, C, F, I, J, K, L, N, P, R, S, T, X, Y, Z
   - Valid Non-Command Words: E (used by 3D printing firmwares like [Marlin](https://github.com/MarlinFirmware/Marlin)) (currently not used)
 
@@ -68,6 +68,7 @@ NOTES:
   * _also G10 L2 P28 and P30 to set homing coordinates_
   * _also G10 L2 P0 to set the current coordinates system offset_
   * _G59.1, G59.2 and G59.3 can be enabled in config_
+  * _G43.1 was kept to be back compatible with Grbl but will work the same way as G43_
   * _M1 stop condition can be set in HAL file_
   * _M6 additional tools can be defined in HAL file_
 
