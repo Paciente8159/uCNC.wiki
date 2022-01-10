@@ -3,6 +3,7 @@
 * [Home](https://github.com/Paciente8159/uCNC/wiki/Home)
 * [Basic user guide](https://github.com/Paciente8159/uCNC/wiki/Basic-user-guide)
 * [Understanding the HAL](https://github.com/Paciente8159/uCNC/wiki/Understanding-the-HAL)
+* [Customizing HAL file for µCNC] (https://github.com/Paciente8159/uCNC/wiki/Customizing-HAL-file-for-%C2%B5CNC)
 * [FAQ](https://github.com/Paciente8159/uCNC/wiki/FAQ)
 
 **µCNC for ALL MCU**
