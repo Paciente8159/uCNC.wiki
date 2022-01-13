@@ -18,7 +18,7 @@ _**Jump to section**_
   - Grbl startup message is also emulate by default. This is required by many Grbl programms. It, s enabled with option EMULATE_GRBL_STARTUP enabled (cnc_config.h).
 
 ### µCNC is not recognized by the software I used with Grbl. How can I fix this?
-  - By default µCNC emulates a Grbl welcome message. Some interface software (like Candle, Candle2, and UGS) expect the Grbl startup message and would should recognize µCNC. This can be modified with option EMULATE_GRBL_STARTUP (cnc_config.h). This option actually also forces some of the messages of µCNC to be more Grbl compliant, like the report status message for configurations with less then 3 axis for example. OpenCNCPilot for example have no problem with this.
+  - By default µCNC emulates a Grbl welcome message. Some interface software (like Candle, Candle2, and UGS) expect the Grbl startup message and would not recognize µCNC own start up message. This can be modified with option EMULATE_GRBL_STARTUP (cnc_config.h). This option actually also forces some of the messages of µCNC to be more Grbl compliant, like the report status message for configurations with less then 3 axis for example. OpenCNCPilot for example have no problem with this.
 
 ### Ok I've installed µCNC on my board but nothing is happening. What went wrong?
   - If you used a pre-compiled version, as a safety feature all limits and control input pins are pulled high by internal resistors. If µCNC is not wired all limits and control alarms will be active including de Emergency-Stop (ESTOP) input.
