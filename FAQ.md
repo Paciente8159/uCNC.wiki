@@ -15,7 +15,7 @@ _**Jump to section**_
 ### Is µCNC a direct replacement for Grbl?
   - Yes.
   - Pinout and settings. 
-  - Grbl startup message is also emulate by default. This is required by many Grbl programms. It, s enabled with option EMULATE_GRBL_STARTUP enabled (cnc_config.h).
+  - Grbl startup message is also emulate by default. This is required by many Grbl programs. It, s enabled with option EMULATE_GRBL_STARTUP enabled (cnc_config.h).
 
 ### µCNC is not recognized by the software I used with Grbl. How can I fix this?
   - By default µCNC emulates a Grbl welcome message. Some interface software (like Candle, Candle2, and UGS) expect the Grbl startup message and would not recognize µCNC own start up message. This can be modified with option EMULATE_GRBL_STARTUP (cnc_config.h). This option actually also forces some of the messages of µCNC to be more Grbl compliant, like the report status message for configurations with less then 3 axis for example. OpenCNCPilot for example have no problem with this.
