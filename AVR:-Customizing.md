@@ -10,7 +10,7 @@ _**Jump to section**_
    * [Configure step generator timer](#Configure-step-generator-timer)
 
 # Customizing boardmap
-Taking the ```boardmap_grbl.h``` file inside ```src\hal\boards\avr folder```, has an example lets walk through each section of the file.
+Taking the ```boardmap_uno.h``` file inside ```src\hal\boards\avr folder```, has an example lets walk through each section of the file.
 
 ## Configure IO pin
 An HAL pin need to be mapped to a physical IO pin. The way this is done is by defining the IO PORT and BIT. This must be performed for **every** used pin
