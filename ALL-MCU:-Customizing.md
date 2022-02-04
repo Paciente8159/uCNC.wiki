@@ -106,12 +106,11 @@ To make a read just do
 uint8_t value = mcu_get_analog(ANALOG0);
 ```
 ## Configure step generator timer
-All step and dir pins are modified inside a timer ISR (µCNC's heartbeat). For this a **free (_unused_) 16/32-bit timer** inside your MCU must be chosen.
-The internal RTC clock may be implemented with a second timer or a system timer if the MCU has one.
+All step and dir pins are modified inside a timer ISR (µCNC's heartbeat). For this a **free (_unused_) 16/32-bit timer** inside your MCU must be chosen. This timer must be exclusive to the setp generation ISR. It cannot be used by other functions (like PWM generation or others).
+The internal RTC clock may be implemented with a second timer or a system timer if the MCU has one. On AVR this is done with a second timer. On ARM Cortex for example the SystemTimer is used. This second timer is assigned to keep internal time tracking and run tasks.
 
-By default Timer1 is used unless specified.
+Depending on the MCU a default timer is assigned if not specified. For example for AVR Timer1 is used by default.
 ```
 //Setup the Step Timer used has the heartbeat for µCNC
-//Timer 1 is used by default
 #define ITP_TIMER 1
 ```
