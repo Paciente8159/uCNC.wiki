@@ -4,6 +4,7 @@ _**Jump to section**_
 * [HAL Configurations](#hal-configurations)
    * [Dual drive axis](#dual-drive-axis-self-squaring)
    * [M1 conditional program stop](#m1-conditional-program-stop)
+   * [µCNC Tools](#µcnc-tools)
    * [µCNC Encoder Module](#µcnc-encoder-module)
       * [Preparing your board](#preparing-your-board)
       * [Modify cnc_hal_config.h](#modify-cnc_hal_configh)
