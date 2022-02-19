@@ -61,6 +61,124 @@ These are the fixed names used internally:
 
 These pins also obey a numbering system to make them transversal between boards and MCU as mapped in the table bellow:
 
+**WARNING** This map only applies to version 1.4 or newer.
+For pin mapping up to 1.3.8 check the other table after this one.
+
+| Pin number | Alias | Pin name |
+| --- | --- | --- |
+| 0 | DIO0 | STEP0 |
+| 1 | DIO1 | STEP1 |
+| 2 | DIO2 | STEP2 |
+| 3 | DIO3 | STEP3 |
+| 4 | DIO4 | STEP4 |
+| 5 | DIO5 | STEP5 |
+| 6 | DIO6 | STEP6 |
+| 7 | DIO7 | STEP7 |
+| 8 | DIO8 | DIR0 |
+| 9 | DIO9 | DIR1 |
+| 10 | DIO10 | DIR2 |
+| 11 | DIO11 | DIR3 |
+| 12 | DIO12 | DIR4 |
+| 13 | DIO13 | DIR5 |
+| 14 | DIO14 | STEP0_EN |
+| 15 | DIO15 | STEP1_EN |
+| 16 | DIO16 | STEP2_EN |
+| 17 | DIO17 | STEP3_EN |
+| 18 | DIO18 | STEP4_EN |
+| 19 | DIO19 | STEP5_EN |
+| 20 | DIO20 | PWM0 |
+| 21 | DIO21 | PWM1 |
+| 22 | DIO22 | PWM2 |
+| 23 | DIO23 | PWM3 |
+| 24 | DIO24 | PWM4 |
+| 25 | DIO25 | PWM5 |
+| 26 | DIO26 | PWM6 |
+| 27 | DIO27 | PWM7 |
+| 28 | DIO28 | PWM8 |
+| 29 | DIO29 | PWM9 |
+| 30 | DIO30 | PWM10 |
+| 31 | DIO31 | PWM11 |
+| 32 | DIO32 | PWM12 |
+| 33 | DIO33 | PWM13 |
+| 34 | DIO34 | PWM14 |
+| 35 | DIO35 | PWM15 |
+| 36 | DIO36 | DOUT0 |
+| 37 | DIO37 | DOUT1 |
+| 38 | DIO38 | DOUT2 |
+| 39 | DIO39 | DOUT3 |
+| 40 | DIO40 | DOUT4 |
+| 41 | DIO41 | DOUT5 |
+| 42 | DIO42 | DOUT6 |
+| 43 | DIO43 | DOUT7 |
+| 44 | DIO44 | DOUT8 |
+| 45 | DIO45 | DOUT9 |
+| 46 | DIO46 | DOUT10 |
+| 47 | DIO47 | DOUT11 |
+| 48 | DIO48 | DOUT12 |
+| 49 | DIO49 | DOUT13 |
+| 50 | DIO50 | DOUT14 |
+| 51 | DIO51 | DOUT15 |
+| 52 | DIO52 | SERVO0 |
+| 53 | DIO53 | SERVO1 |
+| 54 | DIO54 | SERVO2 |
+| 55 | DIO55 | SERVO3 |
+| 56 | DIO56 | SERVO4 |
+| 57 | DIO57 | SERVO5 |
+| 58 | DIO58 | SERVO6 |
+| 59 | DIO59 | SERVO7 |
+| 100 | DIO100 | LIMIT_X |
+| 101 | DIO101 | LIMIT_Y |
+| 102 | DIO102 | LIMIT_Z |
+| 103 | DIO103 | LIMIT_X2 |
+| 104 | DIO104 | LIMIT_Y2 |
+| 105 | DIO105 | LIMIT_Z2 |
+| 106 | DIO106 | LIMIT_A |
+| 107 | DIO107 | LIMIT_B |
+| 108 | DIO108 | LIMIT_C |
+| 109 | DIO109 | PROBE |
+| 110 | DIO110 | ESTOP |
+| 111 | DIO111 | SAFETY_DOOR |
+| 112 | DIO112 | FHOLD |
+| 113 | DIO113 | CS_RES |
+| 114 | DIO114 | ANALOG0 |
+| 115 | DIO115 | ANALOG1 |
+| 116 | DIO116 | ANALOG2 |
+| 117 | DIO117 | ANALOG3 |
+| 118 | DIO118 | ANALOG4 |
+| 119 | DIO119 | ANALOG5 |
+| 120 | DIO120 | ANALOG6 |
+| 121 | DIO121 | ANALOG7 |
+| 122 | DIO122 | ANALOG8 |
+| 123 | DIO123 | ANALOG9 |
+| 124 | DIO124 | ANALOG10 |
+| 125 | DIO125 | ANALOG11 |
+| 126 | DIO126 | ANALOG12 |
+| 127 | DIO127 | ANALOG13 |
+| 128 | DIO128 | ANALOG14 |
+| 129 | DIO129 | ANALOG15 |
+| 130 | DIO130 | DIN0 |
+| 131 | DIO131 | DIN1 |
+| 132 | DIO132 | DIN2 |
+| 133 | DIO133 | DIN3 |
+| 134 | DIO134 | DIN4 |
+| 135 | DIO135 | DIN5 |
+| 136 | DIO136 | DIN6 |
+| 137 | DIO137 | DIN7 |
+| 138 | DIO138 | DIN8 |
+| 139 | DIO139 | DIN9 |
+| 140 | DIO140 | DIN10 |
+| 141 | DIO141 | DIN11 |
+| 142 | DIO142 | DIN12 |
+| 143 | DIO143 | DIN13 |
+| 144 | DIO144 | DIN14 |
+| 145 | DIO145 | DIN15 |
+| 200 | DIO200 | TX |
+| 201 | DIO201 | RX |
+| 202 | DIO202 | USB_DM |
+| 203 | DIO203 | USB_DP |
+
+The pin mapping up to version 1.3.8 was this
+
 | Pin number | Alias | Pin name |
 | --- | --- | --- |
 | 0 | DIO0 | STEP0 |
@@ -275,6 +393,23 @@ Before creating a custom HAL for a custom board/microcontroller the microcontrol
 #endif
 
 /**
+ * gets the configured pwm value of a built-in pwm pin
+ * can be defined either as a function or a macro call
+ * */
+#ifndef mcu_get_pwm
+	uint8_t mcu_get_pwm(uint8_t pwm);
+#endif
+
+/**
+ * sets the pwm for a servo (50Hz with tON between 1~2ms)
+ * can be defined either as a function or a macro call
+ * */
+#define SERVO0_UCNC_INTERNAL_PIN 52
+#ifndef mcu_set_pwm
+	void mcu_set_servo(uint8_t servo, uint8_t value);
+#endif
+
+/**
  * checks if the serial hardware of the MCU is ready do send the next char
  * */
 #ifndef mcu_tx_ready
@@ -355,6 +490,14 @@ Before creating a custom HAL for a custom board/microcontroller the microcontrol
 	 * the time counting is controled by the internal RTC
 	 * */
 	uint32_t mcu_millis();
+
+	/**
+	 * provides a delay in us (micro seconds)
+	 * the maximum allowed delay is 255 us
+	 * */
+#ifndef mcu_delay_us
+	void mcu_delay_us(uint8_t delay);
+#endif
 
 	/**
 	 * runs all internal tasks of the MCU.
