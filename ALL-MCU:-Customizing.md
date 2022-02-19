@@ -26,6 +26,8 @@ _**Jump to section**_
    + ```DIR0 to DIR5``` are the output pins to control the direction signal up to 6 independent drivers
 + ```STEP#_EN``` pin defines the enable output pin that controls the linear actuator driver.
    + ```STEP0_EN to STEP5_EN``` are the output pins to control the enable signal up to 6 independent drivers.
++ ```SERVO#``` pin defines the servo signal output pin that controls common servo motors (1-2ms tON with 20ms period).
+   + ```SERVO0 to SERVO7``` are the the servo signal output pins with up to 8 independent servos.
 
 ### Input pins - special
 + ```LIMIT_#``` pin defines the input pin that controls end-stop switch detection.
@@ -106,11 +108,22 @@ To make a read just do
 uint8_t value = mcu_get_analog(ANALOG0);
 ```
 ## Configure step generator timer
-All step and dir pins are modified inside a timer ISR (µCNC's heartbeat). For this a **free (_unused_) 16/32-bit timer** inside your MCU must be chosen. This timer must be exclusive to the setp generation ISR. It cannot be used by other functions (like PWM generation or others).
+All step and dir pins are modified inside a timer ISR (µCNC's heartbeat). For this a **free (_unused_) 16/32-bit timer** inside your MCU must be chosen. This timer must be exclusive to the step generation ISR. It cannot be used by other functions (like PWM generation or others).
 The internal RTC clock may be implemented with a second timer or a system timer if the MCU has one. On AVR this is done with a second timer. On ARM Cortex for example the SystemTimer is used. This second timer is assigned to keep internal time tracking and run tasks.
 
 Depending on the MCU a default timer is assigned if not specified. For example for AVR Timer1 is used by default.
 ```
 //Setup the Step Timer used has the heartbeat for µCNC
 #define ITP_TIMER 1
+```
+
+## Configure servo pins
+Besides configuring SERVO pins, on some MCU and additional timer might be needed. For this a **free (_unused_) 16/32-bit timer** inside your MCU must be chosen. This timer must be exclusive to the servo generation ISR. It cannot be used by other functions (like PWM generation or others).
+
+Depending on the MCU a default timer is assigned if not specified. For example on AVR the same timer used for RTC does this job. On ARM Cortex MCU the servo timer uses an additional timer.
+```
+// Setup the Timer to be used exclusively by servos in µCNC.
+// If no servos are configured then the timer is free for other functions (like PWM) (even if defined in the board)
+// On STM32F1x cores this will default to Timer 3
+//#define SERVO_TIMER 3
 ```
