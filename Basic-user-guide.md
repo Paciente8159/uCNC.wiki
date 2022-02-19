@@ -26,6 +26,7 @@ For the full list of supported commands by µCNC read [Grbl's configurations wik
 | SO         | Special Output Pin (Step, Dir and Step Enable pins)      |
 | P         | PWM Output Pin (PWM pins)      |
 | O         | Generic Output Pin (DOUT output pins)      |
+| SV         | Servo Pin (SERVO output pins)      |
 | SI         | Special Input Pin (Limit, Control, and Probe pins)      |
 | A         | Analog Input Pin (Analog input pins)      |
 | I         | Generic Input Pin (DIN input pins)      |
