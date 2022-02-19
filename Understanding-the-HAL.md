@@ -9,7 +9,7 @@ _**Jump to section**_
 * [The new Tool HAL](#The-new-Tool-HAL)
 
 # µCNC HAL (Hardware Abstraction Layer)
-µCNC has several HAL dimansions. The first is the microcontroller HAL. It provides the abstraction layer needed to use all the core functionalities in any microcontroller/PC board. The second one is the kinematics HAL that translates how the machine converts linear actuators/steps in to cartesian space coordinates and the mechanical motions of the machines. Version 1.3.0 came with a tool HAL were you can add and configure multiple tools used in your CNC.
+µCNC has several HAL dimensions. The first is the microcontroller HAL. It provides the abstraction layer needed to use all the core functionalities in any microcontroller/PC board. The second one is the kinematics HAL that translates how the machine converts linear actuators/steps in to cartesian space coordinates and the mechanical motions of the machines. Version 1.3.0 came with a tool HAL were you can add and configure multiple tools used in your CNC.
 Apart from these 3 HAL there are a couple of modules that allow to configure encoders, PID and custom link all systems together.
 In this page we will be looking at the different possibilities and configurations for all the HAL's and modules.
 
@@ -57,7 +57,7 @@ These are the fixed names used internally:
 + ```ANALOG#``` pin defines an analog input pin.
    + ```ANALOG0 to ANALOG15``` are the analog input pins.
 + ```DIN#``` pin defines a generic input pin.
-   + ```DIN0 to DIN15``` are the generic input pins. Pins ```DIN0 to DIN7``` can also be have ISR on change option enabled. In conjuntion with ```DIN8 to DIN15``` they can form a pair for the encoder module.
+   + ```DIN0 to DIN15``` are the generic input pins. Pins ```DIN0 to DIN7``` can also be have ISR on change option enabled. In conjunction with ```DIN8 to DIN15``` they can form a pair for the encoder module.
 
 These pins also obey a numbering system to make them transversal between boards and MCU as mapped in the table bellow:
 
@@ -286,7 +286,7 @@ The pin mapping up to version 1.3.8 was this
 
 ### Creating the HAL for a custom MCU 
 Before creating a custom HAL for a custom board/microcontroller the microcontroller must have the following hardware features available: 
-   * At least 2 interruptable timers
+   * At least 2 interrupt able timers
    * A communication port with some sort of interrupt on data receive hardware (optional: a complete software implementation is possible but at very slow transmission rates)
    * A non volatile memory if you need to store the configuration parameter (optional: is possible to work without this feature)
    * PWM hardware IO (optional: is possible to work without this feature)
@@ -300,6 +300,22 @@ Before creating a custom HAL for a custom board/microcontroller the microcontrol
    All functions defined by the ```muc.h``` must be implemented. These are: 
 
    ```
+#define MCU_CALLBACK __attribute__((weak))
+
+	// weak callbacks
+	// these callbacks are implemented on µCNC core code
+	// these weak callbacks provide a transparent way for the mcu to call them when the ISR/IRQ is triggered
+
+	MCU_CALLBACK void mcu_step_cb(void);
+	MCU_CALLBACK void mcu_step_reset_cb(void);
+	MCU_CALLBACK void mcu_com_rx_cb(unsigned char c);
+	MCU_CALLBACK void mcu_com_tx_cb();
+	MCU_CALLBACK void mcu_rtc_cb(uint32_t millis);
+	MCU_CALLBACK void mcu_controls_changed_cb(void);
+	MCU_CALLBACK void mcu_limits_changed_cb(void);
+	MCU_CALLBACK void mcu_probe_changed_cb(void);
+	MCU_CALLBACK void mcu_inputs_changed_cb(void);
+
 /*IO functions*/
 
 /**
@@ -487,7 +503,7 @@ Before creating a custom HAL for a custom board/microcontroller the microcontrol
 
 	/**
 	 * gets the MCU running time in milliseconds.
-	 * the time counting is controled by the internal RTC
+	 * the time counting is controlled by the internal RTC
 	 * */
 	uint32_t mcu_millis();
 
@@ -526,11 +542,11 @@ Before creating a custom HAL for a custom board/microcontroller the microcontrol
    ```
 
   Internally the implementation of the MCU must:
-    - use a interrupt timer to call itp_step_isr() and itp_step_reset_isr() alternately (evenly spaced). Both these ISR run once every step at a maximum rate of Grbl's setting `$0`
-    - use a 1ms interrupt timer or RTC to generate the running time and call pid_update_isr(). mcu_dotasks() **MUST NOT BE CALLED HERE**
-    - if a hardware USART/UART is used for communications, a RX interrupt that calls serial_rx_isr(unsigned char c) with the received char
-    - if a hardware USART/UART and async TX is used, an interrupt on TX empty that calls serial_tx_isr()
-    - if interruptible inputs are used they appropriately call io_limits_isr(), io_controls_isr(), io_probe_isr() and io_inputs_isr()
+    - use a interrupt timer to call mcu_step_cb() and mcu_step_reset_cb() alternately (evenly spaced). Both these ISR run once every step at a maximum rate (set by Grbl's setting `$0`)
+    - use a 1ms interrupt timer or RTC to generate the running time and call mcu_rtc_cb(). mcu_dotasks() **MUST NOT BE CALLED HERE**
+    - if a hardware USART/UART is used for communications, a RX interrupt that calls mcu_com_rx_cb(unsigned char c) with the received char
+    - if a hardware USART/UART and async TX is used, an interrupt on TX empty that calls mcu_com_tx_cb()
+    - if interruptible inputs are used they appropriately call mcu_limits_changed_cb(), mcu_controls_changed_cb(), mcu_probe_changed_cb() and mcu_inputs_changed_cb()
 
    **2. Map all µCNC internal pin names to I/O pins**
 
@@ -596,14 +612,14 @@ This HAL is manages the way the linear actuators and the 3D Cartesian space axis
 	uint8_t kinematics_home(void);
 
 	/*
-	Aplies a transformation to the position sent to planner.
-	This is aplied only on normal and jog moves. Homing motions go directly to planner.
+	Applies a transformation to the position sent to planner.
+	This is applied only on normal and jog moves. Homing motions go directly to planner.
 	*/
 	void kinematics_apply_transform(float *axis);
 
 	/*
-	Aplies a reverse transformation to the position returned from the planner.
-	This is aplied only on normal and jog moves. Homing motions go directly to planner.
+	Applies a reverse transformation to the position returned from the planner.
+	This is applied only on normal and jog moves. Homing motions go directly to planner.
 	*/
 	void kinematics_apply_reverse_transform(float *axis);
    ```
