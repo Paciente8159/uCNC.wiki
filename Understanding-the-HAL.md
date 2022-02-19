@@ -34,6 +34,8 @@ These are the fixed names used internally:
    + ```DIR0 to DIR5``` are the output pins to control the direction signal up to 6 independent drivers
 + ```STEPPER#_ENABLE``` pin defines the enable output pin that controls the linear actuator driver.
    + ```STEPPER0_ENABLE to STEPPER5_ENABLE``` are the output pins to control the enable signal up to 6 independent drivers.
++ ```SERVO#``` pin defines the servo signal output pin that controls common servo motors (1-2ms tON with 20ms period).
+   + ```SERVO0 to SERVO7``` are the the servo signal output pins with up to 8 independent servos.
 
 #### Input pins - special
 + ```LIMIT_#``` pin defines the input pin that controls end-stop switch detection.
