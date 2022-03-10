@@ -94,6 +94,7 @@ TODO List of G-Codes in µCNC future releases:
 
 ### µCNC capabilities
 µCNC currently supports up to (depending on the MCU/board capabilities):
+```
   - 6 independent axis 
   - 8* stepper step/dir drivers
   - 9* limit switches (interrupt driven)
@@ -107,6 +108,10 @@ TODO List of G-Codes in µCNC future releases:
   - 32* generic digital inputs 
   - 32* generic digital outputs
   - 8 servo control outputs (50Hz-PPM)
+
+* see notes
+
+```
 
 NOTES:
   * _6 steppers + 2 extra that can be configured to mirror 2 of the other 6 for dual drive axis_
