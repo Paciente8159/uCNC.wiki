@@ -63,7 +63,7 @@ These are the fixed names used internally:
 
 These pins also obey a numbering system to make them transversal between boards and MCU as mapped in the table bellow:
 
-**WARNING** This map only applies to version 1.4 or newer.
+**WARNING** This map only applies to version 1.4 or newer. Version 1.4 is still in alpha stage and the pin map may change.
 For pin mapping up to 1.3.8 check the other table after this one.
 
 | Pin number | Alias | Pin name |
@@ -104,30 +104,44 @@ For pin mapping up to 1.3.8 check the other table after this one.
 | 33 | DIO33 | PWM13 |
 | 34 | DIO34 | PWM14 |
 | 35 | DIO35 | PWM15 |
-| 36 | DIO36 | DOUT0 |
-| 37 | DIO37 | DOUT1 |
-| 38 | DIO38 | DOUT2 |
-| 39 | DIO39 | DOUT3 |
-| 40 | DIO40 | DOUT4 |
-| 41 | DIO41 | DOUT5 |
-| 42 | DIO42 | DOUT6 |
-| 43 | DIO43 | DOUT7 |
-| 44 | DIO44 | DOUT8 |
-| 45 | DIO45 | DOUT9 |
-| 46 | DIO46 | DOUT10 |
-| 47 | DIO47 | DOUT11 |
-| 48 | DIO48 | DOUT12 |
-| 49 | DIO49 | DOUT13 |
-| 50 | DIO50 | DOUT14 |
-| 51 | DIO51 | DOUT15 |
-| 52 | DIO52 | SERVO0 |
-| 53 | DIO53 | SERVO1 |
-| 54 | DIO54 | SERVO2 |
-| 55 | DIO55 | SERVO3 |
-| 56 | DIO56 | SERVO4 |
-| 57 | DIO57 | SERVO5 |
-| 58 | DIO58 | SERVO6 |
-| 59 | DIO59 | SERVO7 |
+| 36 | DIO36 | SERVO0 |
+| 37 | DIO37 | SERVO1 |
+| 38 | DIO38 | SERVO2 |
+| 39 | DIO39 | SERVO3 |
+| 40 | DIO40 | SERVO4 |
+| 41 | DIO41 | SERVO5 |
+| 42 | DIO42 | DOUT0 |
+| 43 | DIO43 | DOUT1 |
+| 44 | DIO44 | DOUT2 |
+| 45 | DIO45 | DOUT3 |
+| 46 | DIO46 | DOUT4 |
+| 47 | DIO47 | DOUT5 |
+| 48 | DIO48 | DOUT6 |
+| 49 | DIO49 | DOUT7 |
+| 50 | DIO50 | DOUT8 |
+| 51 | DIO51 | DOUT9 |
+| 52 | DIO52 | DOUT10 |
+| 53 | DIO53 | DOUT11 |
+| 54 | DIO54 | DOUT12 |
+| 55 | DIO55 | DOUT13 |
+| 56 | DIO56 | DOUT14 |
+| 57 | DIO57 | DOUT15 |
+| 58 | DIO58 | DOUT16 |
+| 59 | DIO59 | DOUT17 |
+| 60 | DIO60 | DOUT18 |
+| 61 | DIO61 | DOUT19 |
+| 62 | DIO62 | DOUT20 |
+| 63 | DIO63 | DOUT21 |
+| 64 | DIO64 | DOUT22 |
+| 65 | DIO65 | DOUT23 |
+| 66 | DIO66 | DOUT24 |
+| 67 | DIO67 | DOUT25 |
+| 68 | DIO68 | DOUT26 |
+| 69 | DIO69 | DOUT27 |
+| 70 | DIO70 | DOUT28 |
+| 71 | DIO71 | DOUT29 |
+| 72 | DIO72 | DOUT30 |
+| 73 | DIO73 | DOUT31 |
 | 100 | DIO100 | LIMIT_X |
 | 101 | DIO101 | LIMIT_Y |
 | 102 | DIO102 | LIMIT_Z |
@@ -174,10 +188,29 @@ For pin mapping up to 1.3.8 check the other table after this one.
 | 143 | DIO143 | DIN13 |
 | 144 | DIO144 | DIN14 |
 | 145 | DIO145 | DIN15 |
+| 146 | DIO146 | DIN16 |
+| 147 | DIO147 | DIN17 |
+| 148 | DIO148 | DIN18 |
+| 149 | DIO149 | DIN19 |
+| 150 | DIO150 | DIN20 |
+| 151 | DIO151 | DIN21 |
+| 152 | DIO152 | DIN22 |
+| 153 | DIO153 | DIN23 |
+| 154 | DIO154 | DIN24 |
+| 155 | DIO155 | DIN25 |
+| 156 | DIO156 | DIN26 |
+| 157 | DIO157 | DIN27 |
+| 158 | DIO158 | DIN28 |
+| 159 | DIO159 | DIN29 |
+| 160 | DIO160 | DIN30 |
+| 161 | DIO161 | DIN31 |
 | 200 | DIO200 | TX |
 | 201 | DIO201 | RX |
 | 202 | DIO202 | USB_DM |
 | 203 | DIO203 | USB_DP |
+| 204 | DIO204 | SPI_CLK |
+| 205 | DIO205 | SPI_SDI |
+| 206 | DIO206 | SPI_SDO |
 
 The pin mapping up to version 1.3.8 was this
 
