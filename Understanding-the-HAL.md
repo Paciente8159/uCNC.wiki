@@ -335,11 +335,11 @@ Before creating a custom HAL for a custom board/microcontroller the microcontrol
    All functions defined by the ```muc.h``` must be implemented. These are: 
 
    ```
-#define MCU_CALLBACK __attribute__((weak))
+#define MCU_CALLBACK extern
 
-	// weak callbacks
-	// these callbacks are implemented on µCNC core code
-	// these weak callbacks provide a transparent way for the mcu to call them when the ISR/IRQ is triggered
+	// the extern is not necessary
+	// this explicit declaration just serves to reeinforce the idea that these callbacks are implemented on other µCNC core code translation units
+	// these callbacks provide a transparent way for the mcu to call them when the ISR/IRQ is triggered
 
 	MCU_CALLBACK void mcu_step_cb(void);
 	MCU_CALLBACK void mcu_step_reset_cb(void);
@@ -444,34 +444,34 @@ Before creating a custom HAL for a custom board/microcontroller the microcontrol
 #endif
 
 /**
- * gets the configured pwm value of a built-in pwm pin
- * can be defined either as a function or a macro call
- * */
-#ifndef mcu_get_pwm
-	uint8_t mcu_get_pwm(uint8_t pwm);
-#endif
-
-/**
  * sets the pwm for a servo (50Hz with tON between 1~2ms)
  * can be defined either as a function or a macro call
  * */
-#define SERVO0_UCNC_INTERNAL_PIN 52
-#ifndef mcu_set_pwm
+#define SERVO0_UCNC_INTERNAL_PIN 36
+#ifndef mcu_set_servo
 	void mcu_set_servo(uint8_t servo, uint8_t value);
+#endif
+
+/**
+ * gets the pwm for a servo (50Hz with tON between 1~2ms)
+ * can be defined either as a function or a macro call
+ * */
+#ifndef mcu_get_servo
+	uint8_t mcu_get_servo(uint8_t servo);
 #endif
 
 /**
  * checks if the serial hardware of the MCU is ready do send the next char
  * */
 #ifndef mcu_tx_ready
-	bool mcu_tx_ready(void); //Start async send
+	bool mcu_tx_ready(void); // Start async send
 #endif
 
 /**
  * checks if the serial hardware of the MCU has a new char ready to be read
  * */
 #ifndef mcu_rx_ready
-	bool mcu_rx_ready(void); //Stop async send
+	bool mcu_rx_ready(void); // Stop async send
 #endif
 
 /**
@@ -490,7 +490,7 @@ Before creating a custom HAL for a custom board/microcontroller the microcontrol
 	char mcu_getc(void);
 #endif
 
-//ISR
+// ISR
 /**
  * enables global interrupts on the MCU
  * can be defined either as a function or a macro call
@@ -515,7 +515,7 @@ Before creating a custom HAL for a custom board/microcontroller the microcontrol
 	bool mcu_get_global_isr(void);
 #endif
 
-	//Step interpolator
+	// Step interpolator
 	/**
 	 * convert step rate to clock cycles
 	 * */
@@ -538,7 +538,7 @@ Before creating a custom HAL for a custom board/microcontroller the microcontrol
 
 	/**
 	 * gets the MCU running time in milliseconds.
-	 * the time counting is controlled by the internal RTC
+	 * the time counting is controled by the internal RTC
 	 * */
 	uint32_t mcu_millis();
 
@@ -554,12 +554,12 @@ Before creating a custom HAL for a custom board/microcontroller the microcontrol
 	 * runs all internal tasks of the MCU.
 	 * for the moment these are:
 	 *   - if USB is enabled and MCU uses tinyUSB framework run tinyUSB tud_task
-	 *   - if ENABLE_SYNC_RX is enabled check if there are any chars in the rx transmitter (or the tinyUSB buffer) and read them to the serial_rx_isr
-	 *   - if ENABLE_SYNC_TX is enabled check if serial_tx_empty is false and run serial_tx_isr
+	 *   - if ENABLE_SYNC_RX is enabled check if there are any chars in the rx transmitter (or the tinyUSB buffer) and read them to the mcu_com_rx_cb
+	 *   - if ENABLE_SYNC_TX is enabled check if serial_tx_empty is false and run mcu_com_tx_cb
 	 * */
 	void mcu_dotasks(void);
 
-	//Non volatile memory
+	// Non volatile memory
 	/**
 	 * gets a byte at the given EEPROM (or other non volatile memory) address of the MCU.
 	 * */
