@@ -30,6 +30,7 @@ For the full list of supported commands by µCNC read [Grbl's configurations wik
 | SI         | Special Input Pin (Limit, Control, and Probe pins)      |
 | A         | Analog Input Pin (Analog input pins)      |
 | I         | Generic Input Pin (DIN input pins)      |
+| STEPS        | Each motor position in steps (separated by commas)      |
 
 This command can be disabled via `ENABLE_SETTING_EXTRA_CMDS` in cnc_config.h.
 
