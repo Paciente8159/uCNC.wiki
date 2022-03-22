@@ -61,8 +61,18 @@ For the full list of settings by µCNC read [Grbl configuration wiki page](https
 | $5=0         | [Limit pins invert, mask](#5----limit-pins-invert-mask)       |
 | $7=0        | [Control pins invert, mask](#7----control-pins-invert-mask)             |
 | $11        | Junction deviation not implemented. Instead the juntion cosine factor is used (value must be set between -1.0 and 1.0 If set to 0.0 is the same as exact path mode (G61) and -1.0 is the same as exact stop mode (G61.1))       |
+| $80=1         | Default tool at startup       |
+| $81 to $96         | Tool length offset       |
 | $106        | [Delta kinematic arm length](#106----delta-kinematic-arm-length)             |
 | $107        | [Delta kinematic radial difference between the arm's tower joints and the effector joints](#107----delta-kinematic-radial-difference-between-the-arms-tower-joints-and-the-effector-joints)             |
+| $140        | Backlash compensation of stepper motor 0 (in steps)             |
+| $141        | Backlash compensation of stepper motor 1 (in steps)             |
+| $142        | Backlash compensation of stepper motor 2 (in steps)             |
+| $143        | Backlash compensation of stepper motor 3 (in steps)             |
+| $144        | Backlash compensation of stepper motor 4 (in steps)             |
+| $145        | Backlash compensation of stepper motor 5 (in steps)             |
+| $146        | Backlash compensation of stepper motor 6 (in steps)             |
+| $147        | Backlash compensation of stepper motor 7 (in steps)             |
 
 #### $5 -  Limit pins invert, mask
 
@@ -98,13 +108,10 @@ By default, the control pins are held normally-high with the MCU's internal pull
 
 _NOTE: For more advanced usage, the internal pull-up resistor on the limit pins may be disabled in boardmap file that matches your board._
 
-A new set of commands allow a more granular control over the settings stored in EEPROM/Flash to prevent wearing (optional build config `ENABLE_SETTING_EXTRA_CMDS` in cnc_config.h).
-When enabled all Grbl [`$x=val`](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Commands#and-xval---view-and-write-grbl-settings) are only changed in SRAM.
-3 additional commands are added:
+#### $80 to $96 -  Tool settings
 
-#### $SS - Settings save. This stores all values to EEPROM/Flash.
-#### $SL - Settings load. This loads all values from EEPROM/Flash.
-#### $SR - Settings reset. This loads all default values from ROM.
+$80 sets the default tool loaded at startup.
+Parameters $81 to $96 set the length offset to each of the 16 possible tools that can be configured in µCNC. 
 
 #### $106 -  Delta kinematic arm length
 
@@ -133,6 +140,18 @@ o <--tower joint
 |---------|
    $107
 ```
+
+#### $140 to $147 -  Backlash compensation
+
+Each parameter $140 to $147 can set the number of steps to compensate for backlash on the system. This is enabled via config file.
+
+A new set of commands allow a more granular control over the settings stored in EEPROM/Flash to prevent wearing (optional build config `ENABLE_SETTING_EXTRA_CMDS` in cnc_config.h).
+When enabled all Grbl [`$x=val`](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Commands#and-xval---view-and-write-grbl-settings) are only changed in SRAM.
+3 additional commands are added:
+
+#### $SS - Settings save. This stores all values to EEPROM/Flash.
+#### $SL - Settings load. This loads all values from EEPROM/Flash.
+#### $SR - Settings reset. This loads all default values from ROM.
 
 ## µCNC interface
 
