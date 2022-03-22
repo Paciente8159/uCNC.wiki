@@ -118,20 +118,21 @@ When using the kinematics for linear Delta machines this value should be set to 
 
 This is equivalent to measure the distance of the projected horizontal points of the joints of one when all towers are at the same height.
 
-`o <--tower joint`
-`|\`
-`| \`
-`|  \`
-`|   \`
-`|    \   <--arm`
-`|     \`
-`|      \`
-`|       \`
-`|________\o <---effector joint`
+```
+o <--tower joint
+|\
+| \
+|  \
+|   \
+|    \   <--arm
+|     \
+|      \
+|       \
+|________\o <---effector joint
 
-`|----------|`
-   `07`
-
+|----------|
+   $107
+```
 
 ## µCNC interface
 
