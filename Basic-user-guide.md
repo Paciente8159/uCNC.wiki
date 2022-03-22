@@ -61,6 +61,7 @@ For the full list of settings by µCNC read [Grbl configuration wiki page](https
 | $5=0         | [Limit pins invert, mask](#5----limit-pins-invert-mask)       |
 | $7=0        | [Control pins invert, mask](#7----control-pins-invert-mask)             |
 | $11        | Junction deviation not implemented. Instead the juntion cosine factor is used (value must be set between -1.0 and 1.0 If set to 0.0 is the same as exact path mode (G61) and -1.0 is the same as exact stop mode (G61.1))       |
+| $40 to $70         | [PID controllers parameters](#40-to-70----pid-controllers-parameters)       |
 | $80=1         | [Default tool at startup](#80-to-96----tool-settings)       |
 | $81 to $96         | [Tool length offset](#80-to-96----tool-settings)       |
 | $106        | [Delta kinematic arm length](#106----delta-kinematic-arm-length)             |
@@ -100,6 +101,15 @@ By default, the control pins are held normally-high with the MCU's internal pull
 | 7         | not used       |
 
 _NOTE: For more advanced usage, the internal pull-up resistor on the limit pins may be disabled in boardmap file that matches your board._
+
+#### $40 to $70 -  PID controllers parameters
+
+These parameter set the PID Kp, Ki and Kd values for each defined PID controller module. The settings index-4 aligned for each PID parameter group.
+PID0 Kp, Ki and Kd are stored in settings $40, $41 and $42 respectively.
+PID1 Kp, Ki and Kd are stored in settings $44, $45 and $46 respectively.
+PID2 Kp, Ki and Kd are stored in settings $48, $49 and $50 respectively.
+...
+PID7 Kp, Ki and Kd are stored in settings $68, $69 and $70 respectively.
 
 #### $80 to $96 -  Tool settings
 
