@@ -65,7 +65,7 @@ For the full list of settings by µCNC read [Grbl configuration wiki page](https
 | $81 to $96         | [Tool length offset](#80-to-96----tool-settings)       |
 | $106        | [Delta kinematic arm length](#106----delta-kinematic-arm-length)             |
 | $107        | [Delta kinematic radial difference between the arm's tower joints and the effector joints](#107----delta-kinematic-radial-difference-between-the-arms-tower-joints-and-the-effector-joints)             |
-| $140 to $147        | Backlash compensation of stepper motor 0 (in steps)             |
+| $140 to $147        | [Backlash compensation of stepper motor 0 (in steps)](#140-to-147----backlash-compensation)             |
 
 #### $5 -  Limit pins invert, mask
 
