@@ -120,8 +120,7 @@ The factors are calculated like in Marlin
  *  3. For XY_DIAG_BD measure the diagonal B to D
  *  4. For XY_SIDE_AD measure the edge A to D
  *
- * Marlin automatically computes skew factors from these measurements.
- * Skew factors may also be computed and set manually:
+ * Skew factors need to be computed and set manually:
  *
  *  - Compute AB     : SQRT(2*AC*AC+2*BD*BD-4*AD*AD)/2
  *  - XY_SKEW_FACTOR : TAN(PI/2-ACOS((AC*AC-AB*AB-AD*AD)/(2*AB*AD)))
