@@ -217,6 +217,13 @@ Besides the existing error and alarm codes used in Grbl the following codes are 
 | **`41`** | Issued motion command (except G0) without setting the feed rate. |
 | **`42`** | Failed to write settings to non volatile memory (programming error). |
 | **`43`** | Failed to write settings to non volatile memory (write protected). |
+| **`44`** | Program has ended (after an M2 or M30 command). A soft reset is needed before accepting new Gcode. |
+| **`45`** | Probing was successful. |
+| **`46`** | Canned cycle command is missing word P. |
+| **`47`** | Canned cycle command is missing word Q. |
+| **`48`** | Canned cycle command issued with active inverse feed rate mode. |
+| **`49`** | Canned cycle command issued with active radius compensation mode. |
+| **`50`** | Canned cycle command requires spindle to be turning clockwise. |
 | **`255`** | A critical failure of some sort has happen. This can be any failure of a safety mechanism in the interlocking loop check. |
 
 #### Alarms
