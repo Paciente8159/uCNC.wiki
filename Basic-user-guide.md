@@ -61,6 +61,8 @@ For the full list of settings by µCNC read [Grbl configuration wiki page](https
 | $5=0         | [Limit pins invert, mask](#5----limit-pins-invert-mask)       |
 | $7=0        | [Control pins invert, mask](#7----control-pins-invert-mask)             |
 | $11        | Junction deviation not implemented. Instead the juntion cosine factor is used (value must be set between -1.0 and 1.0 If set to 0.0 is the same as exact path mode (G61) and -1.0 is the same as exact stop mode (G61.1))       |
+| $106        | [Delta kinematic arm length](# $106----Delta-kinematic-arm-length)             |
+| $107        | [Delta kinematic radial difference between the arm's tower joints and the effector joints]()             |
 
 #### $5 -  Limit pins invert, mask
 
@@ -103,6 +105,33 @@ When enabled all Grbl [`$x=val`](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Com
 #### $SS - Settings save. This stores all values to EEPROM/Flash.
 #### $SL - Settings load. This loads all values from EEPROM/Flash.
 #### $SR - Settings reset. This loads all default values from ROM.
+
+#### $106 -  Delta kinematic arm length
+
+**experimental feature**
+When using the kinematics for linear Delta machines this value should be set to the length of the delta arms (in mm) (assuming all arms have the same length)
+
+#### $107 -  Delta kinematic radial difference between the arm's tower joints and the effector joints
+
+**experimental feature**
+When using the kinematics for linear Delta machines this value should be set to the radial difference between the arm's tower joints and the effector joints (in mm).
+
+This is equivalent to measure the distance of the projected horizontal points of the joints of one when all towers are at the same height.
+
+`o <--tower joint`
+`|\`
+`| \`
+`|  \`
+`|   \`
+`|    \   <--arm`
+`|     \`
+`|      \`
+`|       \`
+`|________\o <---effector joint`
+
+`|----------|`
+   `07`
+
 
 ## µCNC interface
 
