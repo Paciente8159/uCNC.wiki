@@ -105,11 +105,14 @@ _NOTE: For more advanced usage, the internal pull-up resistor on the limit pins 
 #### $40 to $70 -  PID controllers parameters
 
 These parameter set the PID Kp, Ki and Kd values for each defined PID controller module. The settings index-4 aligned for each PID parameter group.
+
+```
 PID0 Kp, Ki and Kd are stored in settings $40, $41 and $42 respectively.
 PID1 Kp, Ki and Kd are stored in settings $44, $45 and $46 respectively.
 PID2 Kp, Ki and Kd are stored in settings $48, $49 and $50 respectively.
 ...
 PID7 Kp, Ki and Kd are stored in settings $68, $69 and $70 respectively.
+```
 
 #### $80 to $96 -  Tool settings
 
