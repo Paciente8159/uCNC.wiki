@@ -61,7 +61,7 @@ For the full list of settings by µCNC read [Grbl configuration wiki page](https
 | $5=0         | [Limit pins invert, mask](#5----limit-pins-invert-mask)       |
 | $7=0        | [Control pins invert, mask](#7----control-pins-invert-mask)             |
 | $11        | Junction deviation not implemented. Instead the juntion cosine factor is used (value must be set between -1.0 and 1.0 If set to 0.0 is the same as exact path mode (G61) and -1.0 is the same as exact stop mode (G61.1))       |
-| $106        | [Delta kinematic arm length](# $106----Delta-kinematic-arm-length)             |
+| $106        | [Delta kinematic arm length](#106----delta-kinematic-arm-length)             |
 | $107        | [Delta kinematic radial difference between the arm's tower joints and the effector joints](#107----delta-kinematic-radial-difference-between-the-arms-tower-joints-and-the-effector-joints)             |
 
 #### $5 -  Limit pins invert, mask
