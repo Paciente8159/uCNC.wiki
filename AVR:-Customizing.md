@@ -41,6 +41,8 @@ AVR has two types of input interrupts. The interrupt on change feature that can 
 
 ![Arduino UNO pin mapping](https://github.com/Paciente8159/uCNC/blob/master/docs/arduino-uno-pinout-diagram.svg)
 
+For Arduino MEGA the pin mapping can be checked [here](https://github.com/Paciente8159/uCNC/blob/master/docs/arduino-mega-pinout-diagram.png).
+
 ![Arduino Mega pin mapping](https://github.com/Paciente8159/uCNC/blob/master/docs/arduino-mega-pinout-diagram.png)
 
 ### Interrupt on change feature
