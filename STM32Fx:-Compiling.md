@@ -6,7 +6,7 @@ _µCNC for STM32F10x can be built this way_
    * If your are compiling with this method on a Windows machine you will also need to install Make. You can download Make for Windows from [here](http://gnuwin32.sourceforge.net/packages/make.htm) and CoreUtils [here](http://gnuwin32.sourceforge.net/packages/coreutils.htm).
 2. Go to the ```uCNC folder``` and edit the board ```cnc_config.h file``` and ```cnc_hal_config.h file``` if you need to select a different ARM board or different functionalities. µCNC is configured by default to mimic ```Grbl``` pin configuration in the Arduino UNO board.
 3. Open a command console inside ```makefiles/stm32f1x``` \ ```makefiles/stm32f4x``` folder and run ```make clean all```
-4. If everything went well you should have a hex file inside ```makefiles/stm32f1x/build``` of ```makefiles/stm32f4x/build```folder.
+4. If everything went well you should have a hex file inside ```makefiles/stm32f1x/build``` / ```makefiles/stm32f4x/build```folder.
 5. Now just upload µCNC to your board using an appropriate tool and programmer.
 
 ## Method two - Arduino IDE (easiest)
