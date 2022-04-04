@@ -10,7 +10,7 @@ _**Jump to section**_
    * [Configure step generator timer](#Configure-step-generator-timer)
 
 # Customizing boardmap
-µCNC for STM32F10x is like for AVR but takes an extra step if you are using a board with a different STM32F10x flavor other then the STM32F10x03C8 used in the Blue Pill board. It's necessary to create the boiler-plate project to fit your particular MCU. The Blue Pill source code is a good example on how to implement this. It's mostly written in plain C and it's mainly bare-metal (no vendor HAL or middleware).
+µCNC for STM32F1x/STM32F4x is like for AVR but takes an extra step if you are using a board with a different STM32F1x/STM32F4xflavor other then the STM32F10x03C8 used in the Blue Pill board. It's necessary to create the boiler-plate project to fit your particular MCU. The Blue Pill source code is a good example on how to implement this. It's mostly written in plain C and it's mainly bare-metal (no vendor HAL or middleware).
 The only stack used is the tinyUSB library for the USB VCP port that works on a wide range of MCU's.
 The pinout configuration follows (almost all of) the STM32 Grbl pinout.
 
@@ -39,7 +39,7 @@ To activate this option to a pin just declare:
 ```
 
 All pins all repeatedly read by a soft polling routine. But for special function pins an interrupt driven event to force a reading and respective action can be also activated. This causes the response to be immediate and not depend on the pin reading routine cycle.
-STM32F10x has 16 External Interrupts that can be assign to one input of a single port. For example External Interrupt 0 can only be assigned to pin 0 of one of the Ports (A or B or C or ...). For Blue Pill the pin mapping can be checked [here](https://github.com/Paciente8159/uCNC/blob/master/docs/stm32-blue-pill-pinout.png).
+STM32F1x/STM32F4x has 16 External Interrupts that can be assign to one input of a single port. For example External Interrupt 0 can only be assigned to pin 0 of one of the Ports (A or B or C or ...). For Blue Pill the pin mapping can be checked [here](https://github.com/Paciente8159/uCNC/blob/master/docs/stm32-blue-pill-pinout.png).
 ![Blue Pill pin mapping](https://github.com/Paciente8159/uCNC/blob/master/docs/stm32-blue-pill-pinout.png)
 
 ### External interrupt feature
@@ -101,7 +101,7 @@ uint8_t value = mcu_get_analog(ANALOG0);
 ```
 
 ## Configure step generator timer
-All step and dir pins are modified inside a timer ISR (µCNC's heartbeat). For this a **free (_unused_) 16-bit timer** inside STM32F10x must be chosen. By default Timer1 is used unless specified.
+All step and dir pins are modified inside a timer ISR (µCNC's heartbeat). For this a **free (_unused_) 16-bit timer** inside STM32F1x/STM32F4x must be chosen. By default Timer1 is used unless specified.
 ```
 //Use TIMER2
 #define ITP_TIMER 2 //(2-#depends on the specific MCU)
