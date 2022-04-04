@@ -46,13 +46,13 @@ _**Jump to section**_
 + ```PWM#``` pin defines a pwm output pin.
    + ```PWM0 to PWM15``` are the pwm output pins.
 + ```DOUT#``` pin defines a generic output pin.
-   + ```DOUT0 to DOUT15``` are the generic output pins.
+   + ```DOUT0 to DOUT31``` are the generic output pins.
 
 ### Input pins - generic
 + ```ANALOG#``` pin defines an analog input pin.
    + ```ANALOG0 to ANALOG15``` are the analog input pins.
 + ```DIN#``` pin defines a generic input pin.
-   + ```DIN0 to DIN15``` are the generic input pins.
+   + ```DIN0 to DIN31``` are the generic input pins.
 pin.
 
 # Customizing boardmap
@@ -125,6 +125,6 @@ Depending on the MCU a default timer is assigned if not specified. For example o
 ```
 // Setup the Timer to be used exclusively by servos in µCNC.
 // If no servos are configured then the timer is free for other functions (like PWM) (even if defined in the board)
-// On STM32F1x cores this will default to Timer 3
+// On STM32F1x cores this will default to Timer 3. Other MCU may use other timers as a default timer.
 //#define SERVO_TIMER 3
 ```
