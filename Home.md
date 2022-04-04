@@ -33,6 +33,8 @@ Version 1.4 added a couple of new features.
   - initial (still in development) support for delta kinematics.
   - new modular extension system based on events, delegates and listeners. It's now possible to inject code anywhere inside de core code by creating and adding code hooks that can then call and execute multiple listeners
   - added optional variable acceleration step generation (S-Curve speed profile)
+  - added support for a subset of canned cycle codes
+  - added trinamic drivers BASIC support
 
 Version 1.3 added a couple of new features.
 
