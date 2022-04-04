@@ -42,6 +42,10 @@ All pins all repeatedly read by a soft polling routine. But for special function
 STM32F1x/STM32F4x has 16 External Interrupts that can be assign to one input of a single port. For example External Interrupt 0 can only be assigned to pin 0 of one of the Ports (A or B or C or ...). For Blue Pill the pin mapping can be checked [here](https://github.com/Paciente8159/uCNC/blob/master/docs/stm32-blue-pill-pinout.png).
 ![Blue Pill pin mapping](https://github.com/Paciente8159/uCNC/blob/master/docs/stm32-blue-pill-pinout.png)
 
+For Black Pill the pin mapping can be checked [here](https://github.com/Paciente8159/uCNC/blob/master/docs/stm32-black-pill-pinout.png).
+![Black Pill pin mapping](https://github.com/Paciente8159/uCNC/blob/master/docs/stm32-black-pill-pinout.png)
+
+
 ### External interrupt feature
 1. The interrupt on change feature can be configured declaring the µCNC ISR.
 For example:
