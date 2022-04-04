@@ -15,10 +15,10 @@
 * [AVR: Customizing](https://github.com/Paciente8159/uCNC/wiki/AVR:-Customizing)
 * [AVR: Compiling](https://github.com/Paciente8159/uCNC/wiki/AVR:-Compiling)
 
-**µCNC for STM32F1**
+**µCNC for STM32F1 and STM32F4**
 
-* [STM32F10x: Customizing](https://github.com/Paciente8159/uCNC/wiki/STM32F10x:-Customizing)
-* [STM32F10x: Compiling](https://github.com/Paciente8159/uCNC/wiki/STM32F10x:-Compiling)
+* [STM32F1x/STM32F4x: Customizing](https://github.com/Paciente8159/uCNC/wiki/STM32F10x:-Customizing)
+* [STM32F1x/STM32F4x: Compiling](https://github.com/Paciente8159/uCNC/wiki/STM32F10x:-Compiling)
 
 **µCNC for SAMD21**
 
