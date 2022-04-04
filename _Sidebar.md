@@ -17,8 +17,8 @@
 
 **µCNC for STM32F1 and STM32F4**
 
-* [STM32F1x/STM32F4x: Customizing](https://github.com/Paciente8159/uCNC/wiki/STM32F10x:-Customizing)
-* [STM32F1x/STM32F4x: Compiling](https://github.com/Paciente8159/uCNC/wiki/STM32F10x:-Compiling)
+* [STM32F1x/STM32F4x: Customizing](https://github.com/Paciente8159/uCNC/wiki/STM32Fx:-Customizing)
+* [STM32F1x/STM32F4x: Compiling](https://github.com/Paciente8159/uCNC/wiki/STM32Fx:-Compiling)
 
 **µCNC for SAMD21**
 
