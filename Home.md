@@ -7,7 +7,7 @@
 µCNC - Universal CNC firmware for microcontrollers
 
 ## About µCNC
-Heavily inspired by the by [Grbl](https://github.com/gnea/grbl) and [LinuxCNC](http://linuxcnc.org/), µCNC started to take shape in the second half of 2019 in an attempt to come out with a G-Code interpreter/controller software/firmware that is both compact and powerful as Grbl and flexible and modular as LinuxCNC, with the following goals in mind:
+Heavily inspired by [Grbl](https://github.com/gnea/grbl) and [LinuxCNC](http://linuxcnc.org/), µCNC started to take shape in the second half of 2019 in an attempt to come out with a G-Code interpreter/controller software/firmware that is both compact and powerful as Grbl and flexible and modular as LinuxCNC, with the following goals in mind:
 
 1. µCNC is written in C (GNU99 compliant). This gives the advantage of being supported for a large number of CPU/MCU and compilers available.
 2. Modular library based:
@@ -16,7 +16,7 @@ Heavily inspired by the by [Grbl](https://github.com/gnea/grbl) and [LinuxCNC](h
    - As of version 1.2.0 the addition of a HAL config that allow the user to build link inputs and outputs of the controller to specific functions or modules (like using a generic input has an encoder input or a PWM output has a servo controller with a PID module)
    - As of version 1.3.0 a new dimension to the HAL was added. The tool HAL. This allow to add multiple tools that can perform different task with µCNC.
    - As of version 1.4.0 a special kind of PIN type dedicated to servo motors control was added µCNC.
-   - As of version 1.4.0 a new module extension system was introduced. It's now possible to add hooks in the core code and attach multiple listeners to execute aditional code further expanding µCNC original capabilities. Modules can be enabled and disabled in the config file to enable feature on per need basis.
+   - As of version 1.4.0 a new module extension system was introduced. It's now possible to add hooks in the core code and attach multiple listeners to execute additional code further expanding µCNC original capabilities. Modules can be enabled and disabled in the config file to enable feature on per need basis.
 3. Compatible with already existing tools and software for Grbl. There is no point in trying to reinvent the wheel (the whole wheel at least :-P). For that reason µCNC (tries) to use the exact same protocol has Grbl. This allows it to easily integrate with Grbl ecosystem.
 
 ## Supporting the project
@@ -31,10 +31,12 @@ Version 1.4 added a couple of new features.
   - added support for STM32F4 MCU and the Blackpill boards.
   - new servo PIN type that generates a 50Hz with TOn - 1~2ms needed to control servo type motors.
   - initial (still in development) support for delta kinematics.
-  - new modular extension system based on events, delegates and listeners. It's now possible to inject code anywhere inside de core code by creating and adding code hooks that can then call and execute multiple listeners
+  - new modular extension system based on events, delegates and listeners. It's now possible to inject code anywhere inside the core code by creating and adding code hooks that can then call and execute multiple listeners
   - added optional variable acceleration step generation (S-Curve speed profile)
   - added support for a subset of canned cycle codes
-  - added Trinamic drivers basic support
+  - added Trinamic drivers basic support. For now only TMC drivers with UART are available. TMC2208 as been tested with success.
+  - added support for a subset of canned cycles (G8x), enabled via config file
+  - added module for BLtouch probe
 
 Version 1.3 added a couple of new features.
 
@@ -54,13 +56,13 @@ These include:
   - the addition of an option for a 16bit version of the bresenham line algorithm that can improve step rate for weak 8bit processors or for specific applications like laser engraving.
 
 ### G-Codes support
-µCNC v1.4.0 added additional Gcode support.
+µCNC v1.4.0-beta2 added additional Gcode support.
 µCNC for now supports most of the RS274NGC v3:
 
 ```
 List of Supported G-Codes since µCNC 1.3.0:
   - Non-Modal Commands: G4, G10*, G28, G30, G53, G92, G92.1, G92.2, G92.3
-  - Motion Modes: G0, G1, G2, G3, G38.2, G38.3, G38.4, G38.5, G80
+  - Motion Modes: G0, G1, G2, G3, G38.2, G38.3, G38.4, G38.5, G80, G81*, G82*, G83*, G85*, G86*, G89*
   - Feed Rate Modes: G93, G94
   - Unit Modes: G20, G21
   - Distance Modes: G90, G91
@@ -77,6 +79,8 @@ List of Supported G-Codes since µCNC 1.3.0:
   - Outside the RS274NGC scope
     - Servo Control: M10*
     - General Pin Control: M42*
+    - Trinamic settings: M350* (set/get microsteps), M906* (set/get current), 920* (set/get register)
+    - Ditital pins/trimpot settings: M351* (set/get microsteps), M907* (set/get current via digipot)
     - Valid Non-Command Words: E (used by 3D printing firmwares like [Marlin](https://github.com/MarlinFirmware/Marlin)) (currently not used)
 
 * see notes
@@ -90,7 +94,9 @@ NOTES:
   * _M1 stop condition can be set in HAL file_
   * _M6 additional tools can be defined in HAL file_
   * _M10 only active if servo motors are configured_
-  * _M42 configurable via aditional module. Provides a way to set any kind of digital output, PWM or Servo PIN_
+  * _M42 configurable via additional module. Provides a way to set any kind of digital output, PWM or Servo PIN_
+
+**ALL custom G/M codes require at least ENABLE_PARSER_MODULES option enabled**
 
 TODO List of G-Codes in µCNC future releases:
 
