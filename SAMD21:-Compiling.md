@@ -1,6 +1,23 @@
 _µCNC for SAMD21can be built this way_
 
-## Method one - Using the makefile (preferred)
+## Method one - PlatformIO (preferred)
+
+1. Get [Visual Studio Code](https://code.visualstudio.com/download) and install it.
+2. Install the PlatformIO extension.
+3. Open uCNC folder in VSCode.
+4. Edit ```cnc_config.h file``` and ```cnc_hal_config.h file``` to fit your needs and board.
+5. f needed edit the platformio.ini file environment for your board. Compile the sketch and upload it to your board.
+
+## Method two - Arduino IDE (easiest)
+**WARNING:** _Arduino IDE will produce a larger output file. The makefile method has better compilation optimizations that produce a smaller binary file._
+
+1. Get [Arduino IDE](https://www.arduino.cc/en/software) and install it.
+2. If you don't have install Arduino SAM boards via board manager  
+3. Go to uCNC folder and open uCNC.ino sketch.
+4. Edit ```cnc_config.h file``` and ```cnc_hal_config.h file``` to fit your needs and board.
+5. Compile the sketch and upload it to your board.
+
+## Method three - Using the makefile (optimized binary alternative)
 
 1. Download and install GCC tools for ARM inside your PC. You can download the latest version of GCC tool for ARM from [here](https://developer.arm.com/tools-and-software/open-source-software/developer-tools/gnu-toolchain/gnu-rm/downloads).
    * If your are compiling with this method on a Windows machine you will also need to install Make. You can download Make for Windows from [here](http://gnuwin32.sourceforge.net/packages/make.htm) and CoreUtils [here](http://gnuwin32.sourceforge.net/packages/coreutils.htm).
@@ -11,11 +28,3 @@ _µCNC for SAMD21can be built this way_
 4. If everything went well you should have a hex file inside ```makefiles/samd21/build``` folder.
 5. Now just upload µCNC to your board using an appropriate tool and programmer. I use [BOSSA](https://www.shumatech.com/web/products/bossa) to upload the firmware via bootloader. **DO NOT FORGET TO SET THE PROPER OFFSET FOR YOUR BOARD OR YOU WILL ERASE THE BOOTLOADER**
 
-## Method two - Arduino IDE (easiest)
-**WARNING:** _Arduino IDE will produce a larger output file. The makefile method has better compilation optimizations that produce a smaller binary file._
-
-1. Get [Arduino IDE](https://www.arduino.cc/en/software) and install it.
-2. If you don't have install Arduino SAM boards via board manager  
-3. Go to uCNC folder and open uCNC.ino sketch.
-4. Edit ```cnc_config.h file``` and ```cnc_hal_config.h file``` to fit your needs and board.
-5. Compile the sketch and upload it to your board.
