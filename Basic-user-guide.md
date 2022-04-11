@@ -18,7 +18,7 @@ By default, and as a safety measure, µCNC control pins (Emergency stop, Safety 
 
 1. You can disable all control pins by setting option `DISABLE_ALL_CONTROLS` in the cnc_config.h file. By doing this also all control pins will be undefined in the HAL.
 
-1. It's also possible to disable the weak pull up resistor for your specific board. This will leave the board more susceptible to EMI noise and false triggers. To disable weak pull up resistor read the customization page for the MCU on your board.
+1. It's also possible to disable the weak pull up resistor for your specific board. This will leave the board more susceptible to EMI noise and false triggers. To disable weak pull up resistor read the info about [board/pinout customization](https://github.com/Paciente8159/uCNC/wiki/ALL-MCU:-Customizing#input-pin-options) in the wiki.
 
 ## µCNC commands
 
