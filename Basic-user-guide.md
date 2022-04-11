@@ -16,7 +16,7 @@ By default, and as a safety measure, µCNC control pins (Emergency stop, Safety 
 
 1. Short the ESTOP pin to ground. After this µCNC should reset and emergency alarm should be normalize. You can mask/invert command pins via setting [$7](https://github.com/Paciente8159/uCNC/wiki/Basic-user-guide#7----control-pins-invert-mask). After masking/inverting control pins Emergency stop will be active again. At this point remove the short to ground to unlock/reset µCNC.
 
-1. You can disable all control pins by setting option `[DISABLE_ALL_CONTROLS]` in the cnc_config.h file. By doing this also all control pins will be undefined in the HAL.
+1. You can disable all control pins by setting option `DISABLE_ALL_CONTROLS` in the cnc_config.h file. By doing this also all control pins will be undefined in the HAL.
 
 ## µCNC commands
 
