@@ -12,11 +12,13 @@ About ~95% of the commands and interfacing is the same except a few minor things
 
 ## µCNC wiring
 
-By default, and as a safety measure, µCNC control pins (Emergency stop, Safety door and feed hold) and all limit switch pins are all set high by internal MCU weak pull up resistors (if the MCU has this feature). This prevents the user from accidentally forgetting to plug/wire an input and run the machine freely, crashing it or causing an accident. That also means that if left unconnected, Emergency stop will always be active upon plugin µCNC, and prevent any kind of motion or command appearing to be locked. There are 2 ways of overcoming this.
+By default, and as a safety measure, µCNC control pins (Emergency stop, Safety door and feed hold) and all limit switch pins are all set high by internal MCU weak pull up resistors (if the MCU has this feature). This prevents the user from accidentally forgetting to plug/wire an input and run the machine freely, crashing it or causing an accident. That also means that if left unconnected, Emergency stop will always be active upon plugin µCNC, and prevent any kind of motion or command appearing to be locked. There are 3 ways of overcoming this.
 
 1. Short the ESTOP pin to ground. After this µCNC should reset and emergency alarm should be normalize. You can mask/invert command pins via setting [$7](https://github.com/Paciente8159/uCNC/wiki/Basic-user-guide#7----control-pins-invert-mask). After masking/inverting control pins Emergency stop will be active again. At this point remove the short to ground to unlock/reset µCNC.
 
 1. You can disable all control pins by setting option `DISABLE_ALL_CONTROLS` in the cnc_config.h file. By doing this also all control pins will be undefined in the HAL.
+
+1. It's also possible to disable the weak pull up resistor for your specific board. This will leave the board more susceptible to EMI noise and false triggers. To disable weak pull up resistor read the customization page for the MCU on your board.
 
 ## µCNC commands
 
