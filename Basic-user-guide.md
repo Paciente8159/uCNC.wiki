@@ -14,7 +14,9 @@ About ~95% of the commands and interfacing is the same except a few minor things
 
 By default, and as a safety measure, µCNC control pins (Emergency stop, Safety door and feed hold) and all limit switch pins are all set high by internal MCU weak pull up resistors (if the MCU has this feature). This prevents the user from accidentally forgetting to plug/wire an input and run the machine freely, crashing it or causing an accident. That also means that if left unconnected, Emergency stop will always be active upon plugin µCNC, and prevent any kind of motion or command appearing to be locked. There are 3 ways of overcoming this.
 
-1. Short the ESTOP pin to ground. After this µCNC should reset and emergency alarm should be normalize. You can mask/invert command pins via setting [$7](https://github.com/Paciente8159/uCNC/wiki/Basic-user-guide#7----control-pins-invert-mask). After masking/inverting control pins Emergency stop will be active again. At this point remove the short to ground to unlock/reset µCNC.
+1. **This only works up to version 1.4.0-rc.** Short the ESTOP pin to ground. After this µCNC should reset and emergency alarm should be normalize. You can mask/invert command pins via setting [$7](https://github.com/Paciente8159/uCNC/wiki/Basic-user-guide#7----control-pins-invert-mask). After masking/inverting control pins Emergency stop will be active again. At this point remove the short to ground to unlock/reset µCNC.
+
+1. **This only works from version 1.4.0 on.** Go to cnc_config.h file and uncomment the INVERT_EMERGENCY_STOP option to invert the Emergency stop input logic. Recompile and upload the firmware. 
 
 1. You can disable all control pins by setting option `DISABLE_ALL_CONTROLS` in the cnc_config.h file. By doing this also all control pins will be undefined in the HAL.
 
@@ -102,7 +104,7 @@ By default, the control pins are held normally-high with the MCU's internal pull
 
 | Bit | Limit |
 | --- | --- |
-| 0         | ESTOP (Emergency stop)      |
+| 0         | ESTOP (Emergency stop)*      |
 | 1         | SAFETY_DOOR (Safety door)      |
 | 2         | FHOLD (Feed hold)      |
 | 3         | CS_RES (Cycle start/Resume)       |
@@ -111,7 +113,8 @@ By default, the control pins are held normally-high with the MCU's internal pull
 | 6         | not used       |
 | 7         | not used       |
 
-_NOTE: For more advanced usage, the internal pull-up resistor on the limit pins may be disabled in boardmap file that matches your board._
+_NOTE: For more advanced usage, the internal pull-up resistor on the limit pins may be disabled in boardmap file that matches your board.
+ESTOP bit will only work up to version 1.4.0-rc. After that this setting is modified via cnc_config.h file_
 
 #### $37 to $39 -  Axis skew compensation
 
