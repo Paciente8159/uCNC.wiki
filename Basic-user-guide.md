@@ -49,7 +49,7 @@ Possible option codes are:
 | XYn         | CoreXY kinematic followed by the number of axis      |
 | Dn         | Linear delta kinematic followed by the number of axis      |
 | Tn         | n being the number of tools      |
-| N         | Processes N word (line numbers)      |
+| N         | Enabled N word parsing (line numbers)      |
 | 16B         | 16-Bit bresenham enabled      |
 | S         | S-curve acceleration enabled      |
 | NI         | Alternative interpolator step generator      |
