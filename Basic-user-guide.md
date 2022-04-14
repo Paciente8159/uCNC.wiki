@@ -32,9 +32,11 @@ For the full list of supported commands by µCNC read [Grbl's configurations wik
 
 This will print out 2 messages similar to Grbl's $I command.
 The first will print the version µCNC version and board name. Here is an example:
+
 ```[VER:uCNC v1.4.0 - Arduino UNO]```
-After that it will print a message with some info on enabled options. 
-The format will be:
+
+After that it will print a message with some info on enabled options. The format will be:
+
 ```[OPT:<Option codes separated by comma>,<planner buffer size>, <interface letter><rx buffer size>]```
 
 * The interface letter will be blank if the hardware serial is used or U if USB is used. Future letters might be added.
