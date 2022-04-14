@@ -41,7 +41,7 @@ After that it will print a message with some info on enabled options. The format
 
 * The interface letter will be blank if the hardware serial is used or U if USB is used. Future letters might be added.
 
-These are:
+Possible option codes are:
 
 | Option code | Description |
 | --- | --- |
