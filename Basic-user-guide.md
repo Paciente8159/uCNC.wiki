@@ -28,7 +28,40 @@ For the full list of supported commands by µCNC read [Grbl's configurations wik
 
 ### µCNC system commands
 
-* ```$I``` - View build info is not implemented on µCNC.
+* ```$I``` - View build info is implemented on µCNC but has to be enabled via `ENABLE_SYSTEM_INFO` option in the in cnc_config.h.
+
+This will print out 2 messages similar to Grbl's $I command.
+The first will print the version µCNC version and board name. Here is an example:
+```[VER:uCNC v1.4.0 - Arduino UNO]```
+After that it will print a message with some info on enabled options. 
+The format will be:
+```[VER:<Option codes separated by comma>,<planner buffer size>, <interface letter><rx buffer size>]```
+
+* The interface letter will be blank if the hardware serial is used or U if USB is used. Future letters might be added.
+
+These are:
+
+| Option code | Description |
+| --- | --- |
+| Cn         | Cartesian kinematic followed by the number of axis      |
+| XYn         | CoreXY kinematic followed by the number of axis      |
+| Dn         | Linear delta kinematic followed by the number of axis      |
+| Tn         | n being the number of tools      |
+| N         | Processes N word (line numbers)      |
+| 16B         | 16-Bit bresenham enabled      |
+| S         | S-curve acceleration enabled      |
+| NI         | Alternative interpolator step generator      |
+| IE         | Emergency stop inverted      |
+| DC         | Disabled all control input pins      |
+| DL         | Disabled all limit switch input pins      |
+| DP        | Disabled probe input pin      |
+| XC        | Enabled extra system commands      |
+| F        | Enabled fast math      |
+| LP        | Enabled linear actuator planner      |
+| SK        | Enabled axis skew correction      |
+| SKXY        | Enabled axis skew correction only for xy plane      |
+| DSSn_nnn        | Dynamic step spread followed by the maximum level and cutoff frequency      |
+
 * ```$SLP``` - Sleep command is not implemented on µCNC.
 * ```$SS $SL and $SR``` - Check [µCNC configurations](#µCNC-configurations) for more informations. These commands can be enabled via `ENABLE_SETTING_EXTRA_CMDS` in cnc_config.h.
 * ```$P``` - View the configured pins states. This prints a formatted message ```[<pin type>:<internal pin number>:<pin value>]```with each pin state/vale. This command can be enabled via `ENABLE_SETTING_EXTRA_CMDS` in cnc_config.h.
