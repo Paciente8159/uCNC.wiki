@@ -111,6 +111,7 @@ For the full list of settings by µCNC read [Grbl configuration wiki page](https
 | $37 to $39         | [Axis skew compensation](#37-to-39----axis-skew-compensation)       |
 | $40 to $70         | [PID controllers parameters](#40-to-70----pid-controllers-parameters)       |
 | $80=1         | [Default tool at startup](#80-to-96----tool-settings)       |
+| $81 to $96         | [Tool length offset](#80-to-96----tool-settings)       |
 | $106        | [Delta kinematic arm length](#106----delta-kinematic-arm-length)             |
 | $107        | [Delta kinematic radial difference between the arm's tower joints and the effector joints](#107----delta-kinematic-radial-difference-between-the-arms-tower-joints-and-the-effector-joints)             |
 | $140 to $147        | [Backlash compensation of stepper motor 0 (in steps)](#140-to-147----backlash-compensation)             |
@@ -199,7 +200,8 @@ PID7 Kp, Ki and Kd are stored in settings $68, $69 and $70 respectively.
 
 #### $80 to $96 -  Tool settings
 
-$80 sets the default tool (configurable up to 16 tools in firmware) loaded at startup.
+$80 sets the default tool loaded at startup.
+Parameters $81 to $96 set the length offset to each of the 16 possible tools that can be configured in µCNC. These values can be loaded via `G43 Hn` with n being the tool index.
 
 #### $106 -  Delta kinematic arm length
 
