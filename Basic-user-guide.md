@@ -199,8 +199,7 @@ PID7 Kp, Ki and Kd are stored in settings $68, $69 and $70 respectively.
 
 #### $80 to $96 -  Tool settings
 
-$80 sets the default tool loaded at startup.
-Parameters $81 to $96 set the length offset to each of the 16 possible tools that can be configured in µCNC. 
+$80 sets the default tool (configurable up to 16 tools in firmware) loaded at startup.
 
 #### $106 -  Delta kinematic arm length
 
