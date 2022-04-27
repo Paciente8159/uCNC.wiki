@@ -32,6 +32,10 @@ This is set by enabling the following settings in `cnc_hal_config.h`
 #endif
 ```
 
+For each dual drive axis the respective STEPPER pins must be configured. (STEPPER6 -> AXIS0 and STEPPER7 -> AXIS1). This must be set on each individual boardmap file.
+
+For homing purposes the second axis limit switch may have to be configured too. For example with dual drive X you may need to configure the X2 limit switch pinout.
+
 ## M1 conditional program stop
 
 By default M1 will behave like M0. But it is possible to define condition for the program stopping like defined in the RS274NGC standard. This condition can be any thing that evaluates to a true or false condition. It can be the state of an input or output, a threshold of an analog input, or any internal condition. This will make M1 pause if the condition is meet.
