@@ -30,10 +30,12 @@ Without having to modify core code inside µCNC it is possible to hook several a
 | probe_enable | ENABLE_MOTION_MODULES | Fires when the probe is enabled (used by bltouch module) |
 | probe_disable | ENABLE_MOTION_MODULES | Fires when the probe is disabled (used by bltouch module) |
 
-Most of these events do not have any input output argument. The exceptions are:
+Most of these events have no input or output arguments. The exceptions are:
 
 #### gcode_parse
-Input args:
+
+**Input args:**
+
 | type | Description |
 | --- | --- |
 | unsigned char | This is the GCode word being parsed (example 'G') |
@@ -44,25 +46,32 @@ Input args:
 | parser_words_t * | The current parser words argument values (struct) |
 | parser_cmd_explicit_t * | The current parser GCode command active words/groups |
 
-Returns:
+**Returns:**
+
 uint8_t - Returns the error. This can inform the handler if the custom parser successfully intercepted and parsed the command, if while parsing found an error, or ignores it and passes to the next custom parser listening to the event.
 
 #### gcode_exec
-Input args:
+
+**Input args:**
+
 | type | Description |
 | --- | --- |
 | parser_state_t * | The current parser state (struct) |
 | parser_words_t * | The current parser words argument values (struct) |
 | parser_cmd_explicit_t * | The current parser GCode command active words/groups |
 
-Returns:
+**Returns:**
+
 uint8_t - Returns the error. This can inform the handler if the custom parser successfully intercepted and parsed the command, if while parsing found an error, or ignores it and passes to the next custom parser listening to the event.
 
 #### itp_reset_rt_position
-Input args:
+
+**Input args:**
+
 | type | Description |
 | --- | --- |
 | float * | The new origin that will be fixed as the machine new coordinates |
 
-Returns:
+**Returns:**
+
 nothing
