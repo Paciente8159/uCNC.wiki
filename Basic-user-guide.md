@@ -214,7 +214,7 @@ By default, the control pins are held normally-high with the MCU's internal pull
 
 | Bit | Limit |
 | --- | --- |
-| 0         | ESTOP (Emergency stop)      |
+| 0         | ESTOP (Emergency stop) *     |
 | 1         | SAFETY_DOOR (Safety door)      |
 | 2         | FHOLD (Feed hold)      |
 | 3         | CS_RES (Cycle start/Resume)       |
