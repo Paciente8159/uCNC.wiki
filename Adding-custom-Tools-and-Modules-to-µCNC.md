@@ -2,6 +2,9 @@ _**Jump to section**_
 * [Adding custom modules to µCNC](#adding-custom-modules-to-µcnc)
    * [µCNC existing events/delegates](#µcnc-existing-eventsdelegates)
    * [Creating a new event listener](#creating-a-new-event-listener)
+* [Adding custom tools to µCNC](#adding-custom-tools-to-µcnc)
+   * [µCNC tool structure](#µcnc-tool-structure)
+   * [µCNC creating a dummy tool](#µcnc-creating-a-dummy-tool)
 
 # Adding custom modules to µCNC
 
@@ -219,6 +222,7 @@ That's it.
 The only thing left is to add the tool in cnc_hal_config.h
 Lets say this will be TOOL5
 
+Open uCNC.ino
 add this to cnc_hal_config.h
 
 `#define TOOL5 dummy_tool`
