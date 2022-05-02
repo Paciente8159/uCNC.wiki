@@ -182,12 +182,12 @@ Add a new file .c to uCNC directory (same has uCNC.ino) and paste this code
 
 void dummy_tool_startup_code(void)
 {
-    //run startup code
+    //run code on tool loading
 }
 
 void dummy_tool_shutdown_code(void)
 {
-    //run shutdown code
+    //run code on tool unloading
 }
 
 void dummy_tool_set_speed(uint8_t value, bool invert)
@@ -228,4 +228,4 @@ add this to cnc_hal_config.h
 
 `#define TOOL5 dummy_tool`
 
-That's it. You can use your tool via M6 command.
+That's it. You can use your tool via `M6 T5` command.
