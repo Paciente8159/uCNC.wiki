@@ -101,20 +101,44 @@ _**Note:** G92.x offsets are stored in non volatile memory in µCNC version 1.0.
 
 ## µCNC configurations
 
-For the full list of settings by µCNC read [Grbl configuration wiki page](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Configuration). The following configurations don't match the existing ones in Grbl.
+For the full list of settings by µCNC read [Grbl configuration wiki page](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Configuration). This is the configuration list for:
 
 | Settings and sample values | Description |
 | --- | --- |
+| $0=10        | [Step pulse, microseconds](#0--step-pulse-microseconds)             |
+| $1=25        | [Step idle delay, milliseconds](#1---step-idle-delay-milliseconds)  |
+| $2=0         | [Step port invert, mask](#2--step-port-invert-mask)                 |
+| $3=0         | [Direction port invert, mask](#3--direction-port-invert-mask)       |
+| $4=0         | [Step enable invert, boolean](#4---step-enable-invert-boolean)      |
 | $5=0         | [Limit pins invert, mask](#5----limit-pins-invert-mask)       |
+| $6=0         | [Probe pin invert, boolean](#6----probe-pin-invert-boolean)         |
 | $7=0        | [Control pins invert, mask](#7----control-pins-invert-mask)             |
-| $11        | Different implementation from junction deviation. Instead this value stands for junction cosine factor (value must be set between -1.0 and 1.0 If set to 0.0 is the same as exact path mode (G61) and -1.0 is the same as exact stop mode (G61.1))       |
-| $37 to $39         | [Axis skew compensation](#37-to-39----axis-skew-compensation)       |
+| $10=1        | [Status report, mask](#10---status-report-mask)                     |
+| $11=0.010    | [Junction deviation, mm](#11---junction-deviation-mm)               |
+| $12=0.002    | [Arc tolerance, mm](#12--arc-tolerance-mm)                          |
+| $13=0        | [Report inches, boolean](#13---report-inches-boolean)               |
+| $20=0        | [Soft limits, boolean](#20---soft-limits-boolean)                   |
+| $21=0        | [Hard limits, boolean](#21---hard-limits-boolean)                   |
+| $22=1        | [Homing cycle, boolean](#22---homing-cycle-boolean)                 |
+| $23=0        | [Homing dir invert, mask](#23---homing-dir-invert-mask)             |
+| $24=25.000   | [Homing feed, mm/min](#24---homing-feed-mmmin)                      |
+| $25=500.000  | [Homing seek, mm/min](#25---homing-seek-mmmin)                      |
+| $26=250      | [Homing debounce, milliseconds](#26---homing-debounce-milliseconds) |
+| $27=1.000    | [Homing pull-off, mm](#27---homing-pull-off-mm)                     |
+| $30=1000.    | [Max spindle speed, RPM](#30---max-spindle-speed-rpm)               |
+| $31=0.       | [Min spindle speed, RPM](#31---min-spindle-speed-rpm)               |
+| $32=0        | [Laser mode, boolean](#32---laser-mode-boolean)                     |
+| $37 to $39         | [Axis skew compensation](#37-to-39----axis-skew-compensation)     |
 | $40 to $70         | [PID controllers parameters](#40-to-70----pid-controllers-parameters)       |
 | $80=1         | [Default tool at startup](#80-to-96----tool-settings)       |
 | $81 to $96         | [Tool length offset](#80-to-96----tool-settings)       |
+| $100 to $105 | [X steps/mm](#100-to-105--xyzabc-stepsmm)                         |                      |
 | $106        | [Delta kinematic arm length](#106----delta-kinematic-arm-length)             |
 | $107        | [Delta kinematic radial difference between the arm's tower joints and the effector joints](#107----delta-kinematic-radial-difference-between-the-arms-tower-joints-and-the-effector-joints)             |
-| $140 to $147        | [Backlash compensation of stepper motor 0 (in steps)](#140-to-147----backlash-compensation)             |
+| $110 to $115 | [Max rate, mm/min](#110-to-115--xyzabc-max-rate-mmmin)          |
+| $120 to $125  | [Acceleration, mm/sec^2](#120-to-125--xyzabc-acceleration-mmsec2)   |
+| $130 to $135 | [Max travel, mm](#130-to-135--xyzabc-max-travel-mm)                 |                 |
+| $140 to $147        | [Backlash compensation of stepper motor (in steps)](#140-to-147---xyzabc-backlash-compensation)             |
 
 #### $0 – Step pulse, microseconds
 
