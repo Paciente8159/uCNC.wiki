@@ -1,5 +1,6 @@
 _**Jump to section**_
 * [Using µCNC](#Using-µCNC)
+   * [µCNC wiring](#µCNC-wiring)
    * [µCNC commands](#µCNC-commands)
    * [µCNC configurations](#µCNC-configurations)
    * [µCNC interface](#µCNC-interface)
@@ -14,7 +15,7 @@ About ~95% of the commands and interfacing is the same except a few minor things
 
 By default, and as a safety measure, µCNC control pins (Emergency stop, Safety door and feed hold) and all limit switch pins are all set high by internal MCU weak pull up resistors (if the MCU has this feature). This prevents the user from accidentally forgetting to plug/wire an input and run the machine freely, crashing it or causing an accident. That also means that if left unconnected, Emergency stop will always be active upon plugin µCNC, and prevent any kind of motion or command appearing to be locked. There are 3 ways of overcoming this.
 
-1. **This only works up to version 1.4.0-rc.** Short the ESTOP pin to ground. After this µCNC should reset and emergency alarm should be normalize. You can mask/invert command pins via setting [$7](https://github.com/Paciente8159/uCNC/wiki/Basic-user-guide#7----control-pins-invert-mask). After masking/inverting control pins Emergency stop will be active again. At this point remove the short to ground to unlock/reset µCNC.
+1. Short the ESTOP pin to ground. After this µCNC should reset and emergency alarm should be normalize. You can mask/invert command pins via setting [$7](https://github.com/Paciente8159/uCNC/wiki/Basic-user-guide#7----control-pins-invert-mask). After masking/inverting control pins Emergency stop will be active again. At this point remove the short to ground to unlock/reset µCNC.
 
 1. **This only works from version 1.4.0 and future versions.** Go to cnc_config.h file and uncomment the INVERT_EMERGENCY_STOP option to invert the Emergency stop input logic. Recompile and upload the firmware. 
 
