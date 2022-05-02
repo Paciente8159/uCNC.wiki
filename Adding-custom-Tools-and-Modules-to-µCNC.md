@@ -134,3 +134,93 @@ int main(void)
 ```
 
 That's it. Your custom function will run inside the main loop.
+
+# Adding custom tools to µCNC
+
+µCNC tool is a bit different from modules but it's equally straight forward.
+tool.h file sets a struct with a set of function pointer that can be defined to create a custom tool. In the end you just need to add the tool in cnc_hal_config.h file by attributing it to a TOOL<x>.
+
+## µCNC tool structure
+
+The tool struct is like this:
+
+```
+typedef void (*tool_func)(void);
+typedef uint8_t (*tool_func_getspeed)(void);
+typedef void (*tool_spindle_func)(uint8_t, bool);
+typedef void (*tool_coolant_func)(uint8_t);
+typedef int16_t (*tool_pid_err_func)(void);
+typedef void (*tool_pid_upd_func)(int16_t);
+
+typedef struct
+{
+    tool_func startup_code;        /*runs any custom code after the tool is loaded*/
+    tool_func shutdown_code;	   /*runs any custom code before the tool is unloaded*/
+    tool_spindle_func set_speed;   /*sets the speed/power of the tool*/
+    tool_coolant_func set_coolant; /*enables/disables the coolant*/
+    tool_func_getspeed get_speed;  /*gets the tool speed/power*/
+    tool_pid_upd_func pid_update;  /*runs de PID update code needed to keep the tool at the desired speed/power*/
+    tool_pid_err_func pid_error;   /*runs de PID update code needed to keep the tool at the desired speed/power*/
+} tool_t;
+```
+
+## µCNC creating a dummy tool
+
+This is an example for creating a dummy tool. Again all current tools are inside the `src/hal/tool/tools` directory but it's not mandatory. It's just a matter of having them organized.
+
+Add a new file .c to uCNC directory (same has uCNC.ino) and paste this code
+
+```
+//include cnc.h relative path
+#include "src/cnc.h"
+
+//may be needed (contains the definition of bool)
+#include <stdbool.h>
+
+void dummy_tool_startup_code(void)
+{
+    //run startup code
+}
+
+void dummy_tool_shutdown_code(void)
+{
+    //run shutdown code
+}
+
+void dummy_tool_set_speed(uint8_t value, bool invert)
+{
+    //do whatever. value is the absolute speed of the tool from 0 to 255. invert indicates the direction
+}
+
+uint8_t laser1_get_speed(void)
+{
+   // this tool will always report speed 0 as an example
+   return 0;
+}
+
+//declares the tool in ROM
+const tool_t __rom__ dummy_tool = {
+    .startup_code = &dummy_tool_startup_code, //sets the function pointer
+    .shutdown_code = &dummy_tool_shutdown_code, //sets the function pointer
+    .set_speed = &dummy_tool_set_speed, //sets the function pointer
+    .set_coolant = NULL, //If you don't need to do nothing in a function you don't need to declare it. Just set the pointer to NULL.
+//PID functions are executed by the PID0 of PID module
+//PID module must be enabled to run PID for a tool
+#if PID_CONTROLLERS > 0
+    .pid_update = NULL,
+    .pid_error = NULL,
+#endif
+
+    .get_speed = &dummy_tool_get_speed}; //sets the function pointer
+
+```
+
+That's it.
+The only thing left is to add the tool in cnc_hal_config.h
+Lets say this will be TOOL5
+
+add this to cnc_hal_config.h
+
+`#define TOOL5 dummy_tool`
+
+That's it. You can use your tool via M6 command.
