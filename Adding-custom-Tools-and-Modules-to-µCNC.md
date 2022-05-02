@@ -1,10 +1,7 @@
 _**Jump to section**_
-* [Adding custom modules to µCNC](#Using-µCNC)
+* [Adding custom modules to µCNC](#adding-custom-modules-to-µcnc)
    * [µCNC existing events/delegates](#µcnc-existing-eventsdelegates)
-   * [µCNC configurations](#µCNC-configurations)
-   * [µCNC interface](#µCNC-interface)
-   * [µCNC jogging](#µCNC-jogging)
-   * [µCNC laser mode](#µCNC-laser-mode)
+   * [Creating a new event listener](#creating-a-new-event-listener)
 
 # Adding custom modules to µCNC
 
