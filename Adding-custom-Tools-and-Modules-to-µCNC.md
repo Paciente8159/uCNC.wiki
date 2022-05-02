@@ -8,7 +8,8 @@ _**Jump to section**_
 
 # Adding custom modules to µCNC
 
-µCNC has implemented a module system that allows the user to perform custom actions that get executed in an event/callback fashion style similar to what is done with C#. These modules can be quite useful and perform several things like adding custom custom gcodes to perform actions, or modifying IO states if a given condition is verified.
+µCNC has implemented a module system that allows the user to perform custom actions that get executed in an event/callback fashion style similar to what is done with C#. Multiple callbacks can be attached to the same event.
+These modules can be quite useful and perform several things like adding custom custom gcodes to perform actions, or modifying IO states if a given condition is verified.
 µCNC already has a few useful modules like PID controller, Encoder module, TMC drivers support and custom G/M code support.
 
 ## µCNC existing events/delegates
