@@ -25,15 +25,23 @@ This is set by enabling the following settings in `cnc_hal_config.h`
 //this allows dual axis mode on axis X for example
 #define ENABLE_DUAL_DRIVE_AXIS
 #ifdef ENABLE_DUAL_DRIVE_AXIS
-//defines the first dual drive capable step output
-#define DUAL_DRIVE_AXIS0 X
-//#define DUAL_DRIVE_AXIS1 Y
+// defines the first dual drive capable axis
+#define DUAL_DRIVE0_AXIS X
+// by default this will be rewired to STEPPER6 (if available on the board)
+// this can be uncommented to re-wire to an available (unused stepper other then 6)
+#define DUAL_DRIVE0_STEPPER 3
+
+// defines the first second drive capable axis
+// #define DUAL_DRIVE1_AXIS Y
+// by default this will be rewired to STEPPER7 (if available on the board)
+// this can be uncommented to re-wire to an available (unused stepper other then 7)
+// #define DUAL_DRIVE1_STEPPER 7
 #endif
 ```
 
-For each dual drive axis the respective STEPPER pins must be configured. (STEPPER6 -> AXIS0 and STEPPER7 -> AXIS1). This must be set on each individual boardmap file.
+For each dual drive axis the respective STEPPER pins must be configured. (STEPPER6 -> AXIS0 and STEPPER7 -> AXIS1 are the default). This must be set on each individual boardmap file.
 
-For homing purposes the second axis limit switch may have to be configured too. For example with dual drive X you may need to configure the X2 limit switch pinout.
+For homing purposes the second axis limit switch (if not already defined in the boardmap) needs to be configured too. For example with dual drive X you may need to configure the X2 limit switch pinout.
 
 ## M1 conditional program stop
 
