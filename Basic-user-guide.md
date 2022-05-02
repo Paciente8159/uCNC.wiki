@@ -410,7 +410,7 @@ Again, like the max rate setting, the simplest way to determine the values for t
 
 This sets the maximum travel from end to end for each axis in mm. This is only useful if you have soft limits (and homing) enabled, as this is only used by Grbl's soft limit feature to check if you have exceeded your machine limits with a motion command.
 
-#### $140 to $147 -  Backlash compensation
+#### $140 to $147 - [X,Y,Z,A,B,C] Backlash compensation
 
 Each parameter $140 to $147 can set the number of steps to compensate for backlash on the system. This is enabled via config file. $140 sets the backlash compensation value for STEPPER0, $141 sets the backlash compensation value for STEPPER1, etc.
 
