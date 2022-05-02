@@ -214,7 +214,7 @@ By default, the control pins are held normally-high with the MCU's internal pull
 
 | Bit | Limit |
 | --- | --- |
-| 0         | ESTOP (Emergency stop)*      |
+| 0         | ESTOP (Emergency stop)      |
 | 1         | SAFETY_DOOR (Safety door)      |
 | 2         | FHOLD (Feed hold)      |
 | 3         | CS_RES (Cycle start/Resume)       |
@@ -224,7 +224,7 @@ By default, the control pins are held normally-high with the MCU's internal pull
 | 7         | unsused       |
 
 _NOTE: For more advanced usage, the internal pull-up resistor on the limit pins may be disabled in boardmap file that matches your board.
-ESTOP bit will only work up to version 1.4.0-rc. After that this setting is modified via option INVERT_EMERGENCY_STOP in the cnc_config.h file_
+It's also possible to invert ESTOP pin via option INVERT_EMERGENCY_STOP in the cnc_config.h file_
 
 #### $10 - Status report, mask
 
