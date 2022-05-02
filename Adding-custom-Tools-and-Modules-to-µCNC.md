@@ -15,7 +15,7 @@ _**Jump to section**_
 
 Without having to modify core code inside µCNC it is possible to hook several already existing events. Here is a list of current events:
 
-| Event | Enable option | Description |
+| Event name | Enable option | Description |
 | --- | --- | --- |
 | gcode_parse | ENABLE_PARSER_MODULES | Fires when a gcode command was not captured/understood by the core parser is trying to parse the code |
 | gcode_exec | ENABLE_PARSER_MODULES | Fires when a gcode command that was not captured/understood by the core parser is going to execute code |
@@ -29,6 +29,13 @@ Without having to modify core code inside µCNC it is possible to hook several a
 | input_change | ENABLE_IO_MODULES | Fires when a generic input pin changes state |
 | probe_enable | ENABLE_MOTION_MODULES | Fires when the probe is enabled (used by bltouch module) |
 | probe_disable | ENABLE_MOTION_MODULES | Fires when the probe is disabled (used by bltouch module) |
+
+Each of these events exposes a delegate and and event that have the following naming convention:
+
+`<event_name>_delegate`
+`<event_name>_event`
+
+For example `cnc_dotasks` exposes `cnc_dotasks_delegate` and `cnc_dotasks_event` that will enable to create an attach a listener that gets called when the event is triggered.
 
 Most of these events have no input or output arguments. The exceptions are:
 
@@ -75,3 +82,51 @@ uint8_t - Returns the error. This can inform the handler if the custom parser su
 **Returns:**
 
 nothing
+
+## Creating a new event listener
+
+Creating a new event listener is easy. All current modules are inside the `src/modules` directory but it's not mandatory. It's just a matter of having them organized.
+
+Let's look at an example in the Arduino IDE environment by creating and attaching and event listener to cnc_dotasks.
+
+Open uCNC.ino
+Add a new file and paste this code
+
+```
+#include "src/cnc.h"
+
+#ifdef ENABLE_MAIN_LOOP_MODULES
+
+void my_custom_code(void);
+
+CREATE_LISTENER(cnc_dotasks_delegate, my_custom_code);
+
+void my_custom_code(void)
+{
+    // do something
+}
+
+#endif
+```
+
+This created the event listener that is of type cnc_dotasks. The only thing left to do is to attach it so that it gets called when cnc_dotasks is fired.
+
+In the uCNC.ino it's just a matter of adding the listener to the event like this:
+
+```
+#include "src/cnc.h"
+
+int main(void)
+{
+    //initializes all systems
+    cnc_init();
+    // add the listener
+    ADD_LISTENER(cnc_dotasks_delegate, my_custom_code, cnc_dotasks_event);
+    for (;;)
+    {
+        cnc_run();
+    }
+}
+```
+
+That's it. Your custom function will run inside the main loop.
