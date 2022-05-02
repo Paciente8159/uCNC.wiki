@@ -4,6 +4,7 @@
 * [Basic user guide](https://github.com/Paciente8159/uCNC/wiki/Basic-user-guide)
 * [Understanding the HAL](https://github.com/Paciente8159/uCNC/wiki/Understanding-the-HAL)
 * [Customizing the HAL file](https://github.com/Paciente8159/uCNC/wiki/Customizing-the-HAL-file)
+* [Adding custom Tools and Modules to µCNC](https://github.com/Paciente8159/uCNC/wiki/Adding-custom-Tools-and-Modules-to-%C2%B5CNC)
 * [FAQ](https://github.com/Paciente8159/uCNC/wiki/FAQ)
 
 **µCNC for ALL MCU**
