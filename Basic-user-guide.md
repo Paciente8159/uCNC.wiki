@@ -291,7 +291,7 @@ NOTE: Check out config.h for more homing options for advanced users. You can dis
 
 #### $23 - Homing dir invert, mask
 
-By default, Grbl assumes your homing limit switches are in the positive direction, first moving the z-axis positive, then the x-y axes positive before trying to precisely locate machine zero by going back and forth slowly around the switch. If your machine has a limit switch in the negative direction, the homing direction mask can invert the axes' direction. It works just like the step port invert and direction port invert masks, where all you have to do is send the value in the table to indicate what axes you want to invert and search for in the opposite direction.
+Unlike Grbl, µCNC assumes your homing limit switches are in the negative direction (move to origin). If your machine has a limit switch in the positive direction, the homing direction mask can invert the axes' direction. It works just like the step port invert and direction port invert masks, where all you have to do is send the value in the table to indicate what axes you want to invert and search for in the opposite direction.
 
 #### $24 - Homing feed, mm/min
 
