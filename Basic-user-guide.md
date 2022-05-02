@@ -66,7 +66,7 @@ Possible option codes are:
 
 * ```$SLP``` - Sleep command is not implemented on µCNC.
 * ```$SS $SL and $SR``` - Check [µCNC configurations](#µCNC-configurations) for more informations. These commands can be enabled via `ENABLE_SETTING_EXTRA_CMDS` in cnc_config.h.
-* ```$P``` - View the configured pins states. This prints a formatted message ```[<pin type>:<internal pin number>:<pin value>]```with each pin state/vale. This command can be enabled via `ENABLE_SETTING_EXTRA_CMDS` in cnc_config.h.
+* ```$P``` - View the configured pins states (used mostly for debugging purposes). This prints a formatted message ```[<pin type>:<internal pin number>:<pin value>]```with each pin state/vale. In the end it will also report the stepper motors position in steps. This command can be enabled via `ENABLE_SETTING_EXTRA_CMDS` in cnc_config.h.
 
 | Pin type | Description |
 | --- | --- |
