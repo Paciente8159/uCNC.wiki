@@ -372,9 +372,9 @@ PID7 Kp, Ki and Kd are stored in settings $68, $69 and $70 respectively.
 
 #### $80 to $96 -  Tool settings
 
-$80 sets the default tool loaded at startup.
+`$80` sets the default tool loaded at startup.
 
-Parameters $81 to $96 set the length offset to each of the 16 possible tools that can be configured in µCNC. These values can be loaded via `G43 Hn` with n being the tool index.
+`$81 to $86` sets the length offset to each of the 16 possible tools that can be configured in µCNC. These values can be loaded via `G43 Hn` with n being the tool index.
 
 #### $100 to $105 – [X,Y,Z,A,B,C] steps/mm
 
