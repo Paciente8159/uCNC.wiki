@@ -20,8 +20,8 @@ Without having to modify core code inside µCNC it is possible to hook several a
 | gcode_parse | ENABLE_PARSER_MODULES | Fires when a gcode command was not captured/understood by the core parser is trying to parse the code |
 | gcode_exec | ENABLE_PARSER_MODULES | Fires when a gcode command that was not captured/understood by the core parser is going to execute code |
 | cnc_reset | ENABLE_MAIN_LOOP_MODULES | Fires when µCNC resets |
-| rtc_tick | ENABLE_PARSER_MODULES | Fires every millisecond. This code runs inside the RTC interrupt. Do not run long routines here. |
-| cnc_dotasks | ENABLE_PARSER_MODULES | Fires on the main loop running |
+| rtc_tick | ENABLE_PARSER_MODULES | Fires every millisecond. This code runs inside the RTC interrupt. Do not run long routines here. This is for time critical (periodic) tasks. |
+| cnc_dotasks | ENABLE_PARSER_MODULES | Fires on the main loop running. Any repeating task should be hooked here |
 | cnc_stop | ENABLE_PARSER_MODULES | Fires when a halt/stop condition is triggered |
 | itp_reset_rt_position | ENABLE_MAIN_LOOP_MODULES | Fires when the internal systems reset the machine position |
 | settings_change | ENABLE_SETTINGS_MODULES | Fires when a $ setting is changed |
@@ -29,3 +29,40 @@ Without having to modify core code inside µCNC it is possible to hook several a
 | input_change | ENABLE_IO_MODULES | Fires when a generic input pin changes state |
 | probe_enable | ENABLE_MOTION_MODULES | Fires when the probe is enabled (used by bltouch module) |
 | probe_disable | ENABLE_MOTION_MODULES | Fires when the probe is disabled (used by bltouch module) |
+
+Most of these events do not have any input output argument. The exceptions are:
+
+#### gcode_parse
+Input args:
+| type | Description |
+| --- | --- |
+| unsigned char | This is the GCode word being parsed (example 'G') |
+| uint8_t | This is the GCode word argument converted to uint8_t format (example 98) |
+| uint8_t | The parser current error code |
+| float  | This is the actual GCode word argument parsed as float. (example -1.2568) |
+| parser_state_t * | The current parser state (struct) |
+| parser_words_t * | The current parser words argument values (struct) |
+| parser_cmd_explicit_t * | The current parser GCode command active words/groups |
+
+Returns:
+uint8_t - Returns the error. This can inform the handler if the custom parser successfully intercepted and parsed the command, if while parsing found an error, or ignores it and passes to the next custom parser listening to the event.
+
+#### gcode_exec
+Input args:
+| type | Description |
+| --- | --- |
+| parser_state_t * | The current parser state (struct) |
+| parser_words_t * | The current parser words argument values (struct) |
+| parser_cmd_explicit_t * | The current parser GCode command active words/groups |
+
+Returns:
+uint8_t - Returns the error. This can inform the handler if the custom parser successfully intercepted and parsed the command, if while parsing found an error, or ignores it and passes to the next custom parser listening to the event.
+
+#### itp_reset_rt_position
+Input args:
+| type | Description |
+| --- | --- |
+| float * | The new origin that will be fixed as the machine new coordinates |
+
+Returns:
+nothing
