@@ -91,14 +91,17 @@ Open uCNC.ino
 Add a new file and paste this code
 
 ```
+//include cnc.h relative path
 #include "src/cnc.h"
 
+//preprocessor check if module is enabled
 #ifdef ENABLE_MAIN_LOOP_MODULES
 
+//custom function declaration
 void my_custom_code(void);
-
+//create a listener of type cnc_dotasks
 CREATE_LISTENER(cnc_dotasks_delegate, my_custom_code);
-
+//custom code implementation
 void my_custom_code(void)
 {
     // do something
@@ -118,7 +121,7 @@ int main(void)
 {
     //initializes all systems
     cnc_init();
-    // add the listener
+    // add the listener to cnc_dotasks
     ADD_LISTENER(cnc_dotasks_delegate, my_custom_code, cnc_dotasks_event);
     for (;;)
     {
