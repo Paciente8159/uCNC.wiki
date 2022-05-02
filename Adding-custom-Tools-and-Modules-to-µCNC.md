@@ -202,6 +202,7 @@ uint8_t laser1_get_speed(void)
 }
 
 //declares the tool in ROM
+//all unused function pointer must be initialized to NULL to prevent unexpected behavior
 const tool_t __rom__ dummy_tool = {
     .startup_code = &dummy_tool_startup_code, //sets the function pointer
     .shutdown_code = &dummy_tool_shutdown_code, //sets the function pointer
