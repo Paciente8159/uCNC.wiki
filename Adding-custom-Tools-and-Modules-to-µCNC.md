@@ -5,13 +5,13 @@ _**Jump to section**_
 
 # Adding custom modules to µCNC
 
-µCNC has implemented a module system that allows the user to perform custom actions that get executed in an event/callback fashion style similar to what is done with C#. Multiple callbacks can be attached to the same event.
+µCNC has implemented a module system that allows the user to perform custom actions that get executed in an event/delegate fashion style similar to what is done with C#. Multiple callbacks functions can be attached to the same event.
 These modules can be quite useful and perform several things like adding custom custom gcodes to perform actions, or modifying IO states if a given condition is verified.
 µCNC already has a few useful modules like PID controller, Encoder module, TMC drivers support and custom G/M code support.
 
 ## µCNC existing events/delegates
 
-Without having to modify core code inside µCNC it is possible to hook several already existing events. Here is a list of current events:
+Without having to modify core code inside µCNC it is possible to listen to several already existing events. Here is a list of current events:
 
 | Event name | Enable option | Description |
 | --- | --- | --- |
@@ -30,12 +30,14 @@ Without having to modify core code inside µCNC it is possible to hook several a
 
 Each of these events exposes a delegate and and event that have the following naming convention:
 
-`<event_name>_delegate`
-`<event_name>_event`
+`<event_name>_delegate` -> type of a function pointer that defines the function prototype to be called by the event handler 
+`<event_name>_event` -> pointer to the event that contains all the subscribers that are going to be called by the event handler
+`mod_<event_name>_hook` -> the event handler that is called inside the core code and calls and executes every subscriber callback
 
-For example `cnc_dotasks` exposes `cnc_dotasks_delegate` and `cnc_dotasks_event` that will enable to create an attach a listener that gets called when the event is triggered.
+For example `cnc_dotasks` exposes `cnc_dotasks_delegate` and `cnc_dotasks_event` that will enable to create an attach a listener that gets called when the event executed inside the core code. This is done by the call to mod_cnc_dotasks_hook inside cnc_dotasks main loop function.
 
-Most of these events have no input or output arguments. The exceptions are:
+Most of these events have no input or output arguments. That translate to a void (*fp) (void).
+The exceptions are:
 
 #### gcode_parse
 
