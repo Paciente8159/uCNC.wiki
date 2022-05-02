@@ -87,7 +87,7 @@ Creating a new event listener is easy. All current modules are inside the `src/m
 
 Let's look at an example in the Arduino IDE environment by creating and attaching and event listener to cnc_dotasks.
 
-Add a new file .c to uCNC directory (same folder has uCNC.ino) and paste this code
+Add a new file .c to uCNC directory (same has uCNC.ino) and paste this code
 
 ```
 //include cnc.h relative path
