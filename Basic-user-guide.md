@@ -456,7 +456,7 @@ When enabled all Grbl [`$x=val`](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Com
 
 ### µCNC Response Messages
 
-Besides the existing error and alarm codes used in Grbl the following codes are added to µCNC.
+This is the full list of error and alarm codes used in Grbl plus the ones reported by µCNC.
 
 #### Errors
 | ID | Error Code Description |
