@@ -1,6 +1,6 @@
 _**Jump to section**_
 * [Adding custom modules to µCNC](#Using-µCNC)
-   * [µCNC existing events/delegates](#µCNC-commands)
+   * [µCNC existing events/delegates](#µcnc-existing-eventsdelegates)
    * [µCNC configurations](#µCNC-configurations)
    * [µCNC interface](#µCNC-interface)
    * [µCNC jogging](#µCNC-jogging)
