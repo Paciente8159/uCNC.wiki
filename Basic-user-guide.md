@@ -132,7 +132,7 @@ For the full list of settings by µCNC read [Grbl configuration wiki page](https
 | $40 to $70         | [PID controllers parameters](#40-to-70----pid-controllers-parameters)       |
 | $80=1         | [Default tool at startup](#80-to-96----tool-settings)       |
 | $81 to $96         | [Tool length offset](#80-to-96----tool-settings)       |
-| $100 to $105 | [X steps/mm](#100-to-105--xyzabc-stepsmm)                         |                      |
+| $100 to $105 | [steps/mm](#100-to-105--xyzabc-stepsmm)                         |                      |
 | $106        | [Delta kinematic arm length](#106----delta-kinematic-arm-length)             |
 | $107        | [Delta kinematic radial difference between the arm's tower joints and the effector joints](#107----delta-kinematic-radial-difference-between-the-arms-tower-joints-and-the-effector-joints)             |
 | $110 to $115 | [Max rate, mm/min](#110-to-115--xyzabc-max-rate-mmmin)          |
