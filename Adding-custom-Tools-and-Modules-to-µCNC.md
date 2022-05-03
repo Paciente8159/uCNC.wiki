@@ -37,9 +37,9 @@ Each of these events exposes a delegate and and event that have the following na
 `<event_name>_event` -> pointer to the event that contains all the subscribers that are going to be called by the event handler
 `mod_<event_name>_hook` -> the event handler that is called inside the core code and calls and executes every subscriber callback
 
-For example `cnc_dotasks` exposes `cnc_dotasks_delegate` and `cnc_dotasks_event` that will enable to create an attach a listener that gets called when the event executed inside the core code. This is done by the call to mod_cnc_dotasks_hook inside cnc_dotasks main loop function.
+For example `cnc_dotasks` exposes `cnc_dotasks_delegate` and `cnc_dotasks_event` that will enable to create an attach a listener that gets called when the event executed inside the core code. This is done by the call to `mod_cnc_dotasks_hook` inside `cnc_dotasks` main loop function.
 
-Most of these events have no input or output arguments. That translate to a void (*fp) (void).
+Most of these events have no input or output arguments. That translates to a function pointer like `void (*fp) (void)`.
 The exceptions are:
 
 #### gcode_parse
@@ -48,17 +48,17 @@ The exceptions are:
 
 | type | Description |
 | --- | --- |
-| unsigned char | This is the GCode word being parsed (example 'G') |
+| unsigned char | This is the GCode word being parsed (usually 'G' or 'M') |
 | uint8_t | This is the GCode word argument converted to uint8_t format (example 98) |
-| uint8_t | The parser current error code |
-| float  | This is the actual GCode word argument parsed as float. (example -1.2568) |
+| uint8_t | The parser current error code (STATUS_GCODE_EXTENDED_UNSUPPORTED) |
+| float  | This is the actual GCode word argument parsed as float. (example 98.1) |
 | parser_state_t * | The current parser state (struct) |
 | parser_words_t * | The current parser words argument values (struct) |
 | parser_cmd_explicit_t * | The current parser GCode command active words/groups |
 
 **Returns:**
 
-uint8_t - Returns the error. This can inform the handler if the custom parser successfully intercepted and parsed the command, if while parsing found an error, or ignores it and passes to the next custom parser listening to the event.
+uint8_t - Returns the error. This can inform the handler if the custom parser successfully intercepted and parsed the command (returning STATUS_OK), if while PARSING and recognizing the Gcode word found an error or invalid value trying to par se it, or ignores it by returning the error arg (STATUS_GCODE_EXTENDED_UNSUPPORTED) to the next custom parser listening to the event.
 
 #### gcode_exec
 
