@@ -201,7 +201,7 @@ void dummy_tool_set_speed(uint8_t value, bool invert)
     //do whatever. value is the absolute speed of the tool from 0 to 255. invert indicates the direction
 }
 
-uint8_t laser1_get_speed(void)
+uint8_t dummy_tool_get_speed(void)
 {
    // this tool will always report speed 0 as an example
    return 0;
