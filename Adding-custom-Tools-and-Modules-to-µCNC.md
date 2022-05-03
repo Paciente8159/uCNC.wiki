@@ -58,10 +58,10 @@ The exceptions are:
 
 **Returns:**
 
-uint8_t - Returns the error. 3 outcomes are possible. 
+uint8_t - Returns the error. 3 outcomes are possible:
 * The parser successfully intercepted and parsed the command (returning STATUS_OK). 
 * While parsing and recognizing the Gcode word found an error or invalid value trying to parse it and returns an error code. 
-* ignores or does not recognize the current word an passes the error (STATUS_GCODE_EXTENDED_UNSUPPORTED) to the next custom parser listening to the event. In the end if no listener intercepts the word command the parser sends an error. 
+* Ignores or does not recognize the current word an passes the error received (STATUS_GCODE_EXTENDED_UNSUPPORTED) back to the event handler. The event handle recognizes this as the word not being recognized and continues to propagate the parsing by sending it to the next subscriber. In the end if no subscriber intercepts the word command the parser sends an error. 
 
 #### gcode_exec
 
@@ -75,7 +75,10 @@ uint8_t - Returns the error. 3 outcomes are possible.
 
 **Returns:**
 
-uint8_t - Returns the error. This can inform the handler if the custom parser successfully intercepted and parsed the command, if while parsing found an error, or ignores it and passes to the next custom parser listening to the event.
+uint8_t - Returns the error. 3 outcomes are possible:
+* The parser successfully intercepted and parsed the command (returning STATUS_OK). 
+* While parsing and recognizing the Gcode word found an error or invalid value trying to parse it and returns an error code. 
+* Ignores or does not recognize the current word an passes the error received (STATUS_GCODE_EXTENDED_UNSUPPORTED) back to the event handler. The event handle recognizes this as the word not being recognized and continues to propagate the parsing by sending it to the next subscriber. In the end if no subscriber intercepts the word command the parser sends an error. 
 
 #### itp_reset_rt_position
 
