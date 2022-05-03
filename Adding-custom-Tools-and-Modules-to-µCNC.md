@@ -19,7 +19,7 @@ Without having to modify core code inside µCNC it is possible to listen to seve
 | Event name | Enable option | Description |
 | --- | --- | --- |
 | gcode_parse | ENABLE_PARSER_MODULES | Fires when a gcode command was not captured/understood by the core parser is trying to parse the code |
-| gcode_exec | ENABLE_PARSER_MODULES | Fires when a gcode command that was not captured/understood by the core parser is going to execute code |
+| gcode_exec | ENABLE_PARSER_MODULES | Fires when a gcode command that was not captured/understood by the core parser is intercepted by gcode_parse event an recognize as an extended gcode command |
 | cnc_reset | ENABLE_MAIN_LOOP_MODULES | Fires when µCNC resets |
 | rtc_tick | ENABLE_PARSER_MODULES | Fires every millisecond. This code runs inside the RTC interrupt. Do not run long routines here. This is for time critical (periodic) tasks. |
 | cnc_dotasks | ENABLE_PARSER_MODULES | Fires on the main loop running. Any repeating task should be hooked here |
