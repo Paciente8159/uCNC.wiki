@@ -12,6 +12,9 @@ _**Jump to section**_
 # Customizing boardmap
 Taking the ```boardmap_uno.h``` file inside ```src\hal\boards\avr folder```, has an example lets walk through each section of the file.
 
+# Important note on STM32F4
+STM32F4 lacks EEPROM emulation. Storing settings will not be possible. That means that they have to be loaded at startup. Also coordinate systems will be lost on restart. 
+
 ## Configure IO pin
 An HAL pin need to be mapped to a physical IO pin. The way this is done is by defining the IO PORT and BIT. This must be performed for **every** used pin
 
