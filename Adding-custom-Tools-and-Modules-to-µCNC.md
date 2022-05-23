@@ -8,7 +8,7 @@ _**Jump to section**_
 
 # Adding custom modules to µCNC
 
-__NOTE__: Future version 1.4.6 (current master) will bring changes to module initializations. Also additional modules were moved to a new [repository](https://github.com/Paciente8159/uCNC-modules)
+__NOTE__: _Future version 1.4.6 (current master) will bring changes to module initializations. Also additional modules were moved to a new [repository](https://github.com/Paciente8159/uCNC-modules)_
 
 µCNC has implemented a module system that allows the user to perform custom actions that get executed in an event/delegate fashion style similar to what is done with C#. Multiple callbacks functions can be attached to the same event.
 These modules can be quite useful and perform several things like adding custom custom gcodes to perform actions, or modifying IO states if a given condition is verified.
