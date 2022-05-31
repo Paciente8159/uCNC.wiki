@@ -26,7 +26,6 @@ Without having to modify core code inside µCNC it is possible to listen to seve
 | rtc_tick | ENABLE_PARSER_MODULES | Fires every millisecond. This code runs inside the RTC interrupt. Do not run long routines here. This is for time critical (periodic) tasks. |
 | cnc_dotasks | ENABLE_PARSER_MODULES | Fires on the main loop running. Any repeating task should be hooked here |
 | cnc_stop | ENABLE_PARSER_MODULES | Fires when a halt/stop condition is triggered |
-| itp_reset_rt_position | ENABLE_MAIN_LOOP_MODULES | Fires when the internal systems reset the machine position |
 | settings_change | ENABLE_SETTINGS_MODULES | Fires when a $ setting is changed |
 | send_pins_states | ENABLE_PROTOCOL_MODULES | Fires when $P command is printing the pins states |
 | input_change | ENABLE_IO_MODULES | Fires when a generic input pin changes state |
