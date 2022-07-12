@@ -106,12 +106,10 @@ Besides configuring TX and RX pin the number of the used USART/UART port must al
 ```
 //Use UART0
 #define UART_PORT 0
-
+```
 For MCU that support USB it's also possible to use a virtual Serial Port via USB. In that case only USB_DM/USB_DP pins need to be defined.
 
 For MCU that support WiFi it's possible to use both Serial and Wifi communications. No special option is needed to enable this feature.
-
-```
 
 ## Configure pwm clock
 Besides configuring PWM pins each MCU may have different implementations for the registers needed to configure PWM, so go to the desired MCU customizing page.
