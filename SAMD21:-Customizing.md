@@ -28,7 +28,7 @@ SAMD21 has 16 External Interrupts that can be assign to one input of a single po
 This is similar to the [general customization instructions](https://github.com/Paciente8159/uCNC/wiki/ALL-MCU:-Customizing#interrupt-on-change-feature)
 
 ## Configure communications
-This is similar to the [general customization instructions](https://github.com/Paciente8159/uCNC/wiki/ALL-MCU:-Customizing#Configure-communications)
+This is similar to the [general customization instructions](https://github.com/Paciente8159/uCNC/wiki/ALL-MCU:-Customizing#configure-communications)
 
 ## Configure pwm clock
 To configure the pwm clock, the used channel, alternative functions mux and timer must be supplied. To find the used channel register, mux and timer we must check the MCU datasheet. Looking at the pin mapping shown above for SAMD21 and knowing that we are going to use pin A16 has the spindle pwm control we can see that the pwm on that pin is generated via Timer2 - Channel 0.
@@ -54,9 +54,9 @@ uint8_t value = mcu_get_analog(ANALOG0);
 ```
 
 ## Configure step generator timer
-This is similar to the [general customization instructions](https://github.com/Paciente8159/uCNC/wiki/ALL-MCU:-Customizing#Configure-step-generator-timer)
+This is similar to the [general customization instructions](https://github.com/Paciente8159/uCNC/wiki/ALL-MCU:-Customizing#configure-step-generator-timer)
 
 Systick is used as the RTC Timer so the RTC_Timer configuration as not effect.
 
 ## Configure servo pins
-This is similar to the [general customization instructions](https://github.com/Paciente8159/uCNC/wiki/ALL-MCU:-Customizing#Configure-servo-pins)
+This is similar to the [general customization instructions](https://github.com/Paciente8159/uCNC/wiki/ALL-MCU:-Customizing#configure-servo-pins)
