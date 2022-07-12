@@ -136,7 +136,7 @@ Depending on the MCU a default timer is assigned if not specified. For example f
 
 //Setup the RTC Timer used has by µCNC
 //Usually on ARM processors this is ignored since this is done by the Systick
-#define RTC_TIMER 1
+#define RTC_TIMER 0
 ```
 
 ## Configure servo pins
