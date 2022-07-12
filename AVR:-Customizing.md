@@ -8,37 +8,21 @@ _**Jump to section**_
    * [Configure pwm clock](#Configure-pwm-clock)
    * [Configure analog channel](#Configure-analog-channel)
    * [Configure step generator timer](#Configure-step-generator-timer)
+   * [Configure servo pins](#Configure-servo-pins)
 
 # Customizing boardmap
 Taking the ```boardmap_uno.h``` file inside ```src\hal\boards\avr folder```, has an example lets walk through each section of the file.
 
-# Important note on STM32F4
-STM32F4 lacks EEPROM emulation. Storing settings will not be possible. That means that they have to be loaded at startup. Also coordinate systems will be lost on restart. 
-
 ## Configure IO pin
-An HAL pin need to be mapped to a physical IO pin. The way this is done is by defining the IO PORT and BIT. This must be performed for **every** used pin
-
-```
-//set pin D2 as STEP0 (output pin) 
-#define STEP0_PORT D
-#define STEP0_BIT 2
-//set pin B1 as LIMIT_X (input pin) 
-#define LIMIT_X_PORT B
-#define LIMIT_X_BIT 1
-//set pin B3 as PWM0 (pwm output pin) 
-#define PWM0_PORT B
-#define PWM0_BIT 3
-```
+This is similar to the [general customization instructions](https://github.com/Paciente8159/uCNC/wiki/ALL-MCU:-Customizing#configure-io-pin)
 
 ## Input pin options
+
+### Weak input pull-ups
 All input pins can have a weak pull-up activated to drive them high if unconnected.
+This is similar to the [general customization instructions](https://github.com/Paciente8159/uCNC/wiki/ALL-MCU:-Customizing#weak-input-pull-ups)
 
-To activate this option to a pin just declare:
-```
-//activates LIMIT_X pin weak pull-up 
-#define LIMIT_X_PULLUP
-```
-
+### External interrupt feature
 All pins all repeatedly read by a soft polling routine. But for special function pins an interrupt driven event to force a reading and respective action can be also activated. This causes the response to be immediate and not depend on the pin reading routine cycle.
 AVR has two types of input interrupts. The interrupt on change feature that can be configure up to 3 ports and also an external interrupt feature assigned to several pins on different ports (check the MCU datasheet for specifications). For Arduino UNO the pin mapping can be checked [here](https://upload.wikimedia.org/wikipedia/commons/c/c9/Pinout_of_ARDUINO_Board_and_ATMega328PU.svg).
 
@@ -69,11 +53,7 @@ To activate an INT# interrupt on an input pin just define the ISR to be the nega
 ```
 
 ## Configure communications
-Besides configuring TX and RX pin the number of the used USART/UART port must also be defined. The value must be equal to the USART port number. If not defined USART0 will be used by default.
-```
-//Use USART1
-#define COM_PORT 0 //(USART0)
-```
+This is similar to the [general customization instructions](https://github.com/Paciente8159/uCNC/wiki/ALL-MCU:-Customizing#configure-communications)
 
 ## Configure pwm clock
 To configure the pwm clock the used OCR# register and timer must be supplied. To find the used OCR# register and timer we must check the MCU datasheet. Looking at the pin mapping shown above for Arduino UNO and knowing that ```Grbl``` uses pin 11 (pin B3) has the spindle pwm control we can see that the pwm on that pin is generated via OC2A which in turn translates to Timer 2 OCR register A.
@@ -95,14 +75,9 @@ To make a read just do
 ```
 uint8_t value = mcu_get_analog(ANALOG0);
 ```
-## Configure step generator timer
-All step and dir pins are modified inside a timer ISR (µCNC's heartbeat). For this a **free (_unused_) 16-bit timer** inside AVR must be chosen. By default Timer1 is used unless specified.
-```
-//Setup the Step Timer used has the heartbeat for µCNC
-//Timer 1 is used by default
-#define ITP_TIMER 1
 
-//Setup the RTC Timer used by µCNC to provide an (mostly) accurate time base for all time dependent functions
-//Timer 0 is set by default
-#define RTC_TIMER 0
-```
+## Configure step generator timer
+This is similar to the [general customization instructions](https://github.com/Paciente8159/uCNC/wiki/ALL-MCU:-Customizing#configure-step-generator-timer)
+
+## Configure servo pins
+This is similar to the [general customization instructions](https://github.com/Paciente8159/uCNC/wiki/ALL-MCU:-Customizing#configure-servo-pins)
