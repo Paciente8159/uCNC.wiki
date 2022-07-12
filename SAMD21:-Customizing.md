@@ -8,6 +8,7 @@ _**Jump to section**_
    * [Configure pwm clock](#Configure-pwm-clock)
    * [Configure analog channel](#Configure-analog-channel)
    * [Configure step generator timer](#Configure-step-generator-timer)
+   * [Configure servo pins](#Configure-servo-pins)
 
 # Customizing boardmap
 
