@@ -15,6 +15,9 @@ _**Jump to section**_
 The only stack used is the tinyUSB library for the USB VCP port that works on a wide range of MCU's.
 The pinout configuration follows (almost all of) the STM32 Grbl pinout.
 
+# Important note on STM32F4
+STM32F4 lacks EEPROM emulation. Storing settings will not be possible. That means that they have to be loaded at startup. Also coordinate systems will be lost on restart. 
+
 ## Configure IO pin
 This is similar to the [general customization instructions](https://github.com/Paciente8159/uCNC/wiki/ALL-MCU:-Customizing#configure-io-pin)
 
