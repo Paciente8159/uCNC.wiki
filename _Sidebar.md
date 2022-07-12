@@ -25,3 +25,8 @@
 
 * [SAMD21: Customizing](https://github.com/Paciente8159/uCNC/wiki/SAMD21:-Customizing)
 * [SAMD21: Compiling](https://github.com/Paciente8159/uCNC/wiki/SAMD21:-Compiling)
+
+**µCNC for ESP8266**
+
+* [ESP8266: Customizing](https://github.com/Paciente8159/uCNC/wiki/ESP8266:-Customizing)
+* [ESP8266: Compiling](https://github.com/Paciente8159/uCNC/wiki/ESP8266:-Compiling)
