@@ -54,7 +54,7 @@ uint8_t value = mcu_get_analog(ANALOG0);
 ```
 
 ## Configure step generator timer
-This is similar to the [general customization instructions](https://github.com/Paciente8159/uCNC/wiki/ALL-MCU:-Customizing#configure-step-generator-timer)
+This is similar to the [general customization instructions](https://github.com/Paciente8159/uCNC/wiki/ALL-MCU:-Customizing#Configure-step-generator-timer)
 
 Systick is used as the RTC Timer so the RTC_Timer configuration as not effect.
 
