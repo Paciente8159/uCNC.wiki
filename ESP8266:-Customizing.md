@@ -14,6 +14,7 @@ _**Jump to section**_
 ## Configure IO pin
 An HAL pin need to be mapped to a physical IO pin. The way this is done is by defining the IO PORT and BIT. This must be performed for **every** used pin
 Digital pins are in "PORT" D and Analog pins are in "PORT" A
+This is similar to the [general customization instructions](https://github.com/Paciente8159/uCNC/wiki/ALL-MCU:-Customizing#configure-io-pin)
 
 ```
 //set pin D2 as STEP0 (output pin) 
@@ -25,35 +26,29 @@ Digital pins are in "PORT" D and Analog pins are in "PORT" A
 ```
 
 ## Input pin options
+
+### Weak input pull-ups
 All input pins can have a weak pull-up activated to drive them high if unconnected.
+This is similar to the [general customization instructions](https://github.com/Paciente8159/uCNC/wiki/ALL-MCU:-Customizing#weak-input-pull-ups)
 
-To activate this option to a pin just declare:
-```
-//activates LIMIT_X pin weak pull-up 
-#define LIMIT_X_PULLUP
-```
-
+### External interrupt feature
 All pins all repeatedly read by a soft polling routine. But for special function pins an interrupt driven event to force a reading and respective action can be also activated. This causes the response to be immediate and not depend on the pin reading routine cycle.
 For WeMos D1 mini the pin mapping can be checked [here](https://github.com/Paciente8159/uCNC/blob/master/docs/wemos-d1-mini.png).
 ![Arduino M0 pin mapping](https://github.com/Paciente8159/uCNC/blob/master/docs/wemos-d1-mini.png)
 
-### External interrupt feature
-1. The interrupt on change feature can be configured declaring the µCNC ISR.
-For example:
-```
-//On ESP8266 to enable LIMIT_X interrupt on change feature just declare the ISR. 
-//Since LIMIT_X must be assigned to a pin
-#define LIMIT_X_ISR
-``` 
+This is similar to the [general customization instructions](https://github.com/Paciente8159/uCNC/wiki/ALL-MCU:-Customizing#interrupt-on-change-feature)
 
 ## Configure communications
 By default ESP8266 uses the UART0 port. It also makes available a telnet server to be able to connect via WiFi. If not configured an ESP8266 WiFi network will be available. To access the WiFi setup connect to this network then open a browser and navigate to 192.168.4.1. Configure your home network parameters there. The device will then connect to your home WiFi and you will be able to communicate with it via telnet.
 
 ## Configure pwm clock
-On the ESP8266 due to the lack of periferals and timers the PWM is software generated. Besides defining the IO pins nothing else is needed.
+On the ESP8266 due to the lack of periferals and timers the PWM is software generated. Besides defining the IO pins nothing else is needed. Timer1 is used for this function.
 
 ## Configure analog channel
-This is not implemented yet
+This is not implemented yet.
 
 ## Configure step generator timer
-All step and dir pins are modified inside a timer ISR (µCNC's heartbeat). In the ESP8266 only one timer is available. It is not possible to customize the Timer used.
+All step and dir pins are modified inside a timer ISR (µCNC's heartbeat). In the ESP8266 only one timer Timer1 is available. It is not possible to customize the Timer used.
+
+## Configure servo pins
+This is not implemented yet.
