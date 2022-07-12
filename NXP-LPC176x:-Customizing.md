@@ -31,15 +31,17 @@ This is similar to the [general customization instructions](https://github.com/P
 ```
 
 ## Input pin options
+
+### Weak input pull-ups
 All input pins can have a weak pull-up activated to drive them high if unconnected.
 This is similar to the [general customization instructions](https://github.com/Paciente8159/uCNC/wiki/ALL-MCU:-Customizing#weak-input-pull-ups)
 
+### External interrupt feature
 All pins all repeatedly read by a soft polling routine. But for special function pins an interrupt driven event to force a reading and respective action can be also activated. This causes the response to be immediate and not depend on the pin reading routine cycle.
 LPC176x has 2 Interrupt on change Ports (0 and 2) that can enabled. For Re-Arm the pin mapping can be checked [here](https://github.com/Paciente8159/uCNC/blob/master/docs/re-arm-lpc1768-pinout.jpg).
 
 ![Re-Arm pin mapping](https://github.com/Paciente8159/uCNC/blob/master/docs/re-arm-lpc1768-pinout.jpg)
 
-### External interrupt feature
 This is similar to the [general customization instructions](https://github.com/Paciente8159/uCNC/wiki/ALL-MCU:-Customizing#interrupt-on-change-feature)
 
 ## Configure communications
