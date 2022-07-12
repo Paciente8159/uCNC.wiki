@@ -133,6 +133,10 @@ Depending on the MCU a default timer is assigned if not specified. For example f
 ```
 //Setup the Step Timer used has the heartbeat for µCNC
 #define ITP_TIMER 1
+
+//Setup the RTC Timer used has by µCNC
+//Usually on ARM processors this is ignored since this is done by the Systick
+#define RTC_TIMER 1
 ```
 
 ## Configure servo pins
