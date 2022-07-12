@@ -139,6 +139,8 @@ Depending on the MCU a default timer is assigned if not specified. For example f
 #define RTC_TIMER 0
 ```
 
+**By default ALL MCU setup these timers internally. These options allow to override the default timers.**
+
 ## Configure servo pins
 Besides configuring SERVO pins, on some MCU and additional timer might be needed. For this a **free (_unused_) 16/32-bit timer** inside your MCU must be chosen. This timer must be exclusive to the servo generation ISR. It cannot be used by other functions (like PWM generation or others).
 
