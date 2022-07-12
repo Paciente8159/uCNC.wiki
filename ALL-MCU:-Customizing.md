@@ -80,6 +80,8 @@ All steps for actuators 0 to STEPPER_COUNT will be calculated, but only STEPx pi
 ```
 
 ## Input pin options
+
+### Weak input pull-ups
 If the MCU supports this feature all input pins can have a weak pull-up activated to drive them high if unconnected.
 
 To activate this option to a pin just declare:
