@@ -34,7 +34,7 @@ To activate this option to a pin just declare:
 ```
 
 All pins all repeatedly read by a soft polling routine. But for special function pins an interrupt driven event to force a reading and respective action can be also activated. This causes the response to be immediate and not depend on the pin reading routine cycle.
-SAMD21 has 16 External Interrupts that can be assign to one input of a single port. For example External Interrupt 0 can only be assigned to pin 0 of one of the Ports (A or B or C or ...). For Arduino M0 the pin mapping can be checked [here](https://github.com/Paciente8159/uCNC/blob/master/docs/Arduino-M0-pinout.jpg).
+For WeMos D1 mini the pin mapping can be checked [here](https://github.com/Paciente8159/uCNC/blob/master/docs/wemos-d1-mini.png).
 ![Arduino M0 pin mapping](https://github.com/Paciente8159/uCNC/blob/master/docs/wemos-d1-mini.png)
 
 ### External interrupt feature
