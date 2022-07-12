@@ -92,8 +92,12 @@ All pins all repeatedly read by a soft polling routine. But for special function
 AVR has two types of input interrupts. The interrupt on change feature that can be configure up to 3 ports and also an external interrupt feature assigned to several pins on different ports (check the MCU datasheet for specifications).
 
 ### Interrupt on change feature
-1. The interrupt on change feature can be configured for all limit switches, control inputs and input pins 0 to 7.
-Each processor as it´s own configurations so please check the respective MCU configuring page. 
+1. The interrupt on change feature can be configured declaring the µCNC ISR feature on an input pin that supports this feature.
+Each MCU is different and may or may not support this for the desired IO pin.
+For example, enabling ISR on LIMIT_X is done like this:
+```
+#define LIMIT_X_ISR
+``` 
 
 ## Configure communications
 
