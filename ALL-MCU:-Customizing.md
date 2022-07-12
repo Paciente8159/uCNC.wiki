@@ -96,9 +96,13 @@ AVR has two types of input interrupts. The interrupt on change feature that can 
 Each processor as it´s own configurations so please check the respective MCU configuring page. 
 
 ## Configure communications
+
 _For versions before 1.5.beta_
+
 Besides configuring TX/RX or USB_DM/USB_DP pin each MCU may have different implementations for the registers needed to configure communications, so go to the desired MCU customizing page.
+
 _For versions 1.5.beta and newer_
+
 µCNC uses a serial connection to communicate with the control PC/Software. The type of communication interface is defined in the config file (INTERFACE option).
 
 Usually all MCUS have some sort of hardware serial port that can be used for this function. 
