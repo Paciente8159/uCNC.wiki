@@ -8,6 +8,7 @@ _**Jump to section**_
    * [Configure pwm clock](#Configure-pwm-clock)
    * [Configure analog channel](#Configure-analog-channel)
    * [Configure step generator timer](#Configure-step-generator-timer)
+   * [Configure servo pins](#Configure-servo-pins)
 
 # Customizing boardmap
 µCNC for LPC176x is like for AVR but takes an extra step if you are using a board with a different LPC176x flavor other then the LPC1768 used in the Panucatt Re-Arm board. It's necessary to create the boiler-plate project to fit your particular MCU. The Re-Arm source code is a good example on how to implement this. It's mostly written in plain C and it's a mix of bare-metal and HAL middleware.
