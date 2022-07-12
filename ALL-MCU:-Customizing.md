@@ -66,7 +66,6 @@ _Note: Some MCU may not have ports but just a single GPIO register with numbered
 _Note2: STEPx pins are an exception. Each kinematics defines the number of step actuators that the machine has via STEPPER_COUNT declaration.
 All steps for actuators 0 to STEPPER_COUNT will be calculated, but only STEPx pins defined will have the output pulse generated. This is used for example for a servo motor with encoder. The step position is generated and the PID moves the motor to sync the position calculated with the value of the motor encoder._
 
-
 ```
 //set pin D2 as STEP0 (output pin) 
 #define STEP0_PORT D
