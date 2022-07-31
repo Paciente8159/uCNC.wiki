@@ -130,28 +130,35 @@ NOTES:
 µCNC with a configuration similar to Grbl is be able to keep up to 30KHz step rate for a 3 axis machine on an Arduino Uno at 16Mhz. (the stated rate depends on the length of the segments too, since many short length segments don't allow full speed to be achieved). For this specific type of use (like in laser engraving) a 16-bit version of stepping algorithm is possible pushing the theoretical step rate limit to 40KHz on a single UNO board.
 
 ### Current µCNC supported hardware
+
 µCNC initial development was done both around Arduino UNO board just like GRBL. But µCNC can also be installed in other AVR boards like Arduino Mega (for Ramps), or similar boards (like Rambo). Other MCU's have and will be integrated in µCNC:
 
 I used several UNO emulators but debugging was not easy. So a kind of virtual board (Windows PC) was created to test µCNC core code independently.
 It can run on:
-  - AVR (Arduino UNO/MEGA)
-  - STM32F1 (Bluepill) - v1.1.x
-  - SAMD21 (Arduino Zero/M0) - v1.3.x
-  - STM32F4 (Blackpill) - v1.4.x
-  - Windows PC (used for simulation/debugging only - ISR on Windows doesn't allow to use it as a real alternative)
+
+- AVR (Arduino UNO/MEGA)
+- STM32F1 (Bluepill) - v1.1.x
+- SAMD21 (Arduino Zero/M0) - v1.3.x
+- STM32F4 (Blackpill) - v1.4.x (Does not emulate EEPROM)
+- ESP8266 - v1.5.x (supports wifi connection via telnet, lacks analog and input isr)
+- NXP LPC1768 - v1.5.x (eeprom emulation and analog still being developed) 
+- Windows PC (used for simulation/debugging only - ISR on Windows doesn't allow to use it as a real alternative)
 
 ### µCNC roadmap
+
 A couple of changes were introduced with version 1.2.0 of µCNC to prepare for future and easier expansions.
 These changes are:
-  - Add some extra functionalities like tool speed encoding, positional encoders, etc...
-  - Change the files path structure to be more organic and well organized
-  - Move all USB stack related functionalities to a third-party library called [tinyUSB](https://github.com/hathach/tinyusb), opening the possibilities and speed development for new MCU's
+
+- Add some extra functionalities like tool speed encoding, positional encoders, etc...
+- Change the files path structure to be more organic and well organized
+- Move all USB stack related functionalities to a third-party library called [tinyUSB](https://github.com/hathach/tinyusb), opening the possibilities and speed development for new MCU's
 
 Future versions are in plan for:
-  - Add more MCU HAL (ESP32 or NXP may be implemented in a near future)
-  - Add support for graphical LCD
-  - Add more GCode features and hardware modules
-  - Add additional kinematics
+
+- Add more MCU HAL (ESP32 and RP2040 may be implemented in a near future)
+- Add support for graphical LCD
+- Add more GCode features and hardware modules
+- Add additional kinematics
 
 ### Building µCNC
 For building µCNC go ahead to the [makefiles](https://github.com/Paciente8159/uCNC/blob/master/makefiles) folder of the target MCU and follow the instructions specific to your device.
