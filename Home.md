@@ -62,11 +62,10 @@ These include:
   - the addition of an option for a 16bit version of the bresenham line algorithm that can improve step rate for weak 8bit processors or for specific applications like laser engraving.
 
 ### G-Codes support
-µCNC v1.4.0-beta2 added additional Gcode support.
 µCNC for now supports most of the RS274NGC v3:
 
 ```
-List of Supported G-Codes since µCNC 1.3.0:
+List of Supported G-Codes:
   - Non-Modal Commands: G4, G10*, G28, G30, G53, G92, G92.1, G92.2, G92.3
   - Motion Modes: G0, G1, G2, G3, G38.2, G38.3, G38.4, G38.5, G80, G81*, G82*, G83*, G85*, G86*, G89*
   - Feed Rate Modes: G93, G94
@@ -85,7 +84,7 @@ List of Supported G-Codes since µCNC 1.3.0:
   - Outside the RS274NGC scope
     - Servo Control: M10*
     - General Pin Control: M42*
-    - Trinamic settings: M350* (set/get microsteps), M906* (set/get current), 920* (set/get register)
+    - Trinamic settings: M350* (set/get microsteps), M906* (set/get current), M913* (stealthchop threshold), M914* (stallguard threshold), 920* (set/get register)
     - Ditital pins/trimpot settings: M351* (set/get microsteps), M907* (set/get current via digipot)
     - Valid Non-Command Words: E (used by 3D printing firmwares like [Marlin](https://github.com/MarlinFirmware/Marlin)) (currently not used)
 
@@ -101,6 +100,7 @@ NOTES:
   * _M6 additional tools can be defined in HAL file_
   * _M10 only active if servo motors are configured_
   * _M42 configurable via additional module. Provides a way to set any kind of digital output, PWM or Servo PIN_
+  * _M913/M914 Depends on driver type_
 
 **ALL custom G/M codes require at least ENABLE_PARSER_MODULES option enabled**
 
