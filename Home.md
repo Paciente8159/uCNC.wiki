@@ -25,8 +25,13 @@ Heavily inspired by [Grbl](https://github.com/gnea/grbl) and [LinuxCNC](http://l
 [![paypal](https://www.paypalobjects.com/webstatic/en_US/i/buttons/PP_logo_h_100x26.png)](https://www.paypal.me/paciente8159)
 
 ## Current µCNC status
-µCNC current major version is v1.4. You can check all the new features, changes and bug fixes in the [CHANGELOG](https://github.com/Paciente8159/uCNC/blob/master/CHANGELOG.md).
-Version 1.4 added a couple of new features.
+µCNC current major version is v1.5. You can check all the new features, changes and bug fixes in the [CHANGELOG](https://github.com/Paciente8159/uCNC/blob/master/CHANGELOG.md).
+Version 1.5 added the following new features.
+
+  - added support for ESP8266 MCU and the WeMos D1 boards.
+  - added support for NXPLPC176x MCU and the Re-Arm boards.
+
+Version 1.4 added the following new features.
 
   - added support for STM32F4 MCU and the Blackpill boards.
   - new servo PIN type that generates a 50Hz with TOn - 1~2ms needed to control servo type motors.
@@ -38,7 +43,7 @@ Version 1.4 added a couple of new features.
   - added support for a subset of canned cycles (G8x), enabled via config file
   - added module for BLtouch probe
 
-Version 1.3 added a couple of new features.
+Version 1.3 added the following new features.
 
   - added support for SAMD21 MCU and the Arduino Zero/M0 boards.
   - new HAL for tool change and management.
