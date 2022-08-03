@@ -26,6 +26,7 @@ Heavily inspired by [Grbl](https://github.com/gnea/grbl) and [LinuxCNC](http://l
 
 ## Current µCNC status
 µCNC current major version is v1.5. You can check all the new features, changes and bug fixes in the [CHANGELOG](https://github.com/Paciente8159/uCNC/blob/master/CHANGELOG.md).
+
 Version 1.5 added the following new features.
 
   - added support for ESP8266 MCU and the WeMos D1 boards.
