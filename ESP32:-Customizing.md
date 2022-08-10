@@ -1,0 +1,53 @@
+_µCNC for ESP32 can be configured/customized to fit different ESP32 powered boards other than Arduino WeMos D1 R32_
+
+_**Jump to section**_
+* [Customizing boardmap](#Customizing-boardmap)
+   * [Configure IO pin](#Configure-IO-pin)
+   * [Input pin options](#Input-pin-options)
+   * [Configure communications](#Configure-communications)
+   * [Configure pwm clock](#Configure-pwm-clock)
+   * [Configure analog channel](#Configure-analog-channel)
+   * [Configure step generator timer](#Configure-step-generator-timer)
+   * [Configure servo pins](#Configure-servo-pins)
+
+# Customizing boardmap
+
+## Configure IO pin
+An HAL pin need to be mapped to a physical IO pin. The way this is done is by defining the IO BIT. There is no need do define IO PORT on this MCU. This must be performed for **every** used pin. ESP32 PORT is ignored 
+This is similar to the [general customization instructions](https://github.com/Paciente8159/uCNC/wiki/ALL-MCU:-Customizing#configure-io-pin)
+
+```
+//set pin D2 as STEP0 (output pin) 
+#define STEP0_BIT 16 // assigns STEP0 pin
+//set pin B3 as PWM0 (pwm output pin) 
+#define PWM0_BIT 2  // assigns PWM0 pin
+```
+
+## Input pin options
+
+### Weak input pull-ups
+All input pins can have a weak pull-up activated to drive them high if unconnected.
+This is similar to the [general customization instructions](https://github.com/Paciente8159/uCNC/wiki/ALL-MCU:-Customizing#weak-input-pull-ups)
+
+### External interrupt feature
+All pins all repeatedly read by a soft polling routine. But for special function pins an interrupt driven event to force a reading and respective action can be also activated. This causes the response to be immediate and not depend on the pin reading routine cycle.
+For WeMos D1 R32 the pin mapping can be checked [here](https://github.com/Paciente8159/uCNC/blob/master/docs/wemos-d1-r32.png).
+![Arduino WeMos D1 R32 pin mapping](https://github.com/Paciente8159/uCNC/blob/master/docs/wemos-d1-r32.png)
+
+This is similar to the [general customization instructions](https://github.com/Paciente8159/uCNC/wiki/ALL-MCU:-Customizing#interrupt-on-change-feature)
+
+## Configure communications
+By default ESP32 uses the UART0 port. It also makes available a telnet server to be able to connect via WiFi or BlueTooth. If not configured an ESP32 WiFi AP will be available. To access the WiFi setup connect to this network then open a browser and navigate to 192.168.4.1. Configure your home network parameters there. The device will then connect to your home WiFi and you will be able to communicate with it via telnet.
+
+## Configure pwm clock
+On the ESP32 the PWM is software generated. Besides defining the IO pins nothing else is needed. The RTC timer is used for this function.
+
+## Configure analog channel
+This is not implemented yet.
+
+## Configure step generator timer
+All step and dir pins are modified inside a timer ISR (µCNC's heartbeat). In the ESP32 Timer1 (of 4 available Timers) is used by default.
+RTC timer is assigned by default to Timer0. RTC timer is also used to generate the PWM and SERVO output signals.
+
+## Configure servo pins
+This is not implemented yet.
