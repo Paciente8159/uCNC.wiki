@@ -31,6 +31,11 @@
 * [ESP8266: Customizing](https://github.com/Paciente8159/uCNC/wiki/ESP8266:-Customizing)
 * [ESP8266: Compiling](https://github.com/Paciente8159/uCNC/wiki/ESP8266:-Compiling)
 
+**µCNC for ESP32**
+
+* [ESP32: Customizing](https://github.com/Paciente8159/uCNC/wiki/ESP32:-Customizing)
+* [ESP32: Compiling](https://github.com/Paciente8159/uCNC/wiki/ESP32:-Compiling)
+
 **µCNC for NXP LPC176x**
 
 * [NXP LPC176x: Customizing](https://github.com/Paciente8159/uCNC/wiki/NXP-LPC176x:-Customizing)
