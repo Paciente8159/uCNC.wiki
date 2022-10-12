@@ -22,15 +22,25 @@ Without having to modify core code inside µCNC it is possible to listen to seve
 | --- | --- | --- |
 | gcode_parse | ENABLE_PARSER_MODULES | Fires when a gcode command was not captured/understood by the core parser is trying to parse the code |
 | gcode_exec | ENABLE_PARSER_MODULES | Fires when a gcode command that was not captured/understood by the core parser is intercepted by gcode_parse event an recognized as an extended gcode command |
+| gcode_exec_modifier | ENABLE_PARSER_MODULES | Fires prior to gcode execution phase and can be used to modify the parsed command or execute custom actions or issue motions before gcode execution |
+| grbl_cmd | ENABLE_PARSER_MODULES | Fires when a custom/unknown '$' grbl type command is received |
+| parse_token | ENABLE_PARSER_MODULES | Fires na custom/unknown token/char is received for further processing |
 | cnc_reset | ENABLE_MAIN_LOOP_MODULES | Fires when µCNC resets |
 | rtc_tick | ENABLE_MAIN_LOOP_MODULES | Fires every millisecond. This code runs inside the RTC interrupt. Do not run long routines here. This is for time critical (periodic) tasks. |
 | cnc_dotasks | ENABLE_MAIN_LOOP_MODULES | Fires on the main loop running. Any repeating task should be hooked here |
 | cnc_stop | ENABLE_MAIN_LOOP_MODULES | Fires when a halt/stop condition is triggered |
+| cnc_exec_cmd_error | ENABLE_MAIN_LOOP_MODULES | Fires when an invalid command is received |
 | settings_change | ENABLE_SETTINGS_MODULES | Fires when a $ setting is changed |
-| send_pins_states | ENABLE_PROTOCOL_MODULES | Fires when $P command is printing the pins states |
+| settings_load | ENABLE_SETTINGS_MODULES | Fires when settings are loaded from memory |
+| settings_save | ENABLE_SETTINGS_MODULES | Fires when settings are saved into memory |
+| settings_erase | ENABLE_SETTINGS_MODULES | Fires when settings are erased/reset |
+| protocol_send_cnc_settings | ENABLE_SETTINGS_MODULES | Fires when printing settings values |
+| protocol_send_cnc_info | ENABLE_SYSTEM_INFO | Fires when printing response to $I command |
+| send_pins_states | ENABLE_IO_MODULES | Fires when $P command is printing the pins states |
 | input_change | ENABLE_IO_MODULES | Fires when a generic input pin changes state |
-| probe_enable | ENABLE_MOTION_MODULES | Fires when the probe is enabled (used by bltouch module) |
-| probe_disable | ENABLE_MOTION_MODULES | Fires when the probe is disabled (used by bltouch module) |
+| probe_enable | ENABLE_MOTION_MODULES | Fires when the probe is enabled |
+| probe_disable | ENABLE_MOTION_MODULES | Fires when the probe is disabled |
+| mc_line_segment | ENABLE_MOTION_CONTROL_MODULES | Fires when a line segment is about to be sent from the motion control to the planner |
 
 Each of these events exposes a delegate and and event that have the following naming convention:
 
