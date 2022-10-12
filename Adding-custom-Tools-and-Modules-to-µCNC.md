@@ -56,6 +56,9 @@ The exceptions are:
 #### gcode_parse
 
 **Input args:**
+
+gcode_parse_args_t* - Pointer to a struct of type gcode_parse_args_t. The gcode_parse_args_t struct is defined like this:
+
 ```
 typedef struct gcode_parse_args_
 {
@@ -76,16 +79,6 @@ typedef struct gcode_parse_args_
 } gcode_parse_args_t;
 ```
 
-| type | Description |
-| --- | --- |
-| unsigned char | This is the GCode word being parsed (usually 'G' or 'M') |
-| uint8_t | This is the GCode word argument converted to uint8_t format (example 98) |
-| uint8_t | The parser current error code (STATUS_GCODE_EXTENDED_UNSUPPORTED) |
-| float  | This is the actual GCode word argument parsed as float. (example 98.1) |
-| parser_state_t * | The current parser state (struct) |
-| parser_words_t * | The current parser words argument values (struct) |
-| parser_cmd_explicit_t * | The current parser GCode command active words/groups |
-
 **Returns:**
 
 uint8_t - Returns the error. 3 outcomes are possible:
@@ -97,11 +90,19 @@ uint8_t - Returns the error. 3 outcomes are possible:
 
 **Input args:**
 
-| type | Description |
-| --- | --- |
-| parser_state_t * | The current parser state (struct) |
-| parser_words_t * | The current parser words argument values (struct) |
-| parser_cmd_explicit_t * | The current parser GCode command active words/groups |
+gcode_exec_args_t* - Pointer to a struct of type gcode_exec_args_t. The gcode_exec_args_t struct is defined like this:
+
+```
+typedef struct gcode_exec_args_
+{
+        // The current parser state (struct)
+	parser_state_t *new_state;
+        // The current parser words argument values (struct)
+	parser_words_t *words;
+        // The current parser GCode command active words/groups
+	parser_cmd_explicit_t *cmd;
+} gcode_exec_args_t;
+```
 
 **Returns:**
 
