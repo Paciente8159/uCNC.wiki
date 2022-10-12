@@ -115,9 +115,7 @@ uint8_t - Returns the error. 3 outcomes are possible:
 
 **Input args:**
 
-| type | Description |
-| --- | --- |
-| float * | The new origin that will be fixed as the machine new coordinates |
+float* - The float array or pointer with the new origin that will be fixed as the machine new coordinates
 
 **Returns:**
 
