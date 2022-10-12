@@ -59,13 +59,20 @@ The exceptions are:
 ```
 typedef struct gcode_parse_args_
 {
-	unsigned char word; // This is the GCode word being parsed (usually 'G' or 'M')
-	uint8_t code; // This is the GCode word argument converted to uint8_t format (example 98)
-	uint8_t error; // The parser current error code (STATUS_GCODE_EXTENDED_UNSUPPORTED)
-	float value; // This is the actual GCode word argument parsed as float. Useful if code has mantissa or is bigger then 255 (example 98.1)
-	parser_state_t *new_state; // The current parser state (struct)
-	parser_words_t *words; // The current parser words argument values (struct)
-	parser_cmd_explicit_t *cmd; // The current parser GCode command active words/groups
+	// This is the GCode word being parsed (usually 'G' or 'M')
+	unsigned char word;
+	// This is the GCode word argument converted to uint8_t format (example 98)
+	uint8_t code;
+	// The parser current error code (STATUS_GCODE_EXTENDED_UNSUPPORTED)
+	uint8_t error;
+	// This is the actual GCode word argument parsed as float. Useful if code has mantissa or is bigger then 255 (example 98.1)
+	float value;
+	// The current parser state (struct)
+	parser_state_t *new_state;
+	// The current parser words argument values (struct)
+	parser_words_t *words;
+	// The current parser GCode command active words/groups
+	parser_cmd_explicit_t *cmd;
 } gcode_parse_args_t;
 ```
 
