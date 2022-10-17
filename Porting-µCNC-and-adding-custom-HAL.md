@@ -339,7 +339,21 @@ Before creating a custom HAL for a custom board/microcontroller the microcontrol
    All functions defined by the ```muc.h``` must be implemented. These are: 
 
    ```
-#define MCU_CALLBACK extern
+#ifndef MCU_CALLBACK
+#define MCU_CALLBACK
+#endif
+
+#ifndef MCU_TX_CALLBACK
+#define MCU_TX_CALLBACK MCU_CALLBACK
+#endif
+
+#ifndef MCU_RX_CALLBACK
+#define MCU_RX_CALLBACK MCU_CALLBACK
+#endif
+
+#ifndef MCU_IO_CALLBACK
+#define MCU_IO_CALLBACK MCU_CALLBACK
+#endif
 
 	// the extern is not necessary
 	// this explicit declaration just serves to reeinforce the idea that these callbacks are implemented on other µCNC core code translation units
@@ -347,15 +361,31 @@ Before creating a custom HAL for a custom board/microcontroller the microcontrol
 
 	MCU_CALLBACK void mcu_step_cb(void);
 	MCU_CALLBACK void mcu_step_reset_cb(void);
-	MCU_CALLBACK void mcu_com_rx_cb(unsigned char c);
-	MCU_CALLBACK void mcu_com_tx_cb();
+	MCU_RX_CALLBACK void mcu_com_rx_cb(unsigned char c);
+	MCU_TX_CALLBACK void mcu_com_tx_cb();
 	MCU_CALLBACK void mcu_rtc_cb(uint32_t millis);
-	MCU_CALLBACK void mcu_controls_changed_cb(void);
-	MCU_CALLBACK void mcu_limits_changed_cb(void);
-	MCU_CALLBACK void mcu_probe_changed_cb(void);
-	MCU_CALLBACK void mcu_inputs_changed_cb(void);
+	MCU_IO_CALLBACK void mcu_controls_changed_cb(void);
+	MCU_IO_CALLBACK void mcu_limits_changed_cb(void);
+	MCU_IO_CALLBACK void mcu_probe_changed_cb(void);
+	MCU_IO_CALLBACK void mcu_inputs_changed_cb(void);
 
 /*IO functions*/
+
+/**
+ * config a pin in input mode
+ * can be defined either as a function or a macro call
+ * */
+#ifndef mcu_config_input
+	void mcu_config_input(uint8_t pin);
+#endif
+
+/**
+ * config a pin in output mode
+ * can be defined either as a function or a macro call
+ * */
+#ifndef mcu_config_output
+	void mcu_config_output(uint8_t pin);
+#endif
 
 /**
  * get the value of a digital input pin
@@ -398,6 +428,13 @@ Before creating a custom HAL for a custom board/microcontroller the microcontrol
 #endif
 
 	/**
+	 *
+	 * This is used has by the generic mcu functions has generic (overridable) IO initializer
+	 *
+	 * */
+	void mcu_io_init(void);
+
+	/**
 	 * initializes the mcu
 	 * this function needs to:
 	 *   - configure all IO pins (digital IO, PWM, Analog, etc...)
@@ -432,6 +469,14 @@ Before creating a custom HAL for a custom board/microcontroller the microcontrol
 #endif
 
 /**
+ * configs the pwm pin and output frequency
+ * can be defined either as a function or a macro call
+ * */
+#ifndef mcu_config_pwm
+	void mcu_config_pwm(uint8_t pin, uint16_t freq);
+#endif
+
+/**
  * sets the pwm value of a built-in pwm pin
  * can be defined either as a function or a macro call
  * */
@@ -451,7 +496,7 @@ Before creating a custom HAL for a custom board/microcontroller the microcontrol
  * sets the pwm for a servo (50Hz with tON between 1~2ms)
  * can be defined either as a function or a macro call
  * */
-#define SERVO0_UCNC_INTERNAL_PIN 36
+#define SERVO0_UCNC_INTERNAL_PIN 40
 #ifndef mcu_set_servo
 	void mcu_set_servo(uint8_t servo, uint8_t value);
 #endif
@@ -546,12 +591,163 @@ Before creating a custom HAL for a custom board/microcontroller the microcontrol
 	 * */
 	uint32_t mcu_millis();
 
-	/**
-	 * provides a delay in us (micro seconds)
-	 * the maximum allowed delay is 255 us
+        /**
+	 * one instruction cycle delay
 	 * */
+#ifndef mcu_nop
+#define mcu_nop() asm volatile("nop\n\t")
+#endif
+
+        /**
+	 * this allows to create and tune a cycle loop delay for each MCU
+	 * this can be done either by using a generic c function that is tuned by 3 parameters MCU_CLOCKS_PER_CYCLE, MCU_CYCLES_PER_LOOP and MCU_CYCLES_PER_LOOP_OVERHEAD
+	 * or can be completely customized for each MCU
+	 * for example AVR uses this generic implementation, STM32 uses a custom implementation
+	 * */
+ 
+#ifndef mcu_delay_cycles
+// set per MCU
+#ifndef MCU_CLOCKS_PER_CYCLE
+#error "MCU_CLOCKS_PER_CYCLE not defined for this MCU"
+#endif
+#ifndef MCU_CYCLES_PER_LOOP_OVERHEAD
+#error "MCU_CYCLES_PER_LOOP_OVERHEAD not defined for this MCU"
+#endif
+#ifndef MCU_CYCLES_PER_LOOP
+#error "MCU_CYCLES_PER_LOOP not defined for this MCU"
+#endif
+#ifndef MCU_CYCLES_PER_LOOP_OVERHEAD
+#error "MCU_CYCLES_PER_LOOP_OVERHEAD not defined for this MCU"
+#endif
+
+#define mcu_delay_cycles(X)                                                                                                                     \
+	{                                                                                                                                           \
+		if (X > (MCU_CYCLES_PER_LOOP + MCU_CYCLES_PER_LOOP_OVERHEAD))                                                                           \
+		{                                                                                                                                       \
+			mcu_delay_loop((uint16_t)((X - MCU_CYCLES_PER_LOOP_OVERHEAD) / MCU_CYCLES_PER_LOOP));                                               \
+			if (((X - MCU_CYCLES_PER_LOOP_OVERHEAD) - (((X - MCU_CYCLES_PER_LOOP_OVERHEAD) / MCU_CYCLES_PER_LOOP) * MCU_CYCLES_PER_LOOP)) > 0)  \
+			{                                                                                                                                   \
+				mcu_nop();                                                                                                                      \
+			}                                                                                                                                   \
+			if (((X - MCU_CYCLES_PER_LOOP_OVERHEAD) - (((X - MCU_CYCLES_PER_LOOP_OVERHEAD) / MCU_CYCLES_PER_LOOP) * MCU_CYCLES_PER_LOOP)) > 1)  \
+			{                                                                                                                                   \
+				mcu_nop();                                                                                                                      \
+			}                                                                                                                                   \
+			if (((X - MCU_CYCLES_PER_LOOP_OVERHEAD) - (((X - MCU_CYCLES_PER_LOOP_OVERHEAD) / MCU_CYCLES_PER_LOOP) * MCU_CYCLES_PER_LOOP)) > 2)  \
+			{                                                                                                                                   \
+				mcu_nop();                                                                                                                      \
+			}                                                                                                                                   \
+			if (((X - MCU_CYCLES_PER_LOOP_OVERHEAD) - (((X - MCU_CYCLES_PER_LOOP_OVERHEAD) / MCU_CYCLES_PER_LOOP) * MCU_CYCLES_PER_LOOP)) > 3)  \
+			{                                                                                                                                   \
+				mcu_nop();                                                                                                                      \
+			}                                                                                                                                   \
+			if (((X - MCU_CYCLES_PER_LOOP_OVERHEAD) - (((X - MCU_CYCLES_PER_LOOP_OVERHEAD) / MCU_CYCLES_PER_LOOP) * MCU_CYCLES_PER_LOOP)) > 4)  \
+			{                                                                                                                                   \
+				mcu_nop();                                                                                                                      \
+			}                                                                                                                                   \
+			if (((X - MCU_CYCLES_PER_LOOP_OVERHEAD) - (((X - MCU_CYCLES_PER_LOOP_OVERHEAD) / MCU_CYCLES_PER_LOOP) * MCU_CYCLES_PER_LOOP)) > 5)  \
+			{                                                                                                                                   \
+				mcu_nop();                                                                                                                      \
+			}                                                                                                                                   \
+			if (((X - MCU_CYCLES_PER_LOOP_OVERHEAD) - (((X - MCU_CYCLES_PER_LOOP_OVERHEAD) / MCU_CYCLES_PER_LOOP) * MCU_CYCLES_PER_LOOP)) > 6)  \
+			{                                                                                                                                   \
+				mcu_nop();                                                                                                                      \
+			}                                                                                                                                   \
+			if (((X - MCU_CYCLES_PER_LOOP_OVERHEAD) - (((X - MCU_CYCLES_PER_LOOP_OVERHEAD) / MCU_CYCLES_PER_LOOP) * MCU_CYCLES_PER_LOOP)) > 7)  \
+			{                                                                                                                                   \
+				mcu_nop();                                                                                                                      \
+			}                                                                                                                                   \
+			if (((X - MCU_CYCLES_PER_LOOP_OVERHEAD) - (((X - MCU_CYCLES_PER_LOOP_OVERHEAD) / MCU_CYCLES_PER_LOOP) * MCU_CYCLES_PER_LOOP)) > 8)  \
+			{                                                                                                                                   \
+				mcu_nop();                                                                                                                      \
+			}                                                                                                                                   \
+			if (((X - MCU_CYCLES_PER_LOOP_OVERHEAD) - (((X - MCU_CYCLES_PER_LOOP_OVERHEAD) / MCU_CYCLES_PER_LOOP) * MCU_CYCLES_PER_LOOP)) > 9)  \
+			{                                                                                                                                   \
+				mcu_nop();                                                                                                                      \
+			}                                                                                                                                   \
+			if (((X - MCU_CYCLES_PER_LOOP_OVERHEAD) - (((X - MCU_CYCLES_PER_LOOP_OVERHEAD) / MCU_CYCLES_PER_LOOP) * MCU_CYCLES_PER_LOOP)) > 10) \
+			{                                                                                                                                   \
+				mcu_nop();                                                                                                                      \
+			}                                                                                                                                   \
+		}                                                                                                                                       \
+		else                                                                                                                                    \
+		{                                                                                                                                       \
+			if ((X - ((X / MCU_CYCLES_PER_LOOP) * MCU_CYCLES_PER_LOOP)) > 0)                                                                    \
+			{                                                                                                                                   \
+				mcu_nop();                                                                                                                      \
+			}                                                                                                                                   \
+			if ((X - ((X / MCU_CYCLES_PER_LOOP) * MCU_CYCLES_PER_LOOP)) > 1)                                                                    \
+			{                                                                                                                                   \
+				mcu_nop();                                                                                                                      \
+			}                                                                                                                                   \
+			if ((X - ((X / MCU_CYCLES_PER_LOOP) * MCU_CYCLES_PER_LOOP)) > 2)                                                                    \
+			{                                                                                                                                   \
+				mcu_nop();                                                                                                                      \
+			}                                                                                                                                   \
+			if ((X - ((X / MCU_CYCLES_PER_LOOP) * MCU_CYCLES_PER_LOOP)) > 3)                                                                    \
+			{                                                                                                                                   \
+				mcu_nop();                                                                                                                      \
+			}                                                                                                                                   \
+			if ((X - ((X / MCU_CYCLES_PER_LOOP) * MCU_CYCLES_PER_LOOP)) > 4)                                                                    \
+			{                                                                                                                                   \
+				mcu_nop();                                                                                                                      \
+			}                                                                                                                                   \
+			if ((X - ((X / MCU_CYCLES_PER_LOOP) * MCU_CYCLES_PER_LOOP)) > 5)                                                                    \
+			{                                                                                                                                   \
+				mcu_nop();                                                                                                                      \
+			}                                                                                                                                   \
+			if ((X - ((X / MCU_CYCLES_PER_LOOP) * MCU_CYCLES_PER_LOOP)) > 6)                                                                    \
+			{                                                                                                                                   \
+				mcu_nop();                                                                                                                      \
+			}                                                                                                                                   \
+			if ((X - ((X / MCU_CYCLES_PER_LOOP) * MCU_CYCLES_PER_LOOP)) > 7)                                                                    \
+			{                                                                                                                                   \
+				mcu_nop();                                                                                                                      \
+			}                                                                                                                                   \
+			if ((X - ((X / MCU_CYCLES_PER_LOOP) * MCU_CYCLES_PER_LOOP)) > 8)                                                                    \
+			{                                                                                                                                   \
+				mcu_nop();                                                                                                                      \
+			}                                                                                                                                   \
+			if ((X - ((X / MCU_CYCLES_PER_LOOP) * MCU_CYCLES_PER_LOOP)) > 9)                                                                    \
+			{                                                                                                                                   \
+				mcu_nop();                                                                                                                      \
+			}                                                                                                                                   \
+			if ((X - ((X / MCU_CYCLES_PER_LOOP) * MCU_CYCLES_PER_LOOP)) > 10)                                                                   \
+			{                                                                                                                                   \
+				mcu_nop();                                                                                                                      \
+			}                                                                                                                                   \
+		}                                                                                                                                       \
+	}
+#endif
+
+#ifndef mcu_delay_100ns
+#define mcu_delay_100ns() mcu_delay_cycles((F_CPU / MCU_CLOCKS_PER_CYCLE / 10000000UL))
+#endif
+
+/**
+ * provides a delay in us (micro seconds)
+ * the maximum allowed delay depends on then MCU
+ * */
 #ifndef mcu_delay_us
-	void mcu_delay_us(uint8_t delay);
+#define mcu_delay_us(X) mcu_delay_cycles(F_CPU / MCU_CLOCKS_PER_CYCLE / 1000000UL * X)
+#endif
+
+#ifdef MCU_HAS_ONESHOT_TIMER
+	typedef void (*mcu_timeout_delgate)(void);
+	extern MCU_CALLBACK mcu_timeout_delgate mcu_timeout_cb;
+/**
+ * configures a single shot timeout in us
+ * */
+#ifndef mcu_config_timeout
+	void mcu_config_timeout(mcu_timeout_delgate fp, uint32_t timeout);
+#endif
+
+/**
+ * starts the timeout. Once hit the the respective callback is called
+ * */
+#ifndef mcu_start_timeout
+	void mcu_start_timeout();
+#endif
 #endif
 
 	/**
@@ -578,6 +774,26 @@ Before creating a custom HAL for a custom board/microcontroller the microcontrol
 	 * flushes all recorded registers into the eeprom.
 	 * */
 	void mcu_eeprom_flush(void);
+
+#ifdef MCU_HAS_SPI
+#ifndef mcu_spi_xmit
+	uint8_t mcu_spi_xmit(uint8_t data);
+#endif
+
+#ifndef mcu_spi_config
+	void mcu_spi_config(uint8_t mode, uint32_t frequency);
+#endif
+#endif
+
+#ifdef MCU_HAS_I2C
+#ifndef mcu_i2c_write
+	uint8_t mcu_i2c_write(uint8_t data, bool send_start, bool send_stop);
+#endif
+
+#ifndef mcu_i2c_read
+	uint8_t mcu_i2c_read(bool with_ack, bool send_stop);
+#endif
+#endif
    ```
 
   Internally the implementation of the MCU must:
