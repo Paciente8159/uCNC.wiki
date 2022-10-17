@@ -156,3 +156,11 @@ Depending on the MCU a default timer is assigned if not specified. For example o
 // On STM32F1x cores this will default to Timer 3. Other MCU may use other timers as a default timer.
 //#define SERVO_TIMER 3
 ```
+
+## Oneshot timer and Laser PPI
+If the board supports this feature is possible to configure a timer to be used as a oneshot/run once timer.
+This timer is required to support Laser PPI and/or may be necessary by external modules added to µCNC.
+
+```
+//#define ONESHOT_TIMER 3
+```
