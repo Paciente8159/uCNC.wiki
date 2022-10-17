@@ -600,8 +600,8 @@ Before creating a custom HAL for a custom board/microcontroller the microcontrol
 
         /**
 	 * this allows to create and tune a cycle loop delay for each MCU
-	 * this can be done either by using a generic c function that is tuned by 3 parameters MCU_CLOCKS_PER_CYCLE, MCU_CYCLES_PER_LOOP and MCU_CYCLES_PER_LOOP_OVERHEAD
-	 * or can be completely customized for each MCU
+	 * this can be done either by using a generic c loop function that is tuned by 3 parameters MCU_CLOCKS_PER_CYCLE, MCU_CYCLES_PER_LOOP and MCU_CYCLES_PER_LOOP_OVERHEAD
+	 * or can be completely customized for each MCU by defining mcu_delay_cycles to perform the delay
 	 * for example AVR uses this generic implementation, STM32 uses a custom implementation
 	 * */
  
@@ -619,105 +619,6 @@ Before creating a custom HAL for a custom board/microcontroller the microcontrol
 #ifndef MCU_CYCLES_PER_LOOP_OVERHEAD
 #error "MCU_CYCLES_PER_LOOP_OVERHEAD not defined for this MCU"
 #endif
-
-#define mcu_delay_cycles(X)                                                                                                                     \
-	{                                                                                                                                           \
-		if (X > (MCU_CYCLES_PER_LOOP + MCU_CYCLES_PER_LOOP_OVERHEAD))                                                                           \
-		{                                                                                                                                       \
-			mcu_delay_loop((uint16_t)((X - MCU_CYCLES_PER_LOOP_OVERHEAD) / MCU_CYCLES_PER_LOOP));                                               \
-			if (((X - MCU_CYCLES_PER_LOOP_OVERHEAD) - (((X - MCU_CYCLES_PER_LOOP_OVERHEAD) / MCU_CYCLES_PER_LOOP) * MCU_CYCLES_PER_LOOP)) > 0)  \
-			{                                                                                                                                   \
-				mcu_nop();                                                                                                                      \
-			}                                                                                                                                   \
-			if (((X - MCU_CYCLES_PER_LOOP_OVERHEAD) - (((X - MCU_CYCLES_PER_LOOP_OVERHEAD) / MCU_CYCLES_PER_LOOP) * MCU_CYCLES_PER_LOOP)) > 1)  \
-			{                                                                                                                                   \
-				mcu_nop();                                                                                                                      \
-			}                                                                                                                                   \
-			if (((X - MCU_CYCLES_PER_LOOP_OVERHEAD) - (((X - MCU_CYCLES_PER_LOOP_OVERHEAD) / MCU_CYCLES_PER_LOOP) * MCU_CYCLES_PER_LOOP)) > 2)  \
-			{                                                                                                                                   \
-				mcu_nop();                                                                                                                      \
-			}                                                                                                                                   \
-			if (((X - MCU_CYCLES_PER_LOOP_OVERHEAD) - (((X - MCU_CYCLES_PER_LOOP_OVERHEAD) / MCU_CYCLES_PER_LOOP) * MCU_CYCLES_PER_LOOP)) > 3)  \
-			{                                                                                                                                   \
-				mcu_nop();                                                                                                                      \
-			}                                                                                                                                   \
-			if (((X - MCU_CYCLES_PER_LOOP_OVERHEAD) - (((X - MCU_CYCLES_PER_LOOP_OVERHEAD) / MCU_CYCLES_PER_LOOP) * MCU_CYCLES_PER_LOOP)) > 4)  \
-			{                                                                                                                                   \
-				mcu_nop();                                                                                                                      \
-			}                                                                                                                                   \
-			if (((X - MCU_CYCLES_PER_LOOP_OVERHEAD) - (((X - MCU_CYCLES_PER_LOOP_OVERHEAD) / MCU_CYCLES_PER_LOOP) * MCU_CYCLES_PER_LOOP)) > 5)  \
-			{                                                                                                                                   \
-				mcu_nop();                                                                                                                      \
-			}                                                                                                                                   \
-			if (((X - MCU_CYCLES_PER_LOOP_OVERHEAD) - (((X - MCU_CYCLES_PER_LOOP_OVERHEAD) / MCU_CYCLES_PER_LOOP) * MCU_CYCLES_PER_LOOP)) > 6)  \
-			{                                                                                                                                   \
-				mcu_nop();                                                                                                                      \
-			}                                                                                                                                   \
-			if (((X - MCU_CYCLES_PER_LOOP_OVERHEAD) - (((X - MCU_CYCLES_PER_LOOP_OVERHEAD) / MCU_CYCLES_PER_LOOP) * MCU_CYCLES_PER_LOOP)) > 7)  \
-			{                                                                                                                                   \
-				mcu_nop();                                                                                                                      \
-			}                                                                                                                                   \
-			if (((X - MCU_CYCLES_PER_LOOP_OVERHEAD) - (((X - MCU_CYCLES_PER_LOOP_OVERHEAD) / MCU_CYCLES_PER_LOOP) * MCU_CYCLES_PER_LOOP)) > 8)  \
-			{                                                                                                                                   \
-				mcu_nop();                                                                                                                      \
-			}                                                                                                                                   \
-			if (((X - MCU_CYCLES_PER_LOOP_OVERHEAD) - (((X - MCU_CYCLES_PER_LOOP_OVERHEAD) / MCU_CYCLES_PER_LOOP) * MCU_CYCLES_PER_LOOP)) > 9)  \
-			{                                                                                                                                   \
-				mcu_nop();                                                                                                                      \
-			}                                                                                                                                   \
-			if (((X - MCU_CYCLES_PER_LOOP_OVERHEAD) - (((X - MCU_CYCLES_PER_LOOP_OVERHEAD) / MCU_CYCLES_PER_LOOP) * MCU_CYCLES_PER_LOOP)) > 10) \
-			{                                                                                                                                   \
-				mcu_nop();                                                                                                                      \
-			}                                                                                                                                   \
-		}                                                                                                                                       \
-		else                                                                                                                                    \
-		{                                                                                                                                       \
-			if ((X - ((X / MCU_CYCLES_PER_LOOP) * MCU_CYCLES_PER_LOOP)) > 0)                                                                    \
-			{                                                                                                                                   \
-				mcu_nop();                                                                                                                      \
-			}                                                                                                                                   \
-			if ((X - ((X / MCU_CYCLES_PER_LOOP) * MCU_CYCLES_PER_LOOP)) > 1)                                                                    \
-			{                                                                                                                                   \
-				mcu_nop();                                                                                                                      \
-			}                                                                                                                                   \
-			if ((X - ((X / MCU_CYCLES_PER_LOOP) * MCU_CYCLES_PER_LOOP)) > 2)                                                                    \
-			{                                                                                                                                   \
-				mcu_nop();                                                                                                                      \
-			}                                                                                                                                   \
-			if ((X - ((X / MCU_CYCLES_PER_LOOP) * MCU_CYCLES_PER_LOOP)) > 3)                                                                    \
-			{                                                                                                                                   \
-				mcu_nop();                                                                                                                      \
-			}                                                                                                                                   \
-			if ((X - ((X / MCU_CYCLES_PER_LOOP) * MCU_CYCLES_PER_LOOP)) > 4)                                                                    \
-			{                                                                                                                                   \
-				mcu_nop();                                                                                                                      \
-			}                                                                                                                                   \
-			if ((X - ((X / MCU_CYCLES_PER_LOOP) * MCU_CYCLES_PER_LOOP)) > 5)                                                                    \
-			{                                                                                                                                   \
-				mcu_nop();                                                                                                                      \
-			}                                                                                                                                   \
-			if ((X - ((X / MCU_CYCLES_PER_LOOP) * MCU_CYCLES_PER_LOOP)) > 6)                                                                    \
-			{                                                                                                                                   \
-				mcu_nop();                                                                                                                      \
-			}                                                                                                                                   \
-			if ((X - ((X / MCU_CYCLES_PER_LOOP) * MCU_CYCLES_PER_LOOP)) > 7)                                                                    \
-			{                                                                                                                                   \
-				mcu_nop();                                                                                                                      \
-			}                                                                                                                                   \
-			if ((X - ((X / MCU_CYCLES_PER_LOOP) * MCU_CYCLES_PER_LOOP)) > 8)                                                                    \
-			{                                                                                                                                   \
-				mcu_nop();                                                                                                                      \
-			}                                                                                                                                   \
-			if ((X - ((X / MCU_CYCLES_PER_LOOP) * MCU_CYCLES_PER_LOOP)) > 9)                                                                    \
-			{                                                                                                                                   \
-				mcu_nop();                                                                                                                      \
-			}                                                                                                                                   \
-			if ((X - ((X / MCU_CYCLES_PER_LOOP) * MCU_CYCLES_PER_LOOP)) > 10)                                                                   \
-			{                                                                                                                                   \
-				mcu_nop();                                                                                                                      \
-			}                                                                                                                                   \
-		}                                                                                                                                       \
-	}
 #endif
 
 #ifndef mcu_delay_100ns
