@@ -214,6 +214,9 @@ These pins also obey a numbering system to make them transversal between boards 
 | 204 | DIO204 | SPI_CLK |
 | 205 | DIO205 | SPI_SDI |
 | 206 | DIO206 | SPI_SDO |
+| 207 | DIO207 | SPI_CS |
+| 208 | DIO208 | I2C_SCL |
+| 209 | DIO209 | I2C_SDA |
 
 ### Creating the HAL for a custom MCU 
 Before creating a custom HAL for a custom board/microcontroller the microcontroller must have the following hardware features available: 
