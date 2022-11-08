@@ -445,7 +445,7 @@ shoulder joint->   o----------|
         wrist joint-> o-------|
                           |
                           V
-                 $107 - base radius
+                 $107 - effector radius
 ```
 
 #### $107 - Delta effector radius
