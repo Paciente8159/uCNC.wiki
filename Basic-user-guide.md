@@ -427,21 +427,27 @@ _This setting is applicable for rotary delta kinematics only_
 
 When using the kinematics for rotary delta machines this value should be set to match the distance from the machine center of the bicep/motor (shoulder joint) (in mm). This assumes all motors and biceps are the same length and at the same distance from the center.
 
-                      base
+```
+               $106 - base radius
+                       |
+                       V
 shoulder joint->   o----------|
                   /           |
-        bicep->  /            |
+ $108 - bicep->  /            |
                 /             |
                o              |
                 \             | <- center
                  \            |
                   \           |
-         forearm-> \          |
+  $109 - forearm-> \          |
                     \         |
                      \        |
         wrist joint-> o-------|
-                       effector
- 
+                          |
+                          V
+                 $107 - base radius
+```
+
 #### $107 - Delta effector radius
 
 _This setting is applicable for rotary delta kinematics only_
