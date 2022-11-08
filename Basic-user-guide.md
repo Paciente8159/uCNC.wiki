@@ -134,8 +134,8 @@ For the full list of settings by µCNC read [Grbl configuration wiki page](https
 | $80=1         | [Default tool at startup](#80-to-96----tool-settings)       |
 | $81 to $96         | [Tool length offset](#80-to-96----tool-settings)       |
 | $100 to $105 | [steps/mm](#100-to-105--xyzabc-stepsmm)                         |                      |
-| $106        | [Delta kinematic arm length](#106----delta-kinematic-arm-length)             |
-| $107        | [Delta kinematic radial difference between the arm's tower joints and the effector joints](#107----delta-kinematic-radial-difference-between-the-arms-tower-joints-and-the-effector-joints)             |
+| $106        | [Linear delta kinematic arm length](#106----delta-kinematic-arm-length)             |
+| $107        | [Linear delta kinematic radial difference between the arm's tower joints and the effector joints](#107----delta-kinematic-radial-difference-between-the-arms-tower-joints-and-the-effector-joints)             |
 | $110 to $115 | [Max rate, mm/min](#110-to-115--xyzabc-max-rate-mmmin)          |
 | $120 to $125  | [Acceleration, mm/sec^2](#120-to-125--xyzabc-acceleration-mmsec2)   |
 | $130 to $135 | [Max travel, mm](#130-to-135--xyzabc-max-travel-mm)                 |                 |
@@ -389,13 +389,15 @@ The steps/mm can then be calculated like this: ```steps_per_mm = (steps_per_revo
 
 Compute this value for every axis and write these settings to Grbl.
 
-#### $106 -  Delta kinematic arm length
+#### $106 - Linear delta kinematic arm length
 
-When using the kinematics for linear Delta machines this value should be set to the length of the delta arms (in mm) (assuming all arms have the same length)
+_This setting is applicable for linear delta kinematics only_
 
-#### $107 -  Delta kinematic radial difference between the arm's tower joints and the effector joints
+When using the kinematics for linear delta machines this value should be set to the length of the delta arms (in mm) (assuming all arms have the same length)
 
-When using the kinematics for linear Delta machines this value should be set to the radial difference between the arm's tower joints and the effector joints (in mm).
+#### $107 - Linear delta kinematic radial difference between the arm's tower joints and the effector joints
+
+When using the kinematics for linear delta machines this value should be set to the radial difference between the arm's tower joints and the effector joints (in mm).
 
 This is equivalent to measure the distance of the projected horizontal points of the joints of one when all towers are at the same height.
 
@@ -414,6 +416,47 @@ o <--tower joint
 |---------|
    $107
 ```
+
+#### $106 - Delta base radius
+
+_This setting is applicable for rotary delta kinematics only_
+
+When using the kinematics for rotary delta machines this value should be set to match the distance from the machine center of the bicep/motor (shoulder joint) (in mm). This assumes all motors and biceps are the same length and at the same distance from the center.
+
+                      base
+shoulder joint->   o----------|
+                  /           |
+        bicep->  /            |
+                /             |
+               o              |
+                \             | <- center
+                 \            |
+                  \           |
+         forearm-> \          |
+                    \         |
+                     \        |
+        wrist joint-> o-------|
+                       effector
+ 
+#### $107 - Delta effector radius
+
+_This setting is applicable for rotary delta kinematics only_
+
+When using the kinematics for rotary delta machines this value should be set to match the distance from the effector center and the forearm end (wrist joint) (in mm).
+
+#### $108 - Delta bicep length
+
+_This setting is applicable for rotary delta kinematics only_
+
+When using the kinematics for rotary delta machines this value should be set to match length of the bicep arm (in mm).
+This assumes all biceps are the same length.
+
+#### $109 - Delta forearm length
+
+_This setting is applicable for rotary delta kinematics only_
+
+When using the kinematics for rotary delta machines this value should be set to match length of the forearm arm (in mm).
+This assumes all forearms are the same length.
 
 #### $110 to $115 – [X,Y,Z,A,B,C] Max rate, mm/min
 
