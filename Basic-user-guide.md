@@ -134,8 +134,12 @@ For the full list of settings by µCNC read [Grbl configuration wiki page](https
 | $80=1         | [Default tool at startup](#80-to-96----tool-settings)       |
 | $81 to $96         | [Tool length offset](#80-to-96----tool-settings)       |
 | $100 to $105 | [steps/mm](#100-to-105--xyzabc-stepsmm)                         |                      |
-| $106        | [Linear delta kinematic arm length](#106----delta-kinematic-arm-length)             |
-| $107        | [Linear delta kinematic radial difference between the arm's tower joints and the effector joints](#107----delta-kinematic-radial-difference-between-the-arms-tower-joints-and-the-effector-joints)             |
+| $106        | [Linear delta kinematic arm length](#106---linear-delta-kinematic-arm-length)             |
+| $107        | [Linear delta kinematic radial difference between the arm's tower joints and the effector joints](#107---linear-delta-kinematic-radial-difference-between-the-arms-tower-joints-and-the-effector-joints)             |
+| $106        | [Delta base radius](#106---delta-base-radius)             |
+| $107        | [Delta effector radius](#107---delta-effector-radius)             |
+| $108        | [Delta bicep length](#108---delta-bicep-length)             |
+| $109        | [Delta forearm length](#109---delta-forearm-length)             |
 | $110 to $115 | [Max rate, mm/min](#110-to-115--xyzabc-max-rate-mmmin)          |
 | $120 to $125  | [Acceleration, mm/sec^2](#120-to-125--xyzabc-acceleration-mmsec2)   |
 | $130 to $135 | [Max travel, mm](#130-to-135--xyzabc-max-travel-mm)                 |                 |
