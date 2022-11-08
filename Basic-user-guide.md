@@ -126,20 +126,21 @@ For the full list of settings by µCNC read [Grbl configuration wiki page](https
 | $25=500.000  | [Homing seek, mm/min](#25---homing-seek-mmmin)                      |
 | $26=250      | [Homing debounce, milliseconds](#26---homing-debounce-milliseconds) |
 | $27=1.000    | [Homing pull-off, mm](#27---homing-pull-off-mm)                     |
+| $28    | [Delta homing biceps angle, degrees](#27---delta-homing-biceps-angle-degrees)                     |
 | $30=1000.    | [Max spindle speed, RPM](#30---max-spindle-speed-rpm)               |
 | $31=0.       | [Min spindle speed, RPM](#31---min-spindle-speed-rpm)               |
 | $32=0        | [Laser mode, boolean](#32---laser-mode-boolean)                     |
 | $37 to $39         | [Axis skew compensation](#37-to-39----axis-skew-compensation)     |
 | $40 to $70         | [PID controllers parameters](#40-to-70----pid-controllers-parameters)       |
 | $80=1         | [Default tool at startup](#80-to-96----tool-settings)       |
-| $81 to $96         | [Tool length offset](#80-to-96----tool-settings)       |
+| $81 to $96         | [Tool length offset, mm](#80-to-96----tool-settings)       |
 | $100 to $105 | [steps/mm](#100-to-105--xyzabc-stepsmm)                         |                      |
-| $106        | [Linear delta kinematic arm length](#106---linear-delta-kinematic-arm-length)             |
-| $107        | [Linear delta kinematic radial difference between the arm's tower joints and the effector joints](#107---linear-delta-kinematic-radial-difference-between-the-arms-tower-joints-and-the-effector-joints)             |
-| $106        | [Delta base radius](#106---delta-base-radius)             |
-| $107        | [Delta effector radius](#107---delta-effector-radius)             |
-| $108        | [Delta bicep length](#108---delta-bicep-length)             |
-| $109        | [Delta forearm length](#109---delta-forearm-length)             |
+| $106        | [Linear delta kinematic arm length, mm](#106---linear-delta-kinematic-arm-length-mm)             |
+| $107        | [Linear delta kinematic radial difference between the arm's tower joints and the effector joints, mm](#107---linear-delta-kinematic-radial-difference-between-the-arms-tower-joints-and-the-effector-joints-mm)             |
+| $106        | [Delta base radius, mm](#106---delta-base-radius-mm)             |
+| $107        | [Delta effector radius, mm](#107---delta-effector-radius-mm)             |
+| $108        | [Delta bicep length, mm](#108---delta-bicep-length-mm)             |
+| $109        | [Delta forearm length, mm](#109---delta-forearm-length-mm)             |
 | $110 to $115 | [Max rate, mm/min](#110-to-115--xyzabc-max-rate-mmmin)          |
 | $120 to $125  | [Acceleration, mm/sec^2](#120-to-125--xyzabc-acceleration-mmsec2)   |
 | $130 to $135 | [Max travel, mm](#130-to-135--xyzabc-max-travel-mm)                 |                 |
@@ -314,6 +315,12 @@ Whenever a switch triggers, some of them can have electrical/mechanical noise th
 
 To play nice with the hard limits feature, where homing can share the same limit switches, the homing cycle will move off all of the limit switches by this pull-off travel after it completes. In other words, it helps to prevent accidental triggering of the hard limit after a homing cycle. Make sure this value is large enough to clear the limit switch. If not, Grbl will throw an alarm error for failing to clear it.
 
+#### $28 - Delta homing biceps angle, degrees 
+
+_This setting is applicable for rotary delta kinematics only_
+
+When using the kinematics for rotary delta machines this value should be set to match the angle the arms will form with the base after hitting the limit switches used for homing the robot (in degrees).
+
 #### $30 - Max spindle speed, RPM
 
 This sets the spindle speed for the maximum 5V PWM pin output. For example, if you want to set 10000rpm at 5V, program `$30=10000`. For 255rpm at 5V, program `$30=255`. If a program tries to set a higher spindle RPM greater than the `$30` max spindle speed, Grbl will just output the max 5V, since it can't go any faster. By default, Grbl linearly relates the max-min RPMs to 5V-0.02V PWM pin output in 255 equally spaced increments. When the PWM pin reads 0V, this indicates spindle disabled. Note that there are additional configuration options are available in config.h to tweak how this operates.
@@ -393,13 +400,13 @@ The steps/mm can then be calculated like this: ```steps_per_mm = (steps_per_revo
 
 Compute this value for every axis and write these settings to Grbl.
 
-#### $106 - Linear delta kinematic arm length
+#### $106 - Linear delta kinematic arm length, mm
 
 _This setting is applicable for linear delta kinematics only_
 
 When using the kinematics for linear delta machines this value should be set to the length of the delta arms (in mm) (assuming all arms have the same length)
 
-#### $107 - Linear delta kinematic radial difference between the arm's tower joints and the effector joints
+#### $107 - Linear delta kinematic radial difference between the arm's tower joints and the effector joints, mm
 
 When using the kinematics for linear delta machines this value should be set to the radial difference between the arm's tower joints and the effector joints (in mm).
 
@@ -421,7 +428,7 @@ o <--tower joint
    $107
 ```
 
-#### $106 - Delta base radius
+#### $106 - Delta base radius, mm
 
 _This setting is applicable for rotary delta kinematics only_
 
@@ -448,20 +455,20 @@ shoulder joint->   o----------|
                  $107 - effector radius
 ```
 
-#### $107 - Delta effector radius
+#### $107 - Delta effector radius, mm
 
 _This setting is applicable for rotary delta kinematics only_
 
 When using the kinematics for rotary delta machines this value should be set to match the distance from the effector center and the forearm end (wrist joint) (in mm).
 
-#### $108 - Delta bicep length
+#### $108 - Delta bicep length, mm
 
 _This setting is applicable for rotary delta kinematics only_
 
 When using the kinematics for rotary delta machines this value should be set to match length of the bicep arm (in mm).
 This assumes all biceps are the same length.
 
-#### $109 - Delta forearm length
+#### $109 - Delta forearm length, mm
 
 _This setting is applicable for rotary delta kinematics only_
 
