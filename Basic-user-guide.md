@@ -130,10 +130,10 @@ For the full list of settings by µCNC read [Grbl configuration wiki page](https
 | $30=1000.    | [Max spindle speed, RPM](#30---max-spindle-speed-rpm)               |
 | $31=0.       | [Min spindle speed, RPM](#31---min-spindle-speed-rpm)               |
 | $32=0        | [Laser mode, boolean](#32---laser-mode-boolean)                     |
-| $37 to $39         | [Axis skew compensation](#37-to-39----axis-skew-compensation)     |
-| $40 to $70         | [PID controllers parameters](#40-to-70----pid-controllers-parameters)       |
-| $80=1         | [Default tool at startup](#80-to-96----tool-settings)       |
-| $81 to $96         | [Tool length offset, mm](#80-to-96----tool-settings)       |
+| $37 to $39         | [Axis skew compensation](#37-to-39---axis-skew-compensation)     |
+| $40 to $70         | [PID controllers parameters](#40-to-70---pid-controllers-parameters)       |
+| $80=1         | [Default tool at startup](#80-to-96---tool-settings)       |
+| $81 to $96         | [Tool length offset, mm](#80-to-96---tool-settings)       |
 | $100 to $105 | [steps/mm](#100-to-105--xyzabc-stepsmm)                         |                      |
 | $106        | [Linear delta kinematic arm length, mm](#106---linear-delta-kinematic-arm-length-mm)             |
 | $107        | [Linear delta kinematic radial difference between the arm's tower joints and the effector joints, mm](#107---linear-delta-kinematic-radial-difference-between-the-arms-tower-joints-and-the-effector-joints-mm)             |
@@ -335,7 +335,7 @@ When enabled, Grbl will move continuously through consecutive `G1`, `G2`, or `G3
 
 When disabled, Grbl will operate as it always has, stopping motion with every `S` spindle speed command. This is the default operation of a milling machine to allow a pause to let the spindle change speeds.
 
-#### $37 to $39 -  Axis skew compensation
+#### $37 to $39 - Axis skew compensation
 
 When axis skew compensation is enabled these value allow to compensate skew deformations for XY, XZ and YZ planes on cartesian machines
 
@@ -370,7 +370,7 @@ The factors are calculated like in Marlin
  */
 ```
 
-#### $40 to $70 -  PID controllers parameters
+#### $40 to $70 - PID controllers parameters
 
 These parameter set the PID Kp, Ki and Kd values for each defined PID controller module. The settings index-4 aligned for each PID parameter group.
 
@@ -382,7 +382,7 @@ PID2 Kp, Ki and Kd are stored in settings $48, $49 and $50 respectively.
 PID7 Kp, Ki and Kd are stored in settings $68, $69 and $70 respectively.
 ```
 
-#### $80 to $96 -  Tool settings
+#### $80 to $96 - Tool settings
 
 `$80` sets the default tool loaded at startup.
 
