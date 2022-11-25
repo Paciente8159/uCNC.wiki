@@ -44,7 +44,16 @@ By default ESP32 uses the UART0 port. It also makes available a telnet server to
 On the ESP32 the PWM is software generated. Besides defining the IO pins nothing else is needed. The RTC timer is used for this function.
 
 ## Configure analog channel
-This is not implemented yet.
+Although not used anywhere inside µCNC reading analog pins is possible. Beside configuring the pin like an input pin, two more definitions are needed to configure the ESP32 analog reading. These are setting the ADC and the channel for the conversion. For example on ESP32 ADC2-0 (Analog channel 0 of ADC 2) is on GPIO4. To configure it as µCNC's ANALOG0 input add the following code to the boardmap file:
+```
+#define ANALOG0_BIT 4
+#define ANALOG0_ADC 2 // select ADC
+#define ANALOG0_CHANNEL 0 //ADC channel 0
+```
+To make a read just do
+```
+uint8_t value = mcu_get_analog(ANALOG0);
+```
 
 ## Configure step generator timer
 All step and dir pins are modified inside a timer ISR (µCNC's heartbeat). In the ESP32 Timer1 (of 4 available Timers) is used by default.
