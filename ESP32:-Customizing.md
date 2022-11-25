@@ -9,6 +9,7 @@ _**Jump to section**_
    * [Configure analog channel](#Configure-analog-channel)
    * [Configure step generator timer](#Configure-step-generator-timer)
    * [Configure servo pins](#Configure-servo-pins)
+   * [Configure WiFi and Bluetooth](#Configure-WiFi-and-Bluetooth)
 
 # Customizing boardmap
 
@@ -47,7 +48,19 @@ This is not implemented yet.
 
 ## Configure step generator timer
 All step and dir pins are modified inside a timer ISR (µCNC's heartbeat). In the ESP32 Timer1 (of 4 available Timers) is used by default.
-RTC timer is assigned by default to Timer0. RTC timer is also used to generate the PWM and SERVO output signals.
+RTC is guaranteed by a FreeRTOS task and there is no need to configure it.
 
 ## Configure servo pins
-This is not implemented yet.
+This is similar to the [general customization instructions](https://github.com/Paciente8159/uCNC/wiki/ALL-MCU:-Customizing#configure-servo-pins)
+
+## Configure WiFi and Bluetooth
+WiFi interface exposes the following system commands that can be used to configure and control WiFi:
+
+`$wifion - this enables WiFi. When this command is issued all changes made to the WiFi settings are stored.`
+`$wifioff - this disables WiFi. When this command is issued all changes made to the WiFi settings are stored.`
+`$wifireset - this resets all WiFi settings.`
+`$wifisave - this saves all WiFi settings. Settings will only be in effect after disabling and enabling the WiFi.`
+`$wifiscan - scans all available WiFi AP's.`
+`$wifissid - gets the current defined AP SSID.`
+`$wifissid <ssid> - sets the current defined AP SSID.`
+`$wifipass <pass> - sets the current WiFi password.`
