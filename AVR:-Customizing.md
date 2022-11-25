@@ -69,7 +69,6 @@ Although not used anywhere inside µCNC reading analog pins is possible. Beside 
 #define ANALOG0_BIT 4
 #define ANALOG0_PORT C
 #define ANALOG0_CHANNEL 4 //AVR channel 4
-#define ANALOG0_PRESC 0 //set a value from 0 (prescaller 1) to 7 (prescaller (2^7=128)
 ```
 To make a read just do
 ```
