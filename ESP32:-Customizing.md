@@ -54,13 +54,26 @@ RTC is guaranteed by a FreeRTOS task and there is no need to configure it.
 This is similar to the [general customization instructions](https://github.com/Paciente8159/uCNC/wiki/ALL-MCU:-Customizing#configure-servo-pins)
 
 ## Configure WiFi and Bluetooth
+
+Both WiFi and Bluetooth share the same transition hardware. Enabling them both might lead to unexpected behavior and poor performance.
+Both WiFi and Bluetooth also save their last state. On power on their previous state (enabled or disabled) will automatically be reinstated.
+
 WiFi interface exposes the following system commands that can be used to configure and control WiFi:
 
-`$wifion - this enables WiFi. When this command is issued all changes made to the WiFi settings are stored.`
-`$wifioff - this disables WiFi. When this command is issued all changes made to the WiFi settings are stored.`
-`$wifireset - this resets all WiFi settings.`
-`$wifisave - this saves all WiFi settings. Settings will only be in effect after disabling and enabling the WiFi.`
-`$wifiscan - scans all available WiFi AP's.`
-`$wifissid - gets the current defined AP SSID.`
-`$wifissid <ssid> - sets the current defined AP SSID.`
-`$wifipass <pass> - sets the current WiFi password.`
+```
+$wifion - this enables WiFi. When this command is issued all changes made to the WiFi settings are stored.
+$wifioff - this disables WiFi. When this command is issued all changes made to the WiFi settings are stored.
+$wifireset - this resets all WiFi settings.
+$wifisave - this saves all WiFi settings. Settings will only be in effect after disabling and enabling the WiFi.
+$wifiscan - scans all available WiFi AP's.
+$wifissid - gets the current defined AP SSID.
+$wifissid <ssid> - sets the current defined AP SSID.
+$wifipass <pass> - sets the current WiFi password.
+```
+
+Bluetooth interface exposes the following system commands that can be used to control BLE module:
+
+```
+$bthon - this enables WiFi. When this command is issued all changes made to the WiFi settings are stored.
+$bthoff - this disables WiFi. When this command is issued all changes made to the WiFi settings are stored.
+```
