@@ -63,7 +63,13 @@ Possible option codes are:
 | LP        | Enabled linear actuator planner      |
 | SK        | Enabled axis skew correction      |
 | SKXY        | Enabled axis skew correction only for xy plane      |
+| RAM        | Settings storage in non volatile memory is disabled. RAM only settings      |
+| IODBG        | Alarm IO debug is available. The status of the limits and controls will be printed after an Alarm condition      |
+| SP        | Force soft polling is enabled. Special inputs will not be triggered via ISR but via software polling in the main loop      |
+| HMAP        | Height map G39 is enabled      |
 | DSSn_nnn        | Dynamic step spread followed by the maximum level and cutoff frequency      |
+
+_Note - Some extension modules might modify the $I command output with added capabilities_
 
 * ```$SLP``` - Sleep command is not implemented on µCNC.
 * ```$SS $SL and $SR``` - Check [µCNC configurations](#µCNC-configurations) for more informations. These commands can be enabled via `ENABLE_SETTING_EXTRA_CMDS` in cnc_config.h.
@@ -571,6 +577,12 @@ This is the full list of error and alarm codes used in Grbl plus the ones report
 | **`48`** | Canned cycle command issued with active inverse feed rate mode. |
 | **`49`** | Canned cycle command issued with active radius compensation mode. |
 | **`50`** | Canned cycle command requires spindle to be turning clockwise. |
+| **`51`** | TMC driver command is incomplete or missing arguments. |
+| **`52`** | VFD driver communication failed. |
+| **`53`** | Settings stored in external storage OK. |
+| **`54`** | Laser PPI mode disabled. |
+| **`55`** | Tool failure. |
+| **`56`** | Invalid plane selected. |
 | **`255`** | A critical failure of some sort has happen. This can be any failure of a safety mechanism in the interlocking loop check. |
 
 #### Alarms
@@ -587,6 +599,8 @@ This is the full list of error and alarm codes used in Grbl plus the ones report
 | **`9`** | Homing fail. Could not find limit switch within search distance. Defined as `1.5 * max_travel` on search and `5 * pulloff` on locate phases. |
 | **`10`** | Homing position with dual drive axis (auto square) was not achieved. |
 | **`11`** | Homing can not start due to a prior active limit alarm. |
+| **`12`** | Tool was not able to reach the desired sync speed (requires encoder). |
+| **`13`** | Hard limit was hit without any motion. User should check what caused the fault. If everything is ok a $X command can unlock the machine |
 
 ### µCNC Push Messages
 #### Feedback Messages
