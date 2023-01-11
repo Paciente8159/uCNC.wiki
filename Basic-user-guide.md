@@ -103,6 +103,10 @@ This command can be disabled via `ENABLE_SETTING_EXTRA_CMDS` in cnc_config.h.
 Usage: M10 P[x] S[yyy] where x is the servo number and yyy pwm vale from 0 to 255.
 * ```M42``` - Is supported by µCNC. This command can change the state of any generic output, pwm or servo Pin. It's not defined by RS274.
 Usage: M42 P[xxx] S[yyy] where x is the pin internal µCNC number and yyy pwm vale from 0 to 255.
+* ```G39``` - Is supported by µCNC with Height map enabled. This command probes and creates a rectangular height map of a surface and deforms gcode to match a generated bilinear plane that fits the map. It's not defined by RS274.
+Usage: G39 X[starting point (optional)] Y[starting point (optional)] I[map X width] J[map Y width] Z[max probing depth] R[retraction height between probes] F[probing feed rate].
+* ```G39.1``` - Is supported by µCNC with Height map enabled. Disables the current Hmap.
+* ```G39.2``` - Is supported by µCNC with Height map enabled. Re-enables the previous Hmap.
 
 _**Note:** G92.x offsets are stored in non volatile memory in µCNC version 1.0.x. From version 1.1.x forward this will only be kept in RAM. Values will be mantained during a soft reset, but a hard reset will delete previous values._
 
