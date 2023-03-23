@@ -161,10 +161,11 @@ These changes are:
 
 Future versions are in plan for:
 
-- Add more MCU HAL (ESP32 and RP2040 may be implemented in a near future)
+- Add more MCU HAL (RP2040 coming soon with version 1.6)
 - Add support for graphical LCD
 - Add more GCode features and hardware modules
 - Add additional kinematics
+- New core to take full advantage of multicore or multi MCU
 
 ### Building µCNC
 For building µCNC go ahead to the [makefiles](https://github.com/Paciente8159/uCNC/blob/master/makefiles) folder of the target MCU and follow the instructions specific to your device.
