@@ -11,6 +11,8 @@ _**Jump to section**_
    * [Configure servo pins](#Configure-servo-pins)
 
 # Customizing boardmap
+µCNC for SAMD21 can be customized either using the [Web Config Tool](https://paciente8159.github.io/uCNC-config-builder/) or by manually modifing the source code files.
+For the latest method most configurations and pin assigning should be done in the corresponding boardmap file inside the uCNC/src/hal/boards/samd21/ directory and then the respective board file.
 
 ## Configure IO pin
 This is similar to the [general customization instructions](https://github.com/Paciente8159/uCNC/wiki/ALL-MCU:-Customizing#configure-io-pin)
