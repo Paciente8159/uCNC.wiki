@@ -14,6 +14,7 @@ _**Jump to section**_
       * [Modify cnc_hal_config.h](#modify-cnc_hal_configh-1)
 
 # HAL Configurations
+Most µCNC HAL configurations can be customized via the [Web Config Tool](https://paciente8159.github.io/uCNC-config-builder/) and it's the easiest way to go. Most (not all features) can be customized via this tool. If you can't find it in the web UI please refer to the source code files to perform the needed changes (mainly cnc_config.h and cnc_hal_config.h).
 
 ## Dual drive axis (self-squaring)
 
