@@ -9,6 +9,7 @@ _**Jump to section**_
    * [Configure analog channel](#Configure-analog-channel)
    * [Configure step generator timer](#Configure-step-generator-timer)
    * [Configure servo pins](#Configure-servo-pins)
+   * [Configure WiFi](#Configure-WiFi)
 
 # Customizing boardmap
 µCNC for RP2040 can be customized either using the [Web Config Tool](https://paciente8159.github.io/uCNC-config-builder/) or by manually modifing the source code files.
@@ -57,3 +58,20 @@ All RP2040 timers are internally set in the mcumap. No need to configure.
 
 ## Configure servo pins
 This is similar to the step generator timer
+
+## Configure WiFi
+
+WiFi saves the last state. On power on the previous state (enabled or disabled) will automatically be reinstated.
+
+WiFi interface exposes the following system commands that can be used to configure and control WiFi:
+
+```
+$wifion - this enables WiFi. When this command is issued all changes made to the WiFi settings are stored.
+$wifioff - this disables WiFi. When this command is issued all changes made to the WiFi settings are stored.
+$wifireset - this resets all WiFi settings.
+$wifisave - this saves all WiFi settings. Settings will only be in effect after disabling and enabling the WiFi.
+$wifiscan - scans all available WiFi AP's.
+$wifissid - gets the current defined AP SSID.
+$wifissid <ssid> - sets the current defined AP SSID.
+$wifipass <pass> - sets the current WiFi password.
+```
