@@ -12,6 +12,7 @@ _µCNC for STM32F1x/STM32F4x can be built this way_
 **WARNING:** _Arduino IDE will produce a larger output file. The makefile method has better compilation optimizations that produce a smaller binary file._
 
 1. Get [Arduino IDE](https://www.arduino.cc/en/software) and install it.
+1. If you are using µCNC v1.6 or newer you also have to add the tinyUSB library for µCNC. Download the latest zipped version form [here](https://github.com/Paciente8159/uCNC-tinyusb) and on Arduino IDE add the library by going to `Sketch>Include Library>Add .ZIP library`.
 2. If you don't have install STM32duino with Arduino board manager has explained [here](https://github.com/stm32duino/wiki/wiki/Getting-Started)
 3. Go to uCNC folder and open uCNC.ino sketch.
 4. Edit ```cnc_config.h file``` and ```cnc_hal_config.h file``` to fit your needs and board.
