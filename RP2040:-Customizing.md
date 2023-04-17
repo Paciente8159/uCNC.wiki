@@ -39,7 +39,7 @@ This is similar to the [general customization instructions](https://github.com/P
 PWM clock is internally set in the mcumap file and there is no need to configure it. The only thing needed is to choose the PWM pin output.
 
 ```
-/Setup PWM 
+//Setup PWM 
 #define PWM0_BIT 8	//assigns PWM0 pin 
 ```
 
@@ -55,10 +55,10 @@ uint8_t value = mcu_get_analog(ANALOG0);
 ```
 
 ## Configure step generator timer
-All RP2040 timers are internally set in the mcumap. No need to configure.
+All step and dir pins are modified inside a timer ISR (µCNC's heartbeat). In the RP2040 Timer 1 (of 4 available Timers) is used by default. RTC, SERVO and ONESHOT shares the same timer (uses Timer 2).
 
 ## Configure servo pins
-This is similar to the step generator timer
+Servo timing control is shared with RTC. There is no need to configure this timer.
 
 ## Configure WiFi
 
