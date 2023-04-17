@@ -12,7 +12,7 @@ _**Jump to section**_
 
 # Customizing boardmap
 µCNC for RP2040 can be customized either using the [Web Config Tool](https://paciente8159.github.io/uCNC-config-builder/) or by manually modifing the source code files.
-For the latest method most configurations are performed on cnc_config.h and cnc_hal_config.h files in the root of the project. Pin assigning should be done in the corresponding boardmap file inside the uCNC/src/hal/boards/rp2040/ directory and then the respective board file.
+For the latest method most configurations and pin assigning should be done in the corresponding boardmap file inside the uCNC/src/hal/boards/rp2040/ directory and then the respective board file.
 
 ## Configure IO pin
 This is similar to the [general customization instructions](https://github.com/Paciente8159/uCNC/wiki/ALL-MCU:-Customizing#configure-io-pin)
