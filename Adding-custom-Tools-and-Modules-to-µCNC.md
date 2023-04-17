@@ -12,7 +12,7 @@ __NOTE__: _Version 1.4.6 implemented changes to module initialization. Also addi
 
 µCNC has implemented a module system that allows the user to perform custom actions that get executed in an event/delegate fashion style similar to what is done with C#. Multiple callbacks functions can be attached to the same event.
 These modules can be quite useful and perform several things like adding custom custom gcodes to perform actions, or modifying IO states if a given condition is verified.
-µCNC already has a few useful modules like PID controller, Encoder module, TMC drivers support and custom G/M code support.
+µCNC already has a few useful modules like PID controller, Encoder module, TMC drivers support and custom G/M code support. These modules are already integrated in the [Web Config Tool](https://paciente8159.github.io/uCNC-config-builder/) and can be added via this tool.
 
 ## µCNC existing events/delegates
 
