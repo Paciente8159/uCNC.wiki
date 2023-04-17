@@ -16,6 +16,7 @@ _**Jump to section**_
 For the latest method most configurations and pin assigning should be done in the corresponding boardmap file inside the uCNC/src/hal/boards/rp2040/ directory and then the respective board file.
 
 ## Configure IO pin
+An HAL pin need to be mapped to a physical IO pin. The way this is done is by defining the IO BIT. There is no need do define IO PORT on this MCU. This must be performed for **every** used pin. RP2040 PORT is ignored.
 This is similar to the [general customization instructions](https://github.com/Paciente8159/uCNC/wiki/ALL-MCU:-Customizing#configure-io-pin)
 
 ## Input pin options
