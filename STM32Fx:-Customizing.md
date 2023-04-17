@@ -11,6 +11,9 @@ _**Jump to section**_
    * [Configure servo pins](#Configure-servo-pins)
 
 # Customizing boardmap
+µCNC for STM32F1x/STM32F4x can be customized either using the [Web Config Tool](https://paciente8159.github.io/uCNC-config-builder/) or by manually modifing the source code files.
+For the latest method most configurations and pin assigning should be done in the corresponding boardmap file inside the uCNC/src/hal/boards/stm32/ directory and then the respective board file.
+
 µCNC for STM32F1x/STM32F4x is like for AVR but takes an extra step if you are using a board with a different STM32F1x/STM32F4xflavor other then the STM32F10x03C8 used in the Blue Pill board. It's necessary to create the boiler-plate project to fit your particular MCU. The Blue Pill source code is a good example on how to implement this. It's mostly written in plain C and it's mainly bare-metal (no vendor HAL or middleware).
 The only stack used is the tinyUSB library for the USB VCP port that works on a wide range of MCU's.
 The pinout configuration follows (almost all of) the STM32 Grbl pinout.
