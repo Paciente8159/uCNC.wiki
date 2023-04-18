@@ -73,6 +73,7 @@ $wifireset - this resets all WiFi settings.
 $wifisave - this saves all WiFi settings. Settings will only be in effect after disabling and enabling the WiFi.
 $wifiscan - scans all available WiFi AP's.
 $wifissid - gets the current defined AP SSID.
-$wifissid <ssid> - sets the current defined AP SSID.
-$wifipass <pass> - sets the current WiFi password.
+$wifissid=<ssid> - (text) sets the current defined AP SSID.
+$wifipass=<pass> - (text) sets the current WiFi password.
+$wifimode=<mode_number> - (number) sets the WiFi mode.  1-STA+AP, 2-STA, 3-AP
 ```
