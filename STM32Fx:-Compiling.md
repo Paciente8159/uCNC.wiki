@@ -8,7 +8,7 @@ For example some Bluepill variants have 64Kb, but they share the same library fi
 
 The 64k firmware version will work on the 128k MCU but not the other way around.
 
-But also keep in mind that if you add modules that produces a binary that extends to a region were the emulated EEPROM will reach you will overwrite the firmware and have all kinds of issues.
+Also keep in mind that if you add extra modules, and the final binary extends to a region were the emulated EEPROM overlaps, you will overwrite the firmware and have all kinds of issues.
 
 I strongly advise to use the `ENABLE_EXTRA_SYSTEM_CMDS` option to control EEPROM write/erase calls.
 
