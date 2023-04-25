@@ -4,7 +4,7 @@ _µCNC for STM32F1x/STM32F4x can be built this way_
 On version 1.6.1 and newer, MCU variants compatibility was improved.
 But in some cases, there is and important setting that you might need to add, to make it work on your board, and that is the size of the Flash memory.
 
-For example some Bluepill variants have 64Kb, but they share the same library file of the 128K version. By default compilation is done with the flash size specified in these libraries. And that might actually not be the case of your board.
+For example some Bluepill variants have 64Kb, but they share the same library file of the 128Kb version. By default compilation is done with the flash size specified in these libraries. And that might actually not be the case of your board.
 
 The 64k firmware version will work on the 128k MCU but not the other way around.
 
@@ -17,7 +17,7 @@ Flash size can be defined by simply adding the definition in ```cnc_config.h fil
 On ```cnc_config.h file``` simply add a line with the `FLASH_SIZE` size in bytes
 
 ```
-// for example for 64k in hexadecimal
+// for example for 64kb in hexadecimal
 #define FLASH_SIZE 0x10000
 ```
 
