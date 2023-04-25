@@ -3,7 +3,9 @@ _µCNC for STM32F1x/STM32F4x can be built this way_
 ## IMPORTANT NOTE
 On version 1.6.1 and newer, MCU variants compatibility was improved.
 Never the less there is and important setting that you might need to add, to make it work on your board, and that is the size of the Flash memory.
+
 For example some Bluepill variants have 64Kb, but they share the same library file of the 128K version. By default compilation is done with the flash size specified in these libraries. And that might actually not be the case of your board.
+
 The 64k firmware version will work on the 128k MCU but not the other way around.
 But also keep in mind that if you add modules that produces a binary that extends to a region were the emulated EEPROM will reach you will overwrite the firmware and have all kinds of issues.
 
