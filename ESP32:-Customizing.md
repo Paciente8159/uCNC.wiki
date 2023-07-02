@@ -81,6 +81,7 @@ $wifissid - gets the current defined AP SSID.
 $wifissid=<ssid> - (text) sets the current defined AP SSID.
 $wifipass=<pass> - (text) sets the current WiFi password.
 $wifimode=<mode_number> - (number) sets the WiFi mode.  1-STA+AP, 2-STA, 3-AP
+$wifiip - gets the board IP address
 ```
 
 Bluetooth interface exposes the following system commands that can be used to control BLE module:
