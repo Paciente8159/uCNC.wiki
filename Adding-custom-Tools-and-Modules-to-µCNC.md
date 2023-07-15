@@ -237,7 +237,7 @@ void dummy_tool_set_speed(uint8_t value, bool invert)
 int16_t dummy_tool_range_speed(int16_t value)
 {
     // in this function you do all your calculations to convert from GCode S speed to tool IO control speed (to PWM value or other for example)
-return 0;
+    return value;
 }
 
 uint8_t dummy_tool_get_speed(void)
