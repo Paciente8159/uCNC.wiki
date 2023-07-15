@@ -234,6 +234,12 @@ void dummy_tool_set_speed(uint8_t value, bool invert)
     //do whatever. value is the absolute speed of the tool from 0 to 255. invert indicates the direction
 }
 
+int16_t dummy_tool_range_speed(int16_t value)
+{
+    // in this function you do all your calculations to convert from GCode S speed to tool IO control speed (to PWM value or other for example)
+return 0;
+}
+
 uint8_t dummy_tool_get_speed(void)
 {
    // this tool will always report speed 0 as an example
@@ -246,6 +252,7 @@ const tool_t __rom__ dummy_tool = {
     .startup_code = &dummy_tool_startup_code, //sets the function pointer
     .shutdown_code = &dummy_tool_shutdown_code, //sets the function pointer
     .set_speed = &dummy_tool_set_speed, //sets the function pointer
+    .range_speed = &dummy_tool_range_speed, //sets the function pointer
     .set_coolant = NULL, //If you don't need to do nothing in a function you don't need to declare it. Just set the pointer to NULL.
 //PID functions are executed by the PID0 of PID module
 //PID module must be enabled to run PID for a tool
