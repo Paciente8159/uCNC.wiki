@@ -1,11 +1,11 @@
 _**Jump to section**_
 * [Using µCNC](#Using-µCNC)
-   * [µCNC wiring](#µCNC-wiring)
-   * [µCNC commands](#µCNC-commands)
-   * [µCNC configurations](#µCNC-configurations)
-   * [µCNC interface](#µCNC-interface)
-   * [µCNC jogging](#µCNC-jogging)
-   * [µCNC laser mode](#µCNC-laser-mode)
+   * [µCNC wiring](#µcnc-wiring)
+   * [µCNC commands](#µcnc-commands)
+   * [µCNC configurations](#µcnc-configurations)
+   * [µCNC interface](#µcnc-interface)
+   * [µCNC jogging](#µcnc-jogging)
+   * [µCNC laser mode](#µcnc-laser-mode)
 
 # Using µCNC
 Since µCNC was designed over Grbl protocol most of the details regarding interfacing, connecting, commands, jogging and other can be refereed to the [Grbl Wiki page](https://github.com/gnea/grbl/wiki). 
