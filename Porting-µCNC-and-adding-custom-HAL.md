@@ -220,8 +220,8 @@ These pins also obey a numbering system to make them transversal between boards 
 
 ### Creating the HAL for a custom MCU 
 Before creating a custom HAL for a custom board/microcontroller the microcontroller must have the following hardware features available: 
-   * At least 2 interrupt able timers
-   * A communication port with some sort of interrupt on data receive hardware (optional: a complete software implementation is possible but at very slow transmission rates)
+   * At least 2 hardware timers (it might be possible with only a single timer but with limitations)
+   * At least a communication hardware port
    * A non volatile memory if you need to store the configuration parameter (optional: is possible to work without this feature)
    * PWM hardware IO (optional: is possible to work without this feature)
    * Input pins with interrupt on change (the interrupt on change is optional: is possible to work without this feature by using only soft pooling but some features may not be available)
