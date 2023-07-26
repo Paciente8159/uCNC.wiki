@@ -592,11 +592,65 @@ Before creating a custom HAL for a custom board/microcontroller the microcontrol
 #endif
    ```
 
+Also internally **AT LEAST** these macros need to be defined
+
+```
+// defines the maximum and minimum step rates
+#ifndef F_STEP_MAX
+#define F_STEP_MAX 100000
+#endif
+// defines special mcu to access flash strings and arrays
+// the following definition will work on all MCU
+// custom adjustments can be tailored for each MCU architecture (check for example AVR)
+#define __rom__
+#define __romstr__
+#define __romarr__ const char
+#define rom_strptr *
+#define rom_strcpy strcpy
+#define rom_strncpy strncpy
+#define rom_memcpy memcpy
+#define rom_read_byte *
+```
+
+And add some definitions to generate internal software delays like this
+```
+// needed by software delays
+#ifndef MCU_CLOCKS_PER_CYCLE
+#define MCU_CLOCKS_PER_CYCLE 1
+#endif
+#ifndef MCU_CYCLES_PER_LOOP
+#define MCU_CYCLES_PER_LOOP 4
+#endif
+#ifndef MCU_CYCLES_PER_LOOP_OVERHEAD
+#define MCU_CYCLES_PER_LOOP_OVERHEAD 11
+#endif
+
+/* OR IN ALTERNATIVE YOU CAN DEFINE A CUSTOM CYCLE DELAY FUNCTION LIKE FOR EXAMPLE USED IN ARM */
+
+// needed by software delays
+#ifndef MCU_CLOCKS_PER_CYCLE
+#define MCU_CLOCKS_PER_CYCLE 1
+#endif
+#define mcu_delay_cycles(X)     \
+	{                           \
+		DWT->CYCCNT = 0;        \
+		uint32_t t = X;         \
+		while (t > DWT->CYCCNT) \
+			;                   \
+	}
+```
+
+
   Internally the implementation of the MCU must:
+
     - use a interrupt timer to call mcu_step_cb() and mcu_step_reset_cb() alternately (evenly spaced). Both these ISR run once every step at a maximum rate (set by Grbl's setting `$0`)
+
     - use a 1ms interrupt timer or RTC to generate the running time and call mcu_rtc_cb(). mcu_dotasks() **MUST NOT BE CALLED HERE**
+
     - if a hardware USART/UART is used for communications, a RX interrupt that calls mcu_com_rx_cb(unsigned char c) with the received char
+
     - if a hardware USART/UART and async TX is used, an interrupt on TX empty that calls mcu_com_tx_cb()
+
     - if interruptible inputs are used they appropriately call mcu_limits_changed_cb(), mcu_controls_changed_cb(), mcu_probe_changed_cb() and mcu_inputs_changed_cb()
 
    **2. Map all µCNC internal pin names to I/O pins**
