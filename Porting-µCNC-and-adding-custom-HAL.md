@@ -257,7 +257,6 @@ Before creating a custom HAL for a custom board/microcontroller the microcontrol
 	MCU_CALLBACK void mcu_step_cb(void);
 	MCU_CALLBACK void mcu_step_reset_cb(void);
 	MCU_RX_CALLBACK void mcu_com_rx_cb(unsigned char c);
-	MCU_TX_CALLBACK void mcu_com_tx_cb();
 	MCU_CALLBACK void mcu_rtc_cb(uint32_t millis);
 	MCU_IO_CALLBACK void mcu_controls_changed_cb(void);
 	MCU_IO_CALLBACK void mcu_limits_changed_cb(void);
