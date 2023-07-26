@@ -3,7 +3,7 @@ _**Jump to section**_
 * [The microcontroller HAL](#The-microcontroller-HAL)
    * [Pin naming conventions ](#pin-naming-conventions )
    * [Creating the HAL for a custom MCU](#creating-the-hal-for-a-custom-mcu)
-* [The kinematics HAL](#The-kinematics-HAL)
+* [The kinematics HAL](#the-kinematics-HAL)
    * [Creating the HAL for a custom kinematics](#creating-the-hal-for-a-custom-kinematics)
 * [The new HAL config file](#The-new-hal-config-file)
 * [The new Tool HAL](#the-new-tool-hal)
