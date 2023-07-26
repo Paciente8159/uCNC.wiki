@@ -1,12 +1,12 @@
 _**Jump to section**_
 * [µCNC HAL](#µCNC-HAL)
 * [The microcontroller HAL](#The-microcontroller-HAL)
-   * [Pin naming conventions ](#Pin-naming-conventions )
-   * [Creating the HAL for a custom MCU](#Creating-the-HAL-for-a-custom-MCU)
+   * [Pin naming conventions ](#pin-naming-conventions )
+   * [Creating the HAL for a custom MCU](#creating-the-hal-for-a-custom-mcu)
 * [The kinematics HAL](#The-kinematics-HAL)
-   * [Creating the HAL for a custom kinematics](#Creating-the-HAL-for-a-custom-kinematics)
-* [The new HAL config file](#The-new-HAL-config-file)
-* [The new Tool HAL](#The-new-Tool-HAL)
+   * [Creating the HAL for a custom kinematics](#creating-the-hal-for-a-custom-kinematics)
+* [The new HAL config file](#The-new-hal-config-file)
+* [The new Tool HAL](#the-new-tool-hal)
 
 # µCNC HAL (Hardware Abstraction Layer)
 µCNC has several HAL dimensions. The first is the microcontroller HAL. It provides the abstraction layer needed to use all the core functionalities in any microcontroller/PC board. The second one is the kinematics HAL that translates how the machine converts linear actuators/steps in to cartesian space coordinates and the mechanical motions of the machines. Version 1.3.0 came with a tool HAL were you can add and configure multiple tools used in your CNC.
