@@ -643,13 +643,11 @@ And add some definitions to generate internal software delays like this
 
   Internally the implementation of the MCU must:
 
-    - use a interrupt timer to call mcu_step_cb() and mcu_step_reset_cb() alternately (evenly spaced). Both these ISR run once every step at a maximum rate (set by Grbl's setting `$0`)
+    - use a interrupt timer to call `mcu_step_cb()` and `mcu_step_reset_cb()` alternately (evenly spaced). Both these ISR run once every step at a maximum rate (set by Grbl's setting `$0`)
 
-    - use a 1ms interrupt timer or RTC to generate the running time and call mcu_rtc_cb(). mcu_dotasks() **MUST NOT BE CALLED HERE**
+    - use a 1ms interrupt timer or RTC to generate the running time and call `mcu_rtc_cb(uint32_t millis)`. `mcu_dotasks()` **MUST NOT BE CALLED HERE**
 
-    - if a hardware USART/UART is used for communications, a RX interrupt that calls mcu_com_rx_cb(unsigned char c) with the received char
-
-    - if a hardware USART/UART and async TX is used, an interrupt on TX empty that calls mcu_com_tx_cb()
+    - if a hardware communications has events or ISR, the ISR must call `mcu_com_rx_cb(unsigned char c)` with the received char, or if handled internally by library or RTOS send every received char in the buffer through `mcu_com_rx_cb(unsigned char c)`.
 
     - if interruptible inputs are used they appropriately call mcu_limits_changed_cb(), mcu_controls_changed_cb(), mcu_probe_changed_cb() and mcu_inputs_changed_cb()
 
