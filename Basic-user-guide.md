@@ -347,9 +347,13 @@ When disabled, Grbl will operate as it always has, stopping motion with every `S
 
 #### $37 to $39 - Axis skew compensation
 
-When axis skew compensation is enabled these value allow to compensate skew deformations for XY, XZ and YZ planes on cartesian machines
+When axis skew compensation is enabled these value allow to compensate skew deformations for XY, XZ and YZ planes on (usually on cartesian type) machines.
 
-The factors are calculated like in Marlin
+The factors represent the deviation percentage of an axis relative to another. For example if you travel 100 units in the X axis, and your Y distance changes in 0.1 units, then you have a deviation of 0.1/100 = 0.001. This is your skew factor of Y relative to X.
+
+Skew compensation uses X axis as a base reference and applies motion compensations to other other axis to try and get better perpendicularity. This highly depends also on the machine axis resolution. Low resolution axis (low step/mm values) are more hard to fix since a single step makes a bigger distance change.
+
+The factors can also be calculated without any special tool like in Marlin, by making the machine draw a square and taking some measures.
 ```
 /**
  * Bed Skew Compensation
