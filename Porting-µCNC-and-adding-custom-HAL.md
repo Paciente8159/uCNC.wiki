@@ -8,6 +8,12 @@ _**Jump to section**_
 * [The new HAL config file](#The-new-hal-config-file)
 * [The new Tool HAL](#the-new-tool-hal)
 
+# UPDATED VERSION
+To make it easier to maintain the relevant information about some parts of the system are kept inside the source code, in several README files across the project.
+The latest version of this information is located [here](https://github.com/Paciente8159/uCNC/tree/master/uCNC/src/hal/mcus#readme).
+
+The information bellow might not be up to date:
+
 # µCNC HAL (Hardware Abstraction Layer)
 µCNC has several HAL dimensions. The first is the microcontroller HAL. It provides the abstraction layer needed to use all the core functionalities in any microcontroller/PC board. The second one is the kinematics HAL that translates how the machine converts linear actuators/steps in to cartesian space coordinates and the mechanical motions of the machines. Version 1.3.0 came with a tool HAL were you can add and configure multiple tools used in your CNC.
 Apart from these 3 HAL there are a couple of modules that allow to configure encoders, PID and custom link all systems together.
