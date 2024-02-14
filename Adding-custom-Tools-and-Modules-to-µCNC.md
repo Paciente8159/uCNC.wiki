@@ -197,9 +197,8 @@ typedef void (*tool_func)(void);
 	{
 		tool_func startup_code;			   /*runs any custom code after the tool is loaded*/
 		tool_func shutdown_code;		   /*runs any custom code before the tool is unloaded*/
-		tool_pid_upd_func pid_update;	   /*runs de PID update code needed to keep the tool at the desired speed/power*/
-		tool_pid_err_func pid_error;	   /*runs de PID update code needed to keep the tool at the desired speed/power*/
-		tool_range_speed_func range_speed; /*converts core speed to tool speed and vice versa depending on the conv parameter*/
+		tool_func pid_update;			   /*runs de PID update code needed to keep the tool at the desired speed/power*/
+		tool_range_speed_func range_speed; /*converts core speed to tool speed*/
 		tool_get_speed_func get_speed;	   /*gets the tool speed/power (converts from tool speed to core speed)*/
 		tool_set_speed_func set_speed;	   /*sets the speed/power of the tool*/
 		tool_coolant_func set_coolant;	   /*enables/disables the coolant*/
@@ -254,13 +253,7 @@ const tool_t __rom__ dummy_tool = {
     .set_speed = &dummy_tool_set_speed, //sets the function pointer
     .range_speed = &dummy_tool_range_speed, //sets the function pointer
     .set_coolant = NULL, //If you don't need to do nothing in a function you don't need to declare it. Just set the pointer to NULL.
-//PID functions are executed by the PID0 of PID module
-//PID module must be enabled to run PID for a tool
-#if PID_CONTROLLERS > 0
     .pid_update = NULL,
-    .pid_error = NULL,
-#endif
-
     .get_speed = &dummy_tool_get_speed}; //sets the function pointer
 
 ```
