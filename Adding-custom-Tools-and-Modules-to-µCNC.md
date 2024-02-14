@@ -188,7 +188,7 @@ The tool struct is like this:
 typedef void (*tool_func)(void);
 	typedef int16_t (*tool_pid_err_func)(void);
 	typedef void (*tool_pid_upd_func)(int16_t);
-	typedef int16_t (*tool_range_speed_func)(int16_t);
+	typedef int16_t (*tool_range_speed_func)(int16_t ,uint8_);
 	typedef uint16_t (*tool_get_speed_func)(void);
 	typedef void (*tool_set_speed_func)(int16_t);
 	typedef void (*tool_coolant_func)(uint8_t);
@@ -199,7 +199,7 @@ typedef void (*tool_func)(void);
 		tool_func shutdown_code;		   /*runs any custom code before the tool is unloaded*/
 		tool_pid_upd_func pid_update;	   /*runs de PID update code needed to keep the tool at the desired speed/power*/
 		tool_pid_err_func pid_error;	   /*runs de PID update code needed to keep the tool at the desired speed/power*/
-		tool_range_speed_func range_speed; /*converts core speed to tool speed*/
+		tool_range_speed_func range_speed; /*converts core speed to tool speed and vice versa depending on the conv parameter*/
 		tool_get_speed_func get_speed;	   /*gets the tool speed/power (converts from tool speed to core speed)*/
 		tool_set_speed_func set_speed;	   /*sets the speed/power of the tool*/
 		tool_coolant_func set_coolant;	   /*enables/disables the coolant*/
@@ -234,9 +234,9 @@ void dummy_tool_set_speed(uint8_t value, bool invert)
     //do whatever. value is the absolute speed of the tool from 0 to 255. invert indicates the direction
 }
 
-int16_t dummy_tool_range_speed(int16_t value)
+int16_t dummy_tool_range_speed(int16_t value, uint8_t conv)
 {
-    // in this function you do all your calculations to convert from GCode S speed to tool IO control speed (to PWM value or other for example)
+    // if conv is 0 convert from GCode S speed to tool IO control speed (to PWM value or other for example), if conv is not convert from IO control speed to GCode S speed
     return value;
 }
 
