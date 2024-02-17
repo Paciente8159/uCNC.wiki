@@ -124,8 +124,8 @@ For the full list of settings by µCNC read [Grbl configuration wiki page](https
 | $5=0         | [Limit pins invert, mask](#5----limit-pins-invert-mask)       |
 | $6=0         | [Probe pin invert, boolean](#6----probe-pin-invert-boolean)         |
 | $7=0        | [Control pins invert, mask](#7----control-pins-invert-mask)             |
-| $8=0        | [Encoders step pins invert, mask](#8----control-pins-invert-mask)             |
-| $9=0        | [Encoders dir pins invert, mask](#9----control-pins-invert-mask)             |
+| $8=0        | [Encoders step pins invert, mask](#8----encoders-clock-pins-invert-mask)             |
+| $9=0        | [Encoders dir pins invert, mask](#9----encoders-dir-pins-invert-mask)             |
 | $10=1        | [Status report, mask](#10---status-report-mask)                     |
 | $11=0.010    | [Junction deviation, mm](#11---junction-deviation-mm)               |
 | $12=0.002    | [Arc tolerance, mm](#12--arc-tolerance-mm)                          |
