@@ -624,6 +624,9 @@ This is the full list of error and alarm codes used in Grbl plus the ones report
 | **`54`** | Laser PPI mode disabled. |
 | **`55`** | Tool failure. |
 | **`56`** | Invalid plane selected. |
+| **`57`** | Hard limits are disabled. |
+| **`58`** | Status stream failed. |
+| **`59`** | Jog motion was canceled. |
 | **`255`** | A critical failure of some sort has happen. This can be any failure of a safety mechanism in the interlocking loop check. |
 
 #### Alarms
