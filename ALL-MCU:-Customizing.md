@@ -78,6 +78,28 @@ All steps for actuators 0 to STEPPER_COUNT will be calculated, but only STEPx pi
 #define PWM0_BIT 3
 ```
 
+
+### **NEW on version 1.10+**
+A new mapping translation helper feature is introduced in version 1.10. This will allow to define a pin in an easier way simply by providing the pin name like this:
+
+```
+//set pin D2 as STEP0 (output pin) 
+#define STEP0_PIN D2
+```
+
+Under the hood this is then expanded to the BIT and PORT definitions described earlier. 
+
+_Note3: There is and important note to take in consideration. If there is a previous definition of BIT and PORT those will take precedence and the PIN definition will be ignored. Here is an example._
+
+```
+// set pin D2 as STEP0 (output pin) 
+#define STEP0_PORT D
+#define STEP0_BIT 2
+// set pin D3 as STEP0 (output pin)
+// This will not override the previous definition. Instead this will be ignored 
+#define STEP0_PIN D3
+```
+
 ## Input pin options
 
 ### Weak input pull-ups
