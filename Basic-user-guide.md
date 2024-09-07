@@ -200,9 +200,20 @@ This invert mask setting works exactly like the step port invert mask and stores
 | 6         | DIR6       |
 | 7         | DIR7       |
 
-#### $4 - Step enable invert, boolean
+#### $4 - Step enable invert, mask
 
-By default, the stepper enable pin is high to disable and low to enable. If your setup needs the opposite, just invert the stepper enable pin by typing `$4=1`. Disable with `$4=0`. (May need a power cycle to load the change.)
+By default, the stepper enable pin is high to disable and low to enable. If your setup needs the opposite, just invert the stepper enable by setting the correspondent bit value to 1. (May need a power cycle to load the change)
+
+| Bit | Step port |
+| --- | --- |
+| 0         | STEP0_EN       |
+| 1         | STEP1_EN       |
+| 2         | STEP2_EN       |
+| 3         | STEP3_EN       |
+| 4         | STEP4_EN       |
+| 5         | STEP5_EN       |
+| 6         | STEP6_EN       |
+| 7         | STEP7_EN       |
 
 #### $5 -  Limit pins invert, mask
 
