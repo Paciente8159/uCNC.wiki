@@ -27,10 +27,11 @@ For Pico W using Arduino IDE and enabling Bluetooth don't forget to select the a
 **WARNING:** _If you have issues read the notes above._
 
 1. Get [Arduino IDE](https://www.arduino.cc/en/software) and install it. In this case I recommend using version 2 of the IDE.
-1. If you are using µCNC v1.6 or newer you also have to add the tinyUSB library for µCNC. Download the latest zipped version form [here](https://github.com/Paciente8159/uCNC-tinyusb) and on Arduino IDE add the library by going to `Sketch>Include Library>Add .ZIP library`.
 2. If you don't have, install RP2040 with Arduino board manager has explained [here](https://github.com/earlephilhower/arduino-pico/#installation)
 3. Go to uCNC folder and open uCNC.ino sketch.
 4. Edit ```cnc_config.h file``` and ```cnc_hal_config.h file``` to fit your needs and board.
-5. Compile the sketch and upload it to your board (via UF2).
+5. Use these settings:
+![image](https://github.com/user-attachments/assets/dd8ab3e1-e3f9-4396-9d18-8cc3ab458426)
+6. Compile the sketch and upload it to your board (via UF2).
 
 
