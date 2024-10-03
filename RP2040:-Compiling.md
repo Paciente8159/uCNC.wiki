@@ -33,6 +33,7 @@ For Pico W using Arduino IDE and enabling Bluetooth don't forget to select the a
 5. Use these settings:
 
 ![image](https://github.com/user-attachments/assets/dd8ab3e1-e3f9-4396-9d18-8cc3ab458426)
+
 6. Compile the sketch and upload it to your board (via UF2).
 
 
