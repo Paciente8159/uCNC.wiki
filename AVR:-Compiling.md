@@ -26,3 +26,28 @@ _µCNC for AVR can be built in a several ways_
 4. Open a command console inside ```makefiles/avr``` folder and run ```make clean all```
 5. If everything went well you should have a hex file inside ```makefiles/avr/build``` folder
 6. Now just upload µCNC to your board using an appropriate tool. [xLoader](http://www.hobbytronics.co.uk/download/XLoader.zip) for AVR is an easy tool to use.
+
+## Aditional Notes
+Several UNO boards (including Mini and Nano variants) have been seen with some variants of the Atmega328P chip.
+Some boards come with Atmega328P others with Atmega328P(U/A/B) variants.
+Also some these chips have been fitted with the Urboot bootloader (instead of the original Arduino bootloader).
+They are not interchangeable as frequently you will get signature errors and byte mismatching errors during verification and programming
+You may need to adjust the board base config (extends = ) to match the flavor of your board.
+
+By default the UNO board configs (UNO, Shield V3, etc..) are configured to use Arduino bootloader. For example:
+
+```
+[env:AVR-UNO]
+extends = avr_arduino
+build_flags = ${common_avr.build_flags} -D BOARD=\"src/hal/boards/avr/boardmap_uno.h\"
+```
+
+If your board has a MCU not supported by Arduino IDE you need to use the MiniCore version (for example the Atmega328PU). For this example this can be done like this.
+```
+[env:AVR-UNO]
+extends = avr_minicore
+board = Atmega328PB
+build_flags = ${common_avr.build_flags} -D BOARD=\"src/hal/boards/avr/boardmap_uno.h\"
+```
+
+
