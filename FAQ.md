@@ -2,6 +2,7 @@ _**Jump to section**_
 * [FAQ and Troubleshooting](#faq-and-troubleshooting)
    * [µCNC is not communicating](#µcnc-is-not-communicating)
    * [µCNC is communicating but its always in ALARM mode](#µcnc-is-communicating-but-its-always-in-alarm-mode)
+   * [µCNC is losing the configuration settings on power up](#µcnc-is-losing-the-configuration-settings-on-power-up)
 
 
 # FAQ and Troubleshooting
