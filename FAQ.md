@@ -1,5 +1,5 @@
 _**Jump to section**_
-* [Using µCNC](#Using-µCNC)
+* [FAQ and Troubleshooting](#faq-and-troubleshooting)
    * [µCNC wiring](#µcnc-wiring)
    * [µCNC commands](#µcnc-commands)
    * [µCNC configurations](#µcnc-configurations)
