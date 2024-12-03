@@ -1,11 +1,7 @@
 _**Jump to section**_
 * [FAQ and Troubleshooting](#faq-and-troubleshooting)
    * [µCNC is not communicating](#µcnc-is-not-communicating)
-   * [µCNC is communicating but its always in ALARM mode](#µcnc-commands)
-   * [µCNC configurations](#µcnc-configurations)
-   * [µCNC interface](#µcnc-interface)
-   * [µCNC jogging](#µcnc-jogging)
-   * [µCNC laser mode](#µcnc-laser-mode)
+   * [µCNC is communicating but its always in ALARM mode](#µcnc-is-communicating-but-its-always-in-alarm-mode)
 
 # FAQ and Troubleshooting
 
