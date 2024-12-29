@@ -3,6 +3,7 @@ _µCNC for RP2040 can be configured/customized to fit different boards like Pico
 _**Jump to section**_
 * [Customizing boardmap](#Customizing-boardmap)
    * [Configure IO pin](#Configure-IO-pin)
+      * [Using PIO custom 74HC595 block to drive up to 4 chained 74HC595 ICs](#using-pio-custom-74hc595-block-to-drive-up-to-4-chained-74hc595-ics)
    * [Input pin options](#Input-pin-options)
    * [Configure communications](#Configure-communications)
    * [Configure pwm clock](#Configure-pwm-clock)
