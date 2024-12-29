@@ -19,6 +19,24 @@ For the latest method most configurations and pin assigning should be done in th
 An HAL pin need to be mapped to a physical IO pin. The way this is done is by defining the IO BIT. There is no need do define IO PORT on this MCU. This must be performed for **every** used pin. RP2040 PORT is ignored.
 This is similar to the [general customization instructions](https://github.com/Paciente8159/uCNC/wiki/ALL-MCU:-Customizing#configure-io-pin)
 
+### Using PIO custom 74HC595 block to drive up to 4 74HC595 ICs
+
+You can expand the IO output capabilities a MCU using the 74HC595 module. There are several options to run this. Either via a 3 output pins with bit-banging or using hardware SPI. In the case of the RP2040 a specialized option that takes advantage of the RP2040 PIO blocks can be used to create a 74HC595 driver capable of controlling up to 4 chained (daisy-chained) 74HC595 IC.
+
+For this you just need to enable the custom 74HC595 IO shift option and define the pins used by the PIO to control the 74HC595 like this
+
+```
+#define IC74HC595_CUSTOM_SHIFT_IO //Enables custom MCU data shift transmission. In RP2040 that is via a PIO
+#define IC74HC595_PIO_DATA 26 //use GPIO26 for the 74HC595 data
+#define IC74HC595_PIO_CLK 27 //use GPIO27 for the 74HC595 clock
+#define IC74HC595_PIO_LATCH 28 //use GPIO28 for the 74HC595 data latch
+```
+
+By default this will drive the 74HC595 at it's maximum speed of 20MHz. You can also modify the frequency by customizing the PIO clock speed like this:
+```
+#define IC74HC595_PIO_FREQ 10000000 //Run the 74HC595 at 10MHz
+```
+
 ## Input pin options
 
 ### Weak input pull-ups
