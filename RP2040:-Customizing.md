@@ -19,7 +19,7 @@ For the latest method most configurations and pin assigning should be done in th
 An HAL pin need to be mapped to a physical IO pin. The way this is done is by defining the IO BIT. There is no need do define IO PORT on this MCU. This must be performed for **every** used pin. RP2040 PORT is ignored.
 This is similar to the [general customization instructions](https://github.com/Paciente8159/uCNC/wiki/ALL-MCU:-Customizing#configure-io-pin)
 
-### Using PIO custom 74HC595 block to drive up to 4 74HC595 ICs
+### Using PIO custom 74HC595 block to drive up to 4 chained 74HC595 ICs
 
 You can expand the IO output capabilities a MCU using the 74HC595 module. There are several options to run this. Either via a 3 output pins with bit-banging or using hardware SPI. In the case of the RP2040 a specialized option that takes advantage of the RP2040 PIO blocks can be used to create a 74HC595 driver capable of controlling up to 4 chained (daisy-chained) 74HC595 IC.
 
