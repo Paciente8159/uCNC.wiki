@@ -18,6 +18,9 @@ _**Jump to section**_
 
 ## Troubleshooting
 
+### µCNC first time install
+Please read [this](https://github.com/Paciente8159/uCNC/discussions/830)
+
 ### µCNC is not communicating
 If you are not getting any communication from µCNC try the following:
   - Try a simple serial terminal like Putty or Termite and send a `?` char to see if the board replies.
