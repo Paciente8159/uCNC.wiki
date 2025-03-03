@@ -1,4 +1,4 @@
-_µCNC for STM32F10x can be configured/customized to fit different STM32F10x powered boards other than Blue Pill_
+_µCNC for STM32 can be configured/customized to fit different STM32 powered boards_
 
 _**Jump to section**_
 * [Customizing boardmap](#Customizing-boardmap)
@@ -11,15 +11,19 @@ _**Jump to section**_
    * [Configure servo pins](#Configure-servo-pins)
 
 # Customizing boardmap
-µCNC for STM32F1x/STM32F4x can be customized either using the [Web Config Tool](https://paciente8159.github.io/uCNC-config-builder/) or by manually modifing the source code files.
+µCNC for STM32 can be customized either using the [Web Config Tool](https://paciente8159.github.io/uCNC-config-builder/) or by manually modifing the source code files.
 For the latest method most configurations and pin assigning should be done in the corresponding boardmap file inside the uCNC/src/hal/boards/stm32/ directory and then the respective board file.
 
-µCNC for STM32F1x/STM32F4x is like for AVR but takes an extra step if you are using a board with a different STM32F1x/STM32F4xflavor other then the STM32F10x03C8 used in the Blue Pill board. It's necessary to create the boiler-plate project to fit your particular MCU. The Blue Pill source code is a good example on how to implement this. It's mostly written in plain C and it's mainly bare-metal (no vendor HAL or middleware).
+µCNC for STM32 similar to AVR but takes an extra step if you are using a board with a different STM32 flavor. It's necessary to create the boiler-plate project to fit your particular MCU. The Blue Pill source code is a good example on how to implement this. It's mostly written in plain C and it's mainly bare-metal (no vendor HAL or middleware).
 The only stack used is the tinyUSB library for the USB VCP port that works on a wide range of MCU's.
 The pinout configuration follows (almost all of) the STM32 Grbl pinout.
 
 # Important note on STM32F4
-STM32F4 lacks EEPROM emulation. Storing settings will not be possible. That means that they have to be loaded at startup. Also coordinate systems will be lost on restart. 
+* STM32F4 lacks EEPROM emulation. Storing settings will not be possible. That means that they have to be loaded at startup. Also coordinate systems will be lost on restart.
+
+# Important note on STM32H7
+* STM32H7 lacks EEPROM emulation. Storing settings will not be possible. That means that they have to be loaded at startup. Also coordinate systems will be lost on restart.
+* STM32H7 is still missing analog inputs at this stage (initial development)
 
 ## Configure IO pin
 This is similar to the [general customization instructions](https://github.com/Paciente8159/uCNC/wiki/ALL-MCU:-Customizing#configure-io-pin)
@@ -32,7 +36,7 @@ This is similar to the [general customization instructions](https://github.com/P
 
 ### External interrupt feature
 All pins all repeatedly read by a soft polling routine. But for special function pins an interrupt driven event to force a reading and respective action can be also activated. This causes the response to be immediate and not depend on the pin reading routine cycle.
-STM32F1x/STM32F4x has 16 External Interrupts that can be assign to one input of a single port. For example External Interrupt 0 can only be assigned to pin 0 of one of the Ports (A or B or C or ...). For Blue Pill the pin mapping can be checked [here](https://github.com/Paciente8159/uCNC/blob/master/docs/stm32-blue-pill-pinout.png).
+STM32 has several groups of External Interrupts (16/24/32 depending on the chip) that can be assign to one input of a single port. For example External Interrupt 0 can only be assigned to pin 0 of one of the Ports (A or B or C or ...). For Blue Pill the pin mapping can be checked [here](https://github.com/Paciente8159/uCNC/blob/master/docs/stm32-blue-pill-pinout.png).
 ![Blue Pill pin mapping](https://github.com/Paciente8159/uCNC/blob/master/docs/stm32-blue-pill-pinout.png)
 
 For Black Pill the pin mapping can be checked [here](https://github.com/Paciente8159/uCNC/blob/master/docs/stm32-black-pill-pinout.png).
