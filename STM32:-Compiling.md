@@ -1,4 +1,4 @@
-_µCNC for STM32F1x/STM32F4x can be built this way_
+_µCNC for STM32 can be built this way_
 
 ## IMPORTANT NOTE
 On version 1.6.1 and newer, MCU variants compatibility was improved.
@@ -41,7 +41,7 @@ On ```cnc_config.h file``` simply add a line with the `FLASH_SIZE` size in bytes
 
 _**Notes:** Your board should have USART and USB support options disabled. µCNC takes care of these by it's own._
 
-## Method three - Using the makefile (optimized binary alternative)
+## Method three - Using the makefile (optimized binary alternative STM32F1x/STM32F4x only)
 
 1. Download and install GCC tools for ARM inside your PC. You can download the latest version of GCC tool for ARM from [here](https://developer.arm.com/tools-and-software/open-source-software/developer-tools/gnu-toolchain/gnu-rm/downloads).
    * If your are compiling with this method on a Windows machine you will also need to install Make. You can download Make for Windows from [here](http://gnuwin32.sourceforge.net/packages/make.htm) and CoreUtils [here](http://gnuwin32.sourceforge.net/packages/coreutils.htm).
