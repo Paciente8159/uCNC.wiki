@@ -11,12 +11,12 @@
 To configure µCNC to fit your hardware you can use [µCNC config builder web tool](https://paciente8159.github.io/uCNC-config-builder/) to generate the config override files.
 Although most of the options are configurable via the web tool, some options might be missing and you might need to add them manually (regarding tools or addon modules mostly).
 
-# VERSION 1.10+ NOTES
+# VERSION 1.12+ NOTES
 
-Version 1.10 introduces breaking changes from the previous version. These are:
-  - new SPI bulk transfer (used by some modules like SD card)
-
-Also a huge thank you note to [@patryk3211](https://github.com/patryk3211), for is contributions and development, of DMA and ISR driven SPI bulk transactions in several architectures.
+Version 1.12 introduces the following changes:
+  - added suport for STM32H7 single core MCU family. This is support is not yet complete, as some features are missing (like analog inputs, DMA support for SPI and EEPROM emulation)
+	- complete code refactoring for ESP8266 core allowing to amke use of the new shift register to expand IO capabilities on this MCU (output and input)
+	- new shift register that now also supports 74HC165 (along with the 74HC595 previously integrated)
 
 # IMPORTANT NOTE
 
@@ -57,10 +57,25 @@ You can also reach me at µCNC discord channel
 
 ## Current µCNC status
 
-µCNC current major version is v1.10. You can check all the new features, changes and bug fixes in the [CHANGELOG](https://github.com/Paciente8159/uCNC/blob/master/CHANGELOG.md).
+µCNC current major version is v1.12. You can check all the new features, changes and bug fixes in the [CHANGELOG](https://github.com/Paciente8159/uCNC/blob/master/CHANGELOG.md).
+
+Version 1.12 added the following new major features.
+  - added suport for STM32H7 single core MCU family. This is support is not yet complete, as some features are missing (like analog inputs, DMA support for SPI and EEPROM emulation)
+	- complete code refactoring for ESP8266 core allowing to amke use of the new shift register to expand IO capabilities on this MCU (output and input) via SPI
+	- new shift register that now also supports 74HC165 (along with the 74HC595 previously integrated)
+	- slight refactoring of IO HAL to support the new shift register
+	- re-introduction of boards friendly names for configuration in Arduino IDE and makefiles
+
+Version 1.11 added the following new major features.
+- self implemented subset/custom of stdio printf helpers. It's now possible to print formated messages via protocol. No need to do specific calls to print variables like numbers, strings, char, ip addresse, bytes, etc...
+- improvements to the debug message system. Now a single call to DBGMSG macro is used. The same principle of formated messages is applied.
+- Debug messages now have an intermediate buffer that stores the output before printing it to prevent outputing debug messages in the middle of onging protocol messages
+- Parsing support for [O-Codes](https://linuxcnc.org/docs/html/gcode/o-code.html) (subrotines). These O-Codes can be executed from .nc files in the root dir of a pre-configured file system (either C for MCU flash or D for SD cards)
 
 Version 1.10 added the following new major features.
 - added support SPI bulk transfers. This improves SPI transmission speeds while keeping the whole firmware responsive, opening the door for new modules and upgrades to µCNC using SPI driven hardware like TFT displays.
+- increased general purpose IO pins from 32 outputs/32 inputs to 50 outputs/50 inputs
+- added support for a second SPI port
 
 Version 1.9 added the following new major features.
 
@@ -103,7 +118,7 @@ Version 1.5 added a couple of new features.
 Version 1.4 added the following new features.
 
 - added support for STM32F4 MCU and the Blackpill boards.
-- new servo PIN type that generates a 50Hz with TOn - 1~2ms needed to control servo type motors.
+- new servo PIN type that generates a 50Hz with TOn (on phase) - 1~2ms (width) needed to control servo type motors.
 - support for delta kinematics.
 - new modular extension system based on events, delegates and listeners. It's now possible to inject code anywhere inside the core code by creating and adding code hooks that can then call and execute multiple listeners
 - added optional variable acceleration step generation (S-Curve speed profile)
@@ -151,6 +166,7 @@ List of Supported G-Codes since µCNC 1.9.2:
   - Valid Non-Command Words: A, B, C, F, H, I, J, K, L, N, P, Q, R, S, T, X, Y, Z
 	- User(read/write) and parser(read only) parameters like #5221 (#5221 returns the G38 result for X axis)
 	- Expressions like [1 + acos[0] - [#3 ** [4.0/2]]]
+	- O-Codes (must run from files)
 
   - Outside the RS274NGC scope
     - Bilinear surface mapping: G39,G39.1,G39.2*
@@ -213,8 +229,8 @@ TODO List of G-Codes in µCNC future releases:
   - 1 door open switch (interrupt driven)
   - 16 pwm outputs
   - 16 analog inputs
-  - 32* generic digital inputs
-  - 32* generic digital outputs
+  - 50* generic digital inputs
+  - 50* generic digital outputs
   - 6 servo control outputs (50Hz-PPM)
 
 * see notes
@@ -225,8 +241,8 @@ NOTES:
 
 - _6 steppers + 2 extra that can be configured to mirror 2 of the other 6 for dual drive axis_
 - _6 limit switch (one per axis) plus 3 optional second axis X, Y or Z support dual endstops_
-- _Generic inputs support interrupts on the first 8 pins. Prior to version 1.4 the number of generic inputs was limited to 16._
-- _Prior to version 1.4 the number of generic outputs was limited to 16._
+- _Generic inputs support interrupts on the first 8 pins. Prior to version 1.4 the number of generic inputs was limited to 16. Prior to version 1.10 the number of generic inputs was limited to 32._
+- _Prior to version 1.4 the number of generic outputs was limited to 16. Prior to version 1.8 the number of generic outputs was limited to 32._
 
 µCNC with a configuration similar to Grbl is be able to keep up to 30KHz step rate for a 3 axis machine on an Arduino Uno at 16Mhz. (the stated rate depends on the length of the segments too, since many short length segments don't allow full speed to be achieved). For this specific type of use (like in laser engraving) a 16-bit version of stepping algorithm is possible pushing the theoretical step rate limit to 40KHz on a single UNO board.
 
@@ -241,12 +257,14 @@ It can run on:
 - STM32F1 (like the Bluepill) - v1.1.x
 - SAMD21 (Arduino Zero/M0) - v1.3.x
 - STM32F4 (like the Blackpill) - v1.4.x (Does not emulate EEPROM)
-- ESP8266 - v1.5.x (supports wifi connection via telnet, lacks analog and input isr)
+- ESP8266 - v1.5.x/v1.12.x (supports wifi connection via telnet, lacks analog and input isr)
 - ESP32 - v1.5.x (supports wifi connection via telnet and bluetooth)
 - NXP LPC1768/9 - v1.5.x (eeprom emulation and analog still being developed)
 - RP2040 - v1.6.x (supports wifi connection via telnet and bluetooth)
 - RP2040 - v1.9.x (added multicore mode)
 - STM32F0 (like the Bluepill) - v1.9.x
+- RP2350 - v1.11.x (initial support)
+- STM32H7 (single core) - v1.12.x (Still missing some features)
 - Windows PC (used for simulation/debugging only - ISR on Windows doesn't allow to use it as a real alternative)
 
 ### µCNC current supported kinematics
