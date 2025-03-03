@@ -41,7 +41,7 @@
 * [NXP LPC176x: Customizing](https://github.com/Paciente8159/uCNC/wiki/NXP-LPC176x:-Customizing)
 * [NXP LPC176x: Compiling](https://github.com/Paciente8159/uCNC/wiki/NXP-LPC176x:-Compiling)
 
-**µCNC for NXP RP2040**
+**µCNC for RPi Pico RP2040/RP2350**
 
-* [RP2040: Customizing](https://github.com/Paciente8159/uCNC/wiki/RP2040:-Customizing)
-* [RP2040: Compiling](https://github.com/Paciente8159/uCNC/wiki/RP2040:-Compiling)
+* [RP2040/RP2350: Customizing](https://github.com/Paciente8159/uCNC/wiki/RP2040:-Customizing)
+* [RP2040/RP2350: Compiling](https://github.com/Paciente8159/uCNC/wiki/RP2040:-Compiling)
