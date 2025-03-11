@@ -15,7 +15,7 @@ Although most of the options are configurable via the web tool, some options mig
 
 Version 1.12 introduces the following changes:
   - added suport for STM32H7 single core MCU family. This is support is not yet complete, as some features are missing (like analog inputs, DMA support for SPI and EEPROM emulation)
-  - complete code refactoring for ESP8266 core allowing to amke use of the new shift register to expand IO capabilities on this MCU (output and input)
+  - complete code refactoring for ESP8266 core allowing to make use of the new shift register to expand IO capabilities on this MCU (output and input)
   - new shift register that now also supports 74HC165 (along with the 74HC595 previously integrated)
 
 # IMPORTANT NOTE
