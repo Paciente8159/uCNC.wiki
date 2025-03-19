@@ -26,7 +26,6 @@ For 256Kb devices and above (4x 16Kb sectors + 1x 64Kb sector + 1(or more)x 128K
 
 # Important note on STM32H7
 * STM32H7 lacks EEPROM emulation. Storing settings will not be possible. That means that they have to be loaded at startup. Also coordinate systems will be lost on restart.
-* STM32H7 is still missing analog inputs at this stage (initial development)
 
 ## Configure IO pin
 This is similar to the [general customization instructions](https://github.com/Paciente8159/uCNC/wiki/ALL-MCU:-Customizing#configure-io-pin)
