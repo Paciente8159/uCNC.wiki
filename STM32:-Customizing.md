@@ -19,7 +19,10 @@ The only stack used is the tinyUSB library for the USB VCP port that works on a 
 The pinout configuration follows (almost all of) the STM32 Grbl pinout.
 
 # Important note on STM32F4
-* STM32F4 lacks EEPROM emulation. Storing settings will not be possible. That means that they have to be loaded at startup. Also coordinate systems will be lost on restart.
+* STM32F4 EEPROM emulation is possible by using one of the last available sectors. This has some limitation depending on the size of the flash of the MCU. Usually STM32F4 MUCS have 4x 16Kb sectors, and (depending on the variant) have one adicional 64Kb sector and several other 128Kb sectors.
+For MCU with a total of 64Kb (4x 16Kb sectors) EEPROM emulation is not possible. In these cases storing settings will not be possible. That means that they have to be loaded at startup. Also coordinate systems will be lost on restart.
+For 128Kb devices (4x 16Kb sectors + 1x 64Kb sector), EEPROM emulation but the user should check if the total memory occupied by the firmware does not enter the 64Kb sector area. If that happens the EEPROM might delete part of the firmware and µCNC will become unstable.
+For 256Kb devices and above (4x 16Kb sectors + 1x 64Kb sector + 1(or more)x 128Kb sectors) the last 128KB sector. Again caution must be taken in account to not enter this region. This is specially important if the MCU already has an used area by a bootloader.
 
 # Important note on STM32H7
 * STM32H7 lacks EEPROM emulation. Storing settings will not be possible. That means that they have to be loaded at startup. Also coordinate systems will be lost on restart.
