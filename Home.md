@@ -13,7 +13,7 @@ Although most of the options are configurable via the web tool, some options mig
 
 # Useful links
 
-Some usefull links with detailed information about µCNC
+Some useful links with detailed information about µCNC
 _**Jump to section**_
 * [µCNC Wiki](https://github.com/Paciente8159/uCNC/wiki)
 * [µCNC config files](https://github.com/Paciente8159/uCNC/tree/master/uCNC/README.md)
