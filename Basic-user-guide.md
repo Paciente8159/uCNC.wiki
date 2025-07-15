@@ -231,6 +231,7 @@ By default, the limit pins are held normally-high with the MCU's internal pull-u
 | 7         | unsused       |
 
 _NOTE: For more advanced usage, the internal pull-up resistor on the limit pins may be disabled in config.h._
+
 _NOTE2: Each limit can have a custom default bit value. It's possible to modify these bit values individually. When that is done the mask value should correspond to the newly defined bit mask for each limit. One example of this can is when auto squaring is enabled and the axis secondary limit is assigned a different bit value._
 
 #### $6 -  Probe pin invert, boolean
