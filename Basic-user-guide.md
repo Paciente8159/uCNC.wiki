@@ -217,7 +217,7 @@ By default, the stepper enable pin is high to disable and low to enable. If your
 
 #### $5 -  Limit pins invert, mask
 
-By default, the limit pins are held normally-high with the MCU's internal pull-up resistor (has configured in the respective boardmap and if supported by the hardware). When a limit pin is high, µCNC interprets this as triggered. This differs from Grbl's default (this way if you forget to plugin the end-stop(NC to ground) for example the limit will be active). For the opposite behavior, just invert the limit pin by masking it with the appropriate integer (0-255) value. The following table describes the bit in the value:
+By default, the limit pins are held normally-high with the MCU's internal pull-up resistor (has configured in the respective boardmap and if supported by the hardware). When a limit pin is high, µCNC interprets this as triggered. This differs from Grbl's default (this way if you forget to plugin the end-stop(NC to ground) for example the limit will be active). For the opposite behavior, just invert the limit pin by masking it with the appropriate integer (0-255) value. The following table describes the bit in the value (for the default configuration):
 
 | Bit | Limit |
 | --- | --- |
@@ -230,7 +230,8 @@ By default, the limit pins are held normally-high with the MCU's internal pull-u
 | 6         | unsused       |
 | 7         | unsused       |
 
-NOTE: For more advanced usage, the internal pull-up resistor on the limit pins may be disabled in config.h.
+_NOTE: For more advanced usage, the internal pull-up resistor on the limit pins may be disabled in config.h._
+_NOTE2: Each limit can have a custom default bit value. It's possible to modify these bit values individually. When that is done the mask value should correspond to the newly defined bit mask for each limit. One example of this can is when auto squaring is enabled and the axis secondary limit is assigned a different bit value._
 
 #### $6 -  Probe pin invert, boolean
 
