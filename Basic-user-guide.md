@@ -158,6 +158,9 @@ For the full list of settings by µCNC read [Grbl configuration wiki page](https
 | $130 to $135 | [Max travel, mm](#130-to-135--xyzabc-max-travel-mm)                 |                 |
 | $140 to $147        | [Backlash compensation of stepper motor (in steps)](#140-to-147---xyzabc-backlash-compensation)             |
 
+**Note:** From version 1.12.4 and newer it is possible to set multiple continuous settings values with a single command (by enabling option ALLOW_SETTINGS_ARRAY_FORMAT) and sending the consecutive values separated by `,`.
+For example it should be possible to set the values of $100, $101 and 102 by sending `$100=<value for $100>,<value for $101>,<value for $102>
+
 #### $0 – Step pulse, microseconds
 
 Stepper drivers are rated for a certain minimum step pulse length. Check the data sheet or just try some numbers. You want the shortest pulses the stepper drivers can reliably recognize. If the pulses are too long, you might run into trouble when running the system at very high feed and pulse rates, because the step pulses can begin to overlap each other. On Arduino UNO the maximum step frequency of 30Khz (33.333ms) or about 40Khz (25ms) by enabling 16-bit bresenham algorithm , which is the default value. If set bellow the system capabilities the value will be automatically clamped. The minimum value depends on the MCU used.
