@@ -159,7 +159,7 @@ For the full list of settings by µCNC read [Grbl configuration wiki page](https
 | $140 to $147        | [Backlash compensation of stepper motor (in steps)](#140-to-147---xyzabc-backlash-compensation)             |
 
 **Note:** From version 1.12.4 and newer it is possible to set multiple continuous settings values with a single command (by enabling option ALLOW_SETTINGS_ARRAY_FORMAT) and sending the consecutive values separated by `,`.
-For example it should be possible to set the values of $100, $101 and 102 by sending `$100=<value for $100>,<value for $101>,<value for $102>
+For example it should be possible to set the values of $100, $101 and 102 by sending `$100=<value for $100>,<value for $101>,<value for $102>`
 
 #### $0 – Step pulse, microseconds
 
