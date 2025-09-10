@@ -169,7 +169,7 @@ Stepper drivers are rated for a certain minimum step pulse length. Check the dat
 
 #### $1 - Step idle delay, milliseconds
 
-This feature is not implemented on µCNC
+This feature is disabled by default. You need to enable it [here](https://github.com/Paciente8159/uCNC/blob/05c9b2fb30031ab5ed3bb7d4170ae2faea4d0862/uCNC/cnc_config.h#L559)
 
 #### $2 – Step port invert, mask
 
