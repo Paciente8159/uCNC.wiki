@@ -377,9 +377,16 @@ To play nice with the hard limits feature, where homing can share the same limit
 
 #### $28 - Delta homing biceps angle, degrees 
 
-_This setting is applicable for rotary delta kinematics only_
+_This setting is applicable for rotary delta and scara kinematics only_
 
 When using the kinematics for rotary delta machines this value should be set to match the angle the arms will form with the base after hitting the limit switches used for homing the robot (in degrees).
+In scara machines this will be the angle formed with the 
+
+#### $29 - Homing forearm angle for scara, degrees 
+
+_This setting is applicable for scara kinematics only_
+
+When using the kinematics for scara machines this value should be set to match the angle the forearm will form with the base arm after hitting the limit switches used for homing the robot (in degrees).
 
 #### $30 - Max spindle speed, RPM
 
