@@ -139,6 +139,7 @@ For the full list of settings by µCNC read [Grbl configuration wiki page](https
 | $26=250      | [Homing debounce, milliseconds](#26---homing-debounce-milliseconds) |
 | $27=1.000    | [Homing pull-off, mm](#27---homing-pull-off-mm)                     |
 | $28    | [Delta homing biceps angle, degrees](#28---delta-homing-biceps-angle-degrees)                     |
+| $29    | [Delta homing forearm angle, degrees](#29---homing-forearm-angle-for-scara-degrees)                     |
 | $30=1000.    | [Max spindle speed, RPM](#30---max-spindle-speed-rpm)               |
 | $31=0.       | [Min spindle speed, RPM](#31---min-spindle-speed-rpm)               |
 | $32=0        | [Laser mode, boolean](#32---laser-mode-boolean)                     |
