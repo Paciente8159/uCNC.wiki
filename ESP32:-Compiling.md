@@ -1,4 +1,4 @@
-_µCNC for ESP32 can be built this way_
+_µCNC for ESP32 (and variants like S3 and C3) can be built this way_
 
 ## Method one - PlatformIO (preferred)
 
