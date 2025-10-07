@@ -1,4 +1,5 @@
 _µCNC for ESP32 can be configured/customized to fit different ESP32 powered boards other than Arduino WeMos D1 R32_
+_µCNC v1.13.x now supports ESP32-S3 and ESP32-C3_
 
 _**Jump to section**_
 * [Customizing boardmap](#Customizing-boardmap)
