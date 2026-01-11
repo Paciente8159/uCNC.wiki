@@ -2,8 +2,8 @@ _**Jump to section**_
 * [µCNC HAL](#µCNC-HAL)
 * [The microcontroller HAL](#The-microcontroller-HAL)
 * [The kinematics HAL](#the-kinematics-HAL)
+* [The tool HAL](#the-tool-hal)
 * [The new HAL config file](#The-new-hal-config-file)
-* [The new Tool HAL](#the-new-tool-hal)
 
 # UPDATED VERSION
 To make it easier to maintain the relevant information about some parts of the system are kept inside the source code, in several README files across the project.
@@ -21,6 +21,9 @@ For the updated microcontroller HAL [go here](https://github.com/Paciente8159/uC
 
 ## The kinematics HAL
 For the updated kinematics HAL [go here](https://github.com/Paciente8159/uCNC/blob/master/uCNC/src/hal/kinematics/README.md)
+
+## The tool HAL
+For the updated tool HAL [go here](https://github.com/Paciente8159/uCNC/blob/master/uCNC/src/hal/tools/README.md)
 
 ## The new HAL config file
 This new HAL config file that was introduced in version 1.2.0 is manages the way the generic (and in some particular cases the special pins too) connect to the desired functions or modules.
@@ -64,38 +67,3 @@ Some examples exist inside the `cnc_hal_config.h` file of possible configuration
 	//#define ENC0_PULSE DIN0
 	//#define ENC0_DIR DIN8
 ```
-
-## The new Tool HAL
-This new HAL feature allows was introduced in version 1.3.0 and allows to add multiple tools to the µCNC. Tools can then be changed via M6 T<tool number> code.
-
-Each tool is hard coded in to the firmware but can be customized to fit the needs.
-A tool is nothing more then a variable of type tool_t.
-tool_t is a struct that contains a set of function pointers that run the necessary code at several stages of the program.
-These are:
-
-```
-        typedef struct
-	{
-		tool_func startup_code; /*runs any custom code after the tool is loaded*/
-		tool_func shutdown_code; /*runs any custom code before the tool is unloaded*/
-		tool_spindle_func set_speed; /*sets the speed/power of the tool*/
-		tool_coolant_func set_coolant; /*enables/disables the coolant*/
-		tool_func get_speed; /*gets the tool speed/power*/
-		tool_func pid_controller; /*runs de PID update code needed to keep the tool at the desired speed/power*/
-	} tool_t;
-```
-
-Since these are function pointers not all functions need to be set by pointing them to 0 or NULL.
-Take a look at both tools that are inside the µCNC project to get an idea of what you can do.
-
-After creating the tools you must add them to the `cnc_hal_config.h` file. Up to 16 tools are supported. This is the code for loading the 2 existing tools inside µCNC:
-```
-//declare the tool to be used
-extern const tool_t __rom__ spindle1;
-extern const tool_t __rom__ laser1;
-
-//assign the tools from 1 to 16
-#define TOOL1 spindle1
-#define TOOL2 laser1
-```
-This is still the first version of this new HAL configuration and new modules may come in the feature to expand the flexibility of µCNC.
