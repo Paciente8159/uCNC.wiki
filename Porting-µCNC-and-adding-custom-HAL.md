@@ -23,7 +23,7 @@ For the updated microcontroller HAL [go here](https://github.com/Paciente8159/uC
 For the updated kinematics HAL [go here](https://github.com/Paciente8159/uCNC/blob/master/uCNC/src/hal/kinematics/README.md)
 
 ## The new HAL config file
-This new HAL config file that wasintroduced in version 1.2.0 is manages the way the generic (and in some particular cases the special pins too) connect to the desired functions or modules.
+This new HAL config file that was introduced in version 1.2.0 is manages the way the generic (and in some particular cases the special pins too) connect to the desired functions or modules.
 For example:
    * It's possible to assign the spindle PWM and dir pins any PWM and DOUT pins
    * It's possible add a close loop PID feedback from an ANALOG input to a PWM output (for example spindle closed loop speed control)
