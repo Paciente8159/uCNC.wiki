@@ -24,6 +24,7 @@ For the updated kinematics HAL [go here](https://github.com/Paciente8159/uCNC/bl
 
 ## The tool HAL
 For the updated tool HAL [go here](https://github.com/Paciente8159/uCNC/blob/master/uCNC/src/hal/tools/README.md)
+If you want to know more about [the available tools read this](https://github.com/Paciente8159/uCNC/blob/master/uCNC/src/hal/tools/tools/README.md)
 
 ## The new HAL config file
 This new HAL config file that was introduced in version 1.2.0 is manages the way the generic (and in some particular cases the special pins too) connect to the desired functions or modules.
