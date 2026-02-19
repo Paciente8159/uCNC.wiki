@@ -44,7 +44,7 @@ For example:
 ``` 
 2. Now you can activate the interrupt on change feature on any pin of that port.
 ```
-//activate interrupt on change feature on LIMIT_X that is tight to IO pin B3
+//activate interrupt on change feature on LIMIT_X that is tight to IO pin B0
 #define LIMIT_X_ISR 0 //PCINT<0> ISR
 ``` 
 
