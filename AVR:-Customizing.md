@@ -36,6 +36,7 @@ For Arduino MEGA the pin mapping can be checked [here](https://github.com/Pacien
 ![Arduino Mega pin mapping](https://github.com/Paciente8159/uCNC/blob/master/docs/arduino-mega-pinout-diagram.png)
 
 ### Interrupt on change feature
+**NOTE: This is only valid until version 1.15.0**
 1. The interrupt on change feature can be configured up to 3 ports on AVR (PCINT0-7, PCINT8-15 and PCINT16-23). For this you need to map in the HAL the PCINT#_PORT (# from 0-2) to the respective port. PCINT0_PORT handles (PCINT0-7), PCINT1_PORT handles (PCINT8-15) and PCINT2_PORT handles (PCINT16-23).
 For example:
 ```
@@ -46,7 +47,16 @@ For example:
 ```
 //activate interrupt on change feature on LIMIT_X that is tight to IO pin B0
 #define LIMIT_X_ISR 0 //PCINT<0> ISR
-``` 
+```
+
+**NOTE: From version 1.15.1 and newer this will be easier and more flexible**
+The value of the ISR should be the same as the PCINTx of that pin
+For example:
+If the LIMIT_X is assigned to a pin that has the PCINT16 you simply state that by declaring:
+```
+//activate interrupt on change feature on LIMIT_X with the pin that triggers PCINT16
+#define LIMIT_X_ISR 16
+```
 
 ### External interrupt feature
 To activate an INT# interrupt on an input pin just define the ISR to be the negative value of the (# + 1). For example (from boardmap file for RAMPS) to active INT5 interrupt feature available on pin E5 that is assigned to LIMIT_X just declare:
