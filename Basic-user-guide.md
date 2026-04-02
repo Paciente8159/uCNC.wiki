@@ -313,7 +313,7 @@ Use the table below enables and disable reporting options. Simply add the values
 
 #### $11 - Junction deviation, mm
 
-Junction deviation is used by the acceleration manager to determine how fast it can move through line segment junctions of a G-code program path. For example, if the G-code path has a sharp 10 degree turn coming up and the machine is moving at full speed, this setting helps determine how much the machine needs to slow down to safely go through the corner without losing steps.
+Junction deviation is used by the acceleration manager to determine how fast it can move through line segment junctions of a G-code program path when G64 is active (continuous path mode). For example, if the G-code path has a sharp 10 degree turn coming up and the machine is moving at full speed, this setting helps determine how much the machine needs to slow down to safely go through the corner without losing steps.
 
 Instead this value stands for junction cosine factor (value must be set between -1.0 and 1.0). If set to 0.0 is the same as exact path mode (G61) and -1.0 is the same as exact stop mode (G61.1)
 
